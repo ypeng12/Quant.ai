@@ -1,0 +1,169 @@
+{
+  "scope": "Daily research returns in USD on six dated sessions. Opening equity reset to 50000 USD, maximum entry exposure 70% per issuer and 95% gross. Costs apply to each side. These are simulated whole-share executions.",
+  "session_replays": [
+    {
+      "date": "2026-11-20",
+      "session_close_et": "2026-11-20T16:00:00-05:00",
+      "cost_bps_per_side": {
+        "5": {
+          "activity": 2807.93,
+          "activity_and_tone": 2807.93,
+          "base": 2695.73,
+          "relative_strength": 2807.93,
+          "relative_strength_entries": 2807.93,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 1036.09,
+          "panic_reclaim": -965.05
+        },
+        "15": {
+          "activity": 2740.2,
+          "activity_and_tone": 2740.2,
+          "base": 2628.88,
+          "relative_strength": 2740.2,
+          "relative_strength_entries": 2740.2,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 1011.12,
+          "panic_reclaim": -1033.95
+        }
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "session_close_et": "2026-11-23T16:00:00-05:00",
+      "cost_bps_per_side": {
+        "5": {
+          "activity": -342.71,
+          "activity_and_tone": -342.71,
+          "base": -342.71,
+          "relative_strength": -342.71,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": -285.23
+        },
+        "15": {
+          "activity": -391.58,
+          "activity_and_tone": -391.58,
+          "base": -391.58,
+          "relative_strength": -391.58,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": -354.76
+        }
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "session_close_et": "2026-11-24T16:00:00-05:00",
+      "cost_bps_per_side": {
+        "5": {
+          "activity": 0,
+          "activity_and_tone": 0,
+          "base": 0,
+          "relative_strength": 0,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": 0.0
+        },
+        "15": {
+          "activity": 0,
+          "activity_and_tone": 0,
+          "base": 0,
+          "relative_strength": 0,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": 0.0
+        }
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "session_close_et": "2026-11-25T16:00:00-05:00",
+      "cost_bps_per_side": {
+        "5": {
+          "activity": 0,
+          "activity_and_tone": 0,
+          "base": 0,
+          "relative_strength": 0,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": -1956.31
+        },
+        "15": {
+          "activity": 0,
+          "activity_and_tone": 0,
+          "base": 0,
+          "relative_strength": 0,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": -2024.25
+        }
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "session_close_et": "2026-11-27T13:00:00-05:00",
+      "cost_bps_per_side": {
+        "5": {
+          "activity": 136.99,
+          "activity_and_tone": 136.99,
+          "base": 136.99,
+          "relative_strength": 136.99,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": 0.0
+        },
+        "15": {
+          "activity": 67.78,
+          "activity_and_tone": 67.78,
+          "base": 67.78,
+          "relative_strength": 67.78,
+          "relative_strength_entries": 0,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": 0,
+          "panic_reclaim": 0.0
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "session_close_et": "2026-11-30T16:00:00-05:00",
+      "cost_bps_per_side": {
+        "5": {
+          "activity": -631.98,
+          "activity_and_tone": -631.98,
+          "base": -404.17,
+          "relative_strength": -631.98,
+          "relative_strength_entries": -631.98,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": -323.34,
+          "panic_reclaim": 0.0
+        },
+        "15": {
+          "activity": -702.26,
+          "activity_and_tone": -702.26,
+          "base": -449.12,
+          "relative_strength": -702.26,
+          "relative_strength_entries": -702.26,
+          "strict_610_entries": 0,
+          "range_budgeted_strength_entries": -359.3,
+          "panic_reclaim": 0.0
+        }
+      }
+    }
+  ],
+  "november_30": {
+    "closed_ledger_kind": "freeze_during_session",
+    "complete_prospective_610_session": false,
+    "source_digest": "7ab211f230581e9d6893e77102330c2f7b2e0c6fb442577dec24210c1c9eae74",
+    "first_complete_forward_session_possible": "2026-12-01"
+  },
+  "source": "Alpaca raw SIP market data and immutable local news receipts. Provider publication time is not a local receipt.",
+  "created_at_utc": "2026-11-30T21:17:41+00:00"
+}
