@@ -1,4 +1,12 @@
-# Train_Financial_Sentinment_Analysis_Using_Prices
+# Financial Sentiment Using Prices (MSML610)
+
+## What the intraday comparison measures
+
+The research observer compares a price-only entry rule with variants that use company news and trading activity. News becomes available after the local collector receives the article and the classifier finishes processing it. The source publication time is recorded separately. A reported CEO reinstatement identifies an event. The subsequent stock return relative to SPY supplies its trading direction.
+
+In the fixed-size entry comparison, a candidate position opens only if the stock moves in the proposed direction and outperforms SPY in that direction by at least one percentage point across the completed signal bars. A skipped entry and its associated additions stay in cash. The comparison uses the original simulated share counts and costs. The live Paper trading model follows its own policy.
+
+The [aggregate results](../../reports/strategy_research_20261122/replay/selective_entry_summary.json) cover 416 previously studied sessions. Each session starts at $50,000. The results include both cost assumptions, skipped trading days, the best and worst days, and uncertainty in the paired differences. The strict historical news comparison had no qualifying contemporaneous headline coverage at the candidate entries.
 
 ## Attribution acceptance and research accounting (2026-11-04)
 
@@ -43,6 +51,89 @@ BERT exports now separate planned pools from actual training/evaluation counts;
 stopped runs no longer inherit 272/154 completed rows. Historical complete reports
 are unchanged. The old registration preserves its original source hashes, so a
 future training run with modified source needs a new registration.
+
+### Private model-blinded review builder
+
+[`blinded_move_review.py`](blinded_move_review.py) creates a separate reviewer
+projection from the **saved** `move_review_packet.json`; that original packet is
+custodian material, because it includes ranked candidates and decision fields.
+The builder never detects a replacement cohort, selects news, predicts, labels,
+or changes the existing evaluator. A count of 26 is not a cohort identity.
+
+Supply the exact saved packet and a separately frozen evidence corpus, with
+SHA-256 digests taken from the custodian's frozen records. Do not use model
+candidate lists, model summaries, selected explanations or correctness answers
+to assemble that corpus. Keep all retained sources in its declared scope,
+including unverified and retrospective sources; the builder does not interpret
+them as eligible candidates. Retain the original capture manifest, news, prices,
+calendar, protocol and run receipt as provenance artifacts where available.
+Missing archives or event identities are a readiness blocker, not a reason to
+infer the original cohort or copy a synthetic fixture.
+
+The evidence JSON has these exact root fields:
+
+| Field | Contract |
+| --- | --- |
+| `schema_version` | Integer `1` |
+| `synthetic` | Explicit Boolean; real research must not use test fixtures |
+| `coverage` | `not_audited`, `incomplete`, or `audited`; a custodian declaration, not a computed coverage result |
+| `artifacts` | Nonempty list of `{artifact_id, path, sha256}`; paths relative to the evidence JSON directory, hashes lowercase SHA-256 |
+| `documents` | Entire frozen source corpus in the declared scope; an empty corpus is allowed only with explicit provenance and coverage status |
+
+Each document requires exactly `news_id`, `text`, `text_kind` (`headline_only` or
+`full_text`), `source_ref`, `reported_date`, `published_at`, `version_at`,
+`received_at`, Boolean `entity_verified` and `historical_availability_verified`,
+and nonempty `provenance_refs` referencing artifact IDs. Text is retained source
+text, not a generated explanation. `reported_date` is an ISO date or null;
+each exact clock is a timezone-aware timestamp or null. Preserve reported dates
+separately: never invent midnight, an original version, historical receipt or
+verification from a later capture. The historical capture adapter's
+`source_date` must be retained here as `reported_date` when supported by the
+archive; it must not be silently lost or promoted to an exact timestamp.
+
+```bash
+python3 research/financial_sentiment_using_prices/blinded_move_review.py \
+  --packet /private/frozen/move_review_packet.json \
+  --packet-sha256 "$FROZEN_PACKET_SHA256" \
+  --evidence /private/frozen/review_evidence.json \
+  --evidence-sha256 "$FROZEN_EVIDENCE_SHA256" \
+  --output /private/new_blinded_review
+```
+
+The CLI verifies all referenced local artifact hashes and rejects paths escaping
+the evidence directory. It creates a new private directory without overwriting
+inputs. `reviewer/review_packet.json` contains only event symbols/intervals,
+explicit evidence windows, source text and time/availability fields, opaque IDs,
+and a blank annotation template. Case/source presentation order is independent
+of model ranking. Unsupported source fields and nested objects masquerading as
+scalar fields are rejected. Original IDs, full original packet, evidence paths,
+input/output hashes and generation source snapshots stay in `custodian/`.
+Raw provenance artifacts remain at their original paths; the bundle records
+their hashes rather than copying the archives. Preserve those files separately
+for future verification and reconstruction.
+Only provide the reviewer subdirectory to an independent human; sharing the
+parent directory would expose custodian data. File modes do not establish
+separate reviewer identities or an access-control service.
+
+The callable `build_packet` validates schema and byte pins; only the CLI also
+checks artifact files. Neither path authenticates the normalized source text,
+scope completeness, entity/timing assertions or independence of the reviewer.
+A custodian must check extraction against the retained archive before release.
+The exact local 26-event cohort and independent human labels are not included
+with this utility. Its tests are explicitly synthetic and are not alpha evidence.
+
+An independent human copies `annotation_template`, preserves its `packet_id`,
+and completes their own declaration and labels. `uncertain` means **cannot
+assess**, including inadequate historical evidence; it must not be replaced by
+`unexplained`. No declaration, verdict or rationale is prefilled. After review,
+`restore_review(completed_review, custodian_manifest)` validates the frozen
+packet binding, restores original IDs and returns the existing evaluator's
+input schema. It preserves external news IDs so retrieval misses remain misses;
+the `source-` prefix is reserved for the supplied opaque IDs. Partial review is
+allowed. Synthetic conversion is disabled by default and requires an explicit
+test opt-in plus a `synthetic:` reviewer identity. The existing evaluator still
+requires separately frozen predictions covering the complete cohort, frozen
+before human review. This builder creates neither predictions nor human gold.
 
 ## Offline profitability follow-up (2026-10-28)
 

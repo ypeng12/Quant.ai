@@ -1,0 +1,252 @@
+[
+  {
+    "title": "A Reality Check for Data Snooping",
+    "year": 2000,
+    "author": "Halbert White",
+    "url": "https://doi.org/10.1111/1468-0262.00152",
+    "identifier": "10.1111/1468-0262.00152",
+    "read_scope": "原论文／工作论文开头的作者摘要或方法说明",
+    "finding": "反复从同一组时间序列选规格会夸大赢家表现。作者把整组选过的模型与同一个基准比较，检验赢家是否具有额外预测能力。",
+    "application": "保存并披露每个候选的日净盈亏，审查最佳结果时把该轮全部试验计入比较范围。"
+  },
+  {
+    "title": "A Test for Superior Predictive Ability",
+    "year": 2005,
+    "author": "Peter Reinhard Hansen",
+    "url": "https://doi.org/10.1198/073500105000000063",
+    "identifier": "10.1198/073500105000000063",
+    "read_scope": "作者工作论文摘要，SSRN 向 Crossref 登记",
+    "finding": "SPA 检验把候选与基准的表现差异标准化，并以样本构造零假设分布。模拟中加入大量表现很差的候选，对该检验的影响小于传统 Reality Check。",
+    "application": "若比较多种仓位门槛，先确定候选家族和日损失函数，再判断是否有任何一项优于现行策略。"
+  },
+  {
+    "title": "Data‐Snooping, Technical Trading Rule Performance, and the Bootstrap",
+    "year": 1999,
+    "author": "Ryan Sullivan, Allan Timmermann, Halbert White",
+    "url": "https://doi.org/10.1111/0022-1082.00163",
+    "identifier": "10.1111/0022-1082.00163",
+    "read_scope": "出版方向 Crossref 登记的作者摘要",
+    "finding": "研究将道琼斯工业平均指数约百年的日度技术规则放回整个候选集合，并用自助法计入挑选交易规则产生的偏差。",
+    "application": "开盘突破、时段过滤和情绪减仓共用历史数据；记录一并尝试的规则和失败版本，便于解释赢家的胜率。"
+  },
+  {
+    "title": "The Stationary Bootstrap",
+    "year": 1994,
+    "author": "Dimitris N. Politis, Joseph P. Romano",
+    "url": "https://doi.org/10.1080/01621459.1994.10476870",
+    "identifier": "10.1080/01621459.1994.10476870",
+    "read_scope": "原始工作论文第 4–6 页 OCR 对照期刊作者摘要",
+    "finding": "平稳自助法用随机长度的连续区块重采样，其中几何分布控制块长。该方法面向有弱依赖的平稳序列。",
+    "application": "同日两种策略的损益差一起抽样，保留连续日期。使用固定五日区块时，应如实标为固定块自助法。"
+  },
+  {
+    "title": "The Jackknife and the Bootstrap for General Stationary Observations",
+    "year": 1989,
+    "author": "Hans Rudolf Künsch",
+    "url": "https://doi.org/10.1214/aos/1176347265",
+    "identifier": "10.1214/aos/1176347265",
+    "read_scope": "出版方向 Crossref 登记的作者摘要",
+    "finding": "作者用删去连续区块与有放回抽取区块两种方法估计平稳序列的标准误，并给出随样本长度增长的块长条件。",
+    "application": "将连续交易日作为重采样单位，并报告所用块长，因为只有少数事件日时，区间可能非常宽。"
+  },
+  {
+    "title": "Comparing Predictive Accuracy",
+    "year": 1995,
+    "author": "Francis X. Diebold, Roberto S. Mariano",
+    "url": "https://doi.org/10.1080/07350015.1995.10524599",
+    "identifier": "10.1080/07350015.1995.10524599",
+    "read_scope": "原始工作论文首页与摘要（扫描件 OCR）",
+    "finding": "研究比较两种预测的误差损失差，框架允许非对称损失和误差相关。两个模型预测可以在同一日期直接配对。",
+    "application": "优先报告同期、同本金的日净收益差和尾部天数。若另做价格预测精度检验，须先写清误差损失函数。"
+  },
+  {
+    "title": "Tests of Conditional Predictive Ability",
+    "year": 2006,
+    "author": "Raffaella Giacomini, Halbert White",
+    "url": "https://doi.org/10.1111/j.1468-0262.2006.00718.x",
+    "identifier": "10.1111/j.1468-0262.2006.00718.x",
+    "read_scope": "作者所属高校工作论文库提交至 RePEc 的摘要",
+    "finding": "作者区分了平均哪种预测更准，以及给定决策时已知信息哪种预测更准，并研究了估计误差对样本外比较的影响。",
+    "application": "按开盘时已知成交量、消息覆盖等预设状态分组评价，不能用收盘后才知道的涨跌来选择当天使用的模型。"
+  },
+  {
+    "title": "The Model Confidence Set",
+    "year": 2011,
+    "author": "Peter Reinhard Hansen, Asger Lunde, James M. Nason",
+    "url": "https://doi.org/10.3982/ecta5771",
+    "identifier": "10.3982/ecta5771",
+    "read_scope": "原论文／工作论文开头的作者摘要或方法说明",
+    "finding": "模型置信集可以保留多个表现难以区分的模型；样本信息不足时，集内候选可能很多。",
+    "application": "若多种集中仓位的差异很小，报告仍可能等效的候选，避免单凭样本平均收益排名更换默认。"
+  },
+  {
+    "title": "Approximately normal tests for equal predictive accuracy in nested models",
+    "year": 2007,
+    "author": "Todd E. Clark, Kenneth D. West",
+    "url": "https://doi.org/10.1016/j.jeconom.2006.05.023",
+    "identifier": "10.1016/j.jeconom.2006.05.023",
+    "read_scope": "作者／机构论文页摘要或研究说明",
+    "finding": "比较嵌套预测模型时，即使新增变量没有预测力，估计其系数也会给大模型造成额外均方误差。作者为此提出修正。",
+    "application": "610 加文本相对于量价模型的预测精度属于嵌套比较；该误差修正不能直接替代成交后的净盈亏。"
+  },
+  {
+    "title": "Another look at measures of forecast accuracy",
+    "year": 2006,
+    "author": "Rob J. Hyndman, Anne B. Koehler",
+    "url": "https://doi.org/10.1016/j.ijforecast.2006.03.001",
+    "identifier": "10.1016/j.ijforecast.2006.03.001",
+    "read_scope": "作者或高校存档摘要",
+    "finding": "若序列取零或尺度不同，一些常见预测误差指标会退化。作者建议用相对于朴素预测误差缩放的平均绝对误差做跨序列比较。",
+    "application": "按股票比较预测质量时可同时列缩放误差与基准分母；账户层继续按实际美元损益统计。"
+  },
+  {
+    "title": "A note on the validity of cross-validation for evaluating autoregressive time series prediction",
+    "year": 2018,
+    "author": "Christoph Bergmeir, Rob J. Hyndman, Bonsoo Koo",
+    "url": "https://doi.org/10.1016/j.csda.2017.11.003",
+    "identifier": "10.1016/j.csda.2017.11.003",
+    "read_scope": "作者或高校存档摘要，并核对作者主页刊出版本",
+    "finding": "标准 K 折在某些纯自回归预测且误差不相关时可用；论文明确给出了保证这一结论所需的条件。",
+    "application": "重复新闻、重叠未来收益窗口不满足上述前提时，采用按日期前推和按事件分组的评估。"
+  },
+  {
+    "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+    "year": 2017,
+    "author": "David R. Roberts, Volker Bahn, Simone Ciuti, Mark S. Boyce, Jane Elith, Gurutzeta Guillera‐Arroita, Severin Hauenstein, José Joaquín Lahoz‐Monfort, Boris Schröder, Wilfried Thuiller, David I. Warton, Brendan Anthony Wintle, Florian Hartig, Carsten F. Dormann",
+    "url": "https://doi.org/10.1111/ecog.02881",
+    "identifier": "10.1111/ecog.02881",
+    "read_scope": "出版方向 Crossref 登记的作者摘要",
+    "finding": "研究综述并模拟了具有时间或分组依赖的数据。分块验证可缓解随机拆分的乐观偏差，但错误的分块也会制造额外的外推难度。",
+    "application": "同一公司同一财报的多篇转载应归在同一组；报告新闻覆盖和股票池变化，解释切分引起的分布差异。"
+  },
+  {
+    "title": "Evaluating time series forecasting models: an empirical study on performance estimation methods",
+    "year": 2020,
+    "author": "Vítor Cerqueira, Luís Torgo, Igor Mozetič",
+    "url": "https://doi.org/10.1007/s10994-020-05910-7",
+    "identifier": "10.1007/s10994-020-05910-7",
+    "read_scope": "作者／机构论文页摘要或研究说明",
+    "finding": "作者比较了 62 条真实序列和三条合成序列。对于存在非平稳变化的真实序列，保留时间顺序的样本外评估给出的误差估计较准确。",
+    "application": "分别公布 167、106、65、78 日各窗口结果。后 78 日已被项目多次查看，应另记真正新增日期的前向表现。"
+  },
+  {
+    "title": "The probability of backtest overfitting",
+    "year": 2016,
+    "author": "David H. Bailey, Jonathan M. Borwein, Marcos López de Prado, Qiji Jim Zhu",
+    "url": "https://doi.org/10.21314/jcf.2016.322",
+    "identifier": "10.21314/jcf.2016.322",
+    "read_scope": "原论文／工作论文开头的作者摘要或方法说明",
+    "finding": "论文提出组合对称交叉验证，用样本内赢家在互补区段的表现评估投资回测过拟合的概率。",
+    "application": "若保存了所有候选的同日收益矩阵，可以研究赢家在互补区间的名次，并单列按时间顺序的前推结果。"
+  },
+  {
+    "title": "The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality",
+    "year": 2014,
+    "author": "David H. Bailey, Marcos López de Prado",
+    "url": "https://doi.org/10.3905/jpm.2014.40.5.094",
+    "identifier": "10.3905/jpm.2014.40.5.094",
+    "read_scope": "原论文／工作论文开头的作者摘要或方法说明",
+    "finding": "折减 Sharpe 比率考虑了多次试验择优和非正态收益两类膨胀来源，强调必须知道试过多少方案。",
+    "application": "在只有一两个极端赚大钱的日子时，记录收益偏度和全部候选数量；单独一条最优净值曲线不足以估计选优影响。"
+  },
+  {
+    "title": "… and the Cross-Section of Expected Returns",
+    "year": 2016,
+    "author": "Campbell R. Harvey, Yan Liu, Caroline Zhu",
+    "url": "https://doi.org/10.1093/rfs/hhv059",
+    "identifier": "10.1093/rfs/hhv059",
+    "read_scope": "作者／机构论文页摘要或研究说明",
+    "finding": "作者将大量横截面因子置于允许相关性的多重检验框架，得到比传统单次检验更高的证据门槛。",
+    "application": "日内策略的有效独立试验数取决于规则相关性；论文的特定因子门槛不可原封移植到仅三只股票的回放。"
+  },
+  {
+    "title": "Backtesting Strategies Based on Multiple Signals",
+    "year": 2015,
+    "author": "Robert Novy‐Marx",
+    "url": "https://doi.org/10.3386/w21329",
+    "identifier": "10.3386/w21329",
+    "read_scope": "作者／机构论文页摘要或研究说明",
+    "finding": "在随机信号中先挑方向、再组合表现最好的若干信号，也能产生显著的历史表现。组合选择本身扩大了搜索空间。",
+    "application": "固定新闻语气、成交额和相对 SPY 的方向与组合方式后再看收益；若改变组合，就作为新的试验登记。"
+  },
+  {
+    "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/ N Portfolio Strategy?",
+    "year": 2009,
+    "author": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+    "url": "https://doi.org/10.1093/rfs/hhm075",
+    "identifier": "10.1093/rfs/hhm075",
+    "read_scope": "作者早期报告摘要，另核对期刊作者摘要",
+    "finding": "作者将多个估计型组合和等权组合做样本外比较。估计误差抵消了优化带来的收益，复杂组合在多组数据上没有稳定胜出。",
+    "application": "给动态增加仓位设置简单的固定仓位对照，比较多赚部分是否来自信号择时，还是只来自平均风险规模变化。"
+  },
+  {
+    "title": "Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps",
+    "year": 2003,
+    "author": "Ravi Jagannathan, Tongshu Ma",
+    "url": "https://doi.org/10.1111/1540-6261.00580",
+    "identifier": "10.1111/1540-6261.00580",
+    "read_scope": "作者／机构论文页摘要或研究说明",
+    "finding": "在均值方差组合中，限制权重可起到压缩协方差估计误差的作用，因此即使真实最优权重存在负值，约束也可能降低样本外风险。",
+    "application": "若新规则减少大亏，先核对当日总敞口是否普遍降低。长短仓和借券条件与论文配置问题不同。"
+  },
+  {
+    "title": "Dynamic Trading with Predictable Returns and Transaction Costs",
+    "year": 2013,
+    "author": "Nicolae B. Gârleanu, Lasse Heje Pedersen",
+    "url": "https://doi.org/10.1111/jofi.12080",
+    "identifier": "10.1111/jofi.12080",
+    "read_scope": "作者／机构论文页摘要或研究说明",
+    "finding": "在收益可预测且交易有成本的模型中，最优持仓向一个前瞻目标逐步调整；衰减较慢的预测对目标权重更大。作者的实证例子使用商品期货。",
+    "application": "给快变的盘中新闻校验执行成本和信号寿命，分别回放每次都调仓、部分调仓及不动作的净结果。"
+  },
+  {
+    "title": "A well-conditioned estimator for large-dimensional covariance matrices",
+    "year": 2004,
+    "author": "Olivier Ledoit, Michael Wolf",
+    "url": "https://doi.org/10.1016/s0047-259x(03)00096-4",
+    "identifier": "10.1016/s0047-259x(03)00096-4",
+    "read_scope": "作者或高校存档摘要",
+    "finding": "作者构造样本协方差与单位矩阵的凸组合，改善高维协方差估计的条件数，并在特定二次损失下给出渐近性质。",
+    "application": "短样本中计算股票间风险时可加入收缩估计对照；三股策略的实际增益仍须用相同交易账本计算。"
+  },
+  {
+    "title": "A Simple, Positive Semi-Definite, Heteroskedasticity and Autocorrelation Consistent Covariance Matrix",
+    "year": 1987,
+    "author": "Whitney K. Newey, Kenneth D. West",
+    "url": "https://doi.org/10.2307/1913610",
+    "identifier": "10.2307/1913610",
+    "read_scope": "作者／机构论文页摘要或研究说明",
+    "finding": "论文给出同时适应异方差和自相关、且构造上半正定的协方差估计，并在给定条件下证明一致性。",
+    "application": "若估计同日净收益差的标准误，可以用预先指定滞后期的 HAC 作为区块自助结果的交叉检查。"
+  },
+  {
+    "title": "Volatility‐Managed Portfolios",
+    "year": 2017,
+    "author": "Alan Moreira, Tyler Muir",
+    "url": "https://doi.org/10.1111/jofi.12513",
+    "identifier": "10.1111/jofi.12513",
+    "read_scope": "出版方向 Crossref 登记的作者摘要",
+    "finding": "作者发现，在多种股票因子及货币套息组合上，高波动期降低风险会改变风险调整后表现。结果依赖波动与预期收益的关系。",
+    "application": "对动态仓位另设同风险的固定或波动缩放对照，区分普遍少持仓与真正选对额外仓位的时间。"
+  },
+  {
+    "title": "The Statistics of Sharpe Ratios",
+    "year": 2002,
+    "author": "Andrew W. Lo",
+    "url": "https://doi.org/10.2469/faj.v58.n4.2453",
+    "identifier": "10.2469/faj.v58.n4.2453",
+    "read_scope": "原论文／工作论文开头的作者摘要或方法说明",
+    "finding": "Sharpe 比率本身有抽样误差。存在时间相关性时，简单用时间平方根年化可能高估表现，还可能改变策略排名。",
+    "application": "先报告每个完整交易日的净美元损益分布；若补充年化 Sharpe，应披露自相关处理和零仓位日。"
+  },
+  {
+    "title": "Does Academic Research Destroy Stock Return Predictability?",
+    "year": 2016,
+    "author": "R. David McLean, Jeffrey Pontiff",
+    "url": "https://doi.org/10.1111/jofi.12365",
+    "identifier": "10.1111/jofi.12365",
+    "read_scope": "出版方向 Crossref 登记的作者摘要",
+    "finding": "对 97 个已发表的横截面预测量，作者观察到样本外及发表后收益下降；代表性赢家的历史表现不能等同于后续表现。",
+    "application": "冻结候选后逐日保存可执行信号，并把真正新增行情单列。论文的横截面衰减幅度不能外推为本系统的预期缩水比例。"
+  }
+]

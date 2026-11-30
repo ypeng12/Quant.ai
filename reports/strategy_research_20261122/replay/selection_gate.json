@@ -1,0 +1,6 @@
+{
+  "last_78_mean_no_lower_both_costs": false,
+  "all_gain_2000_days_no_fewer": true,
+  "all_loss_2000_days_no_more": true,
+  "passes": false
+}

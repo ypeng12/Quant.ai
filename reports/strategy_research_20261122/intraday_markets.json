@@ -1,0 +1,252 @@
+[
+  {
+    "title": "Bad News Travels Slowly: Size, Analyst Coverage and the Profitability of Momentum Strategies",
+    "year": 1998,
+    "author": "Harrison Hong; Terence Lim; Jeremy C. Stein",
+    "url": "https://www.nber.org/papers/w6553",
+    "identifier": "10.3386/w6553",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "作者检验公司信息逐步扩散的中期动量解释。忽略最小且交易困难的股票后，动量利润随公司规模增大而衰减；同规模下，较少分析师覆盖的历史输家表现出更明显的关系。",
+    "application": "单列新闻覆盖密度和原持仓多空方向；这项中期研究不足以判断 NVDA、TSLA 盘中应在第几分钟加仓。"
+  },
+  {
+    "title": "The Cross-Section of Volatility and Expected Returns",
+    "year": 2004,
+    "author": "Andrew Ang; Robert J. Hodrick; Yuhang Xing; Xiaoyan Zhang",
+    "url": "https://www.nber.org/papers/w10852",
+    "identifier": "10.3386/w10852",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "作者发现，相对传统市场、规模和价值因子的特质波动率很高的股票在样本中后续平均回报较低；高总波动风险敏感度的股票也有较低平均回报。",
+    "application": "将高波动与高预期收益分别估计。仅凭股票比SPY多动一个百分点增加仓位时，需要留存平常的特质波动尺度。"
+  },
+  {
+    "title": "The Joint Dynamics of Liquidity, Returns, and Volatility across Small and Large Firms",
+    "year": 2005,
+    "author": "Tarun Chordia; Asani Sarkar; Avanidhar Subrahmanyam",
+    "url": "https://www.newyorkfed.org/research/staff_reports/sr207.html",
+    "identifier": "nyfed:sr207",
+    "read_scope": "纽约联储研究报告的作者摘要",
+    "finding": "纽约联储作者对超过三千个交易日的NYSE大小市值组合建模。大盘股价差较宽时，大小盘间领先滞后更强，大盘股订单流能预测小盘股后续成交价及中间价收益。",
+    "application": "相对SPY的变化可能包含流动性从其他股票传导的部分；比较ETF和同行时保留当时价差与股票规模的差异。"
+  },
+  {
+    "title": "A tug of war: Overnight versus intraday expected returns",
+    "year": 2019,
+    "author": "Dong Lou; Christopher Polk; Spyros Skouras",
+    "url": "https://researchportal.hkust.edu.hk/en/publications/a-tug-of-war-overnight-versus-intraday-expected-returns/",
+    "identifier": "10.1016/j.jfineco.2019.03.011",
+    "read_scope": "作者机构或论文托管页的作者摘要",
+    "finding": "隔夜与日间收益成分各自具有延续性，跨时段则出现相反关系。作者检验的14类策略中，许多策略的盈利集中在一个时段，另一个时段常呈相反符号。",
+    "application": "将前收至开盘的跳空与入场后的盘中收益分别入账。15:55平仓的账户不能把隔夜动量收益算给当天信号。"
+  },
+  {
+    "title": "Intraday periodicity and volatility persistence in financial markets",
+    "year": 1997,
+    "author": "Torben G. Andersen; Tim Bollerslev",
+    "url": "https://doi.org/10.1016/s0927-5398(97)00004-2",
+    "identifier": "10.1016/s0927-5398(97)00004-2",
+    "read_scope": "作者高校副本PDF首页摘要和引言首段（扫描件识读）",
+    "finding": "外汇和股票的高频波动随交易时段系统变化。作者显式建模日内周期后，才能辨认市场内和市场间的波动持续性。",
+    "application": "强弱阈值应与同股同钟点的过去分布作对照；只能用交易前已有的样本估计。论文没有给出适合本策略的百分点门槛。"
+  },
+  {
+    "title": "Cross-Sectional Dispersion of Risk in Trading Time",
+    "year": 2019,
+    "author": "Torben G. Andersen; Martin Thyrsgaard; Viktor Todorov",
+    "url": "https://www.nber.org/papers/w26329",
+    "identifier": "10.3386/w26329",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "标普500成分股的市场贝塔横截面离散度在开盘时较高，随后下降，收盘时低于开盘的一半；宏观公告日的形状也会变化。",
+    "application": "直接减去SPY收益默认市场敞口系数为1。可检验历史同期估计的贝塔残差，并报告开盘窗口的估计不确定性。"
+  },
+  {
+    "title": "Emergence of statistically validated financial intraday lead-lag relationships",
+    "year": 2014,
+    "author": "Curme, Chester; Tumminello, Michele; Mantegna, Rosario N.; Stanley, H. Eugene; Kenett, Dror Y.",
+    "url": "https://arxiv.org/abs/1401.0462",
+    "identifier": "arxiv:1401.0462",
+    "read_scope": "作者机构或论文托管页的作者摘要",
+    "finding": "比较2002–03与2011–12两段高频成交数据，作者在对全部股票配对作多重检验后仍发现领先滞后关系；识别出的联系数量依赖取样频率。",
+    "application": "若扩展到用同行领先预测目标股，应先登记配对与频率，并按全部候选数评估误报。仅用相关网络无法计算可实现净收益。"
+  },
+  {
+    "title": "High Frequency Lead/lag Relationships - Empirical facts",
+    "year": 2011,
+    "author": "Huth, Nicolas; Abergel, Frédéric",
+    "url": "https://arxiv.org/abs/1111.7103",
+    "identifier": "arxiv:1111.7103",
+    "read_scope": "作者机构或论文托管页的作者摘要",
+    "finding": "逐笔数据中流动性较高的资产往往领先，关系随日内时段和公告变化。样本对下一次中间价变化有预测力，但简单市价单交易被价差吞没。",
+    "application": "评估基准股或ETF领先信号时，分别记录中间价方向、下一可成交价格和费用；不能按同时发生的中间价成交。"
+  },
+  {
+    "title": "Dynamic Volume-Return Relation of Individual Stocks",
+    "year": 2001,
+    "author": "Guillermo Llorente; Roni Michaely; Gideon Saar; Jiang Wang",
+    "url": "https://www.nber.org/papers/w8312",
+    "identifier": "10.3386/w8312",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "在NYSE及AMEX个股日频数据中，成交量与收益自相关的关系因股票而异。作者模型将风险分担产生的反转和信息交易产生的延续区分开。",
+    "application": "异常成交只作为活动指标。公司消息、个股自身方向和基准相对走势分别记录，以便比较有无信息事件的突破。"
+  },
+  {
+    "title": "Trading Volume and Serial Correlation in Stock Returns",
+    "year": 1992,
+    "author": "John Y. Campbell; Sanford J. Grossman; Jiang Wang",
+    "url": "https://www.nber.org/papers/w4193",
+    "identifier": "10.3386/w4193",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "股票指数日收益的序列相关性随成交量上升而下降。作者用做市商承接流动性交易压力解释高量下跌后预期收益可能回升。",
+    "application": "把放量下跌继续空与放量下跌后的反弹分别验证。日频指数结果不能直接转成三股五分钟做空规则。"
+  },
+  {
+    "title": "The High‐Volume Return Premium",
+    "year": 2001,
+    "author": "Simon Gervais; Ron Kaniel; Dan H. Mingelgrin",
+    "url": "https://doi.org/10.1111/0022-1082.00349",
+    "identifier": "10.1111/0022-1082.00349",
+    "read_scope": "出版商向Crossref登记的作者摘要",
+    "finding": "日或周成交量异常高的股票，随后一月平均较强；异常低的股票随后较弱。作者认为交易活跃提高了能见度和后续需求。",
+    "application": "当日相对成交额可作观察项。其原始期限是随后一个月，不能据此认定当日突破会延续到收盘。"
+  },
+  {
+    "title": "Price Momentum and Trading Volume",
+    "year": 2000,
+    "author": "Charles M.C. Lee; Bhaskaran Swaminathan",
+    "url": "https://doi.org/10.1111/0022-1082.00280",
+    "identifier": "10.1111/0022-1082.00280",
+    "read_scope": "出版商向Crossref登记的作者摘要",
+    "finding": "历史换手率与中期动量的幅度、持续性有关，高换手赢家和低换手输家的长期反转更快。",
+    "application": "分开持久的高换手属性与开盘突然放量，避免把月年尺度的证券差异当成今天的新信息。"
+  },
+  {
+    "title": "Do Industries Explain Momentum?",
+    "year": 1999,
+    "author": "Tobias J. Moskowitz; Mark Grinblatt",
+    "url": "https://doi.org/10.1111/0022-1082.00146",
+    "identifier": "10.1111/0022-1082.00146",
+    "read_scope": "出版商向Crossref登记的作者摘要",
+    "finding": "控制行业动量后，作者样本中个股赢家输家组合的动量利润明显下降。直接交易行业层面的动量仍有预测力。",
+    "application": "NVDA、SNDK共同受半导体板块影响，可补充同期行业ETF相对收益，与只减SPY的信号对照。行业动量原研究并非日内执行验证。"
+  },
+  {
+    "title": "Reversals and the Returns to Liquidity Provision",
+    "year": 2023,
+    "author": "Wei Dai; Mamdouh Medhat; Robert Novy-Marx; Savina Rizova",
+    "url": "https://www.nber.org/papers/w30917",
+    "identifier": "10.3386/w30917",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "短期反转有不同时间尺度：高波动伴随较快且初始更强的反转，低换手则伴随更持久、最终幅度更大的反转。",
+    "application": "核对哪些亏损反弹来自短暂流动性冲击；把波动与换手分别分组，并把未改变持仓的同期结果作为基准。"
+  },
+  {
+    "title": "When are Contrarian Profits Due to Stock Market Overreaction?",
+    "year": 1989,
+    "author": "Andrew W. Lo; A. Craig MacKinlay",
+    "url": "https://www.nber.org/papers/w2977",
+    "identifier": "10.3386/w2977",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "反向组合即使在每只股票自身收益没有序列相关时也可能赚钱。股票间的交叉自协方差和领先滞后能产生组合层面的反转收益。",
+    "application": "解释减仓效果时把个股后续走势与同期市场、同业走势拆分，避免用组合获利来断定个股发生了过度反应。"
+  },
+  {
+    "title": "Two-Sided Markets and Intertemporal Trade Clustering: Insights into Trading Motives",
+    "year": 2006,
+    "author": "Asani Sarkar; Robert A. Schwartz",
+    "url": "https://www.newyorkfed.org/research/staff_reports/sr246.html",
+    "identifier": "nyfed:sr246",
+    "read_scope": "纽约联储研究报告的作者摘要",
+    "finding": "在NYSE和Nasdaq，有无新闻以及不同时段都可观察到买方和卖方主动成交同时聚集。控制订单失衡等变量后，双边聚集与波动升高和交易成本降低同时相关。",
+    "application": "放量可以成为确认参与度的门槛，方向仍应来自已闭合价格或公司证据。成交活跃本身无法识别单边知情买盘。"
+  },
+  {
+    "title": "Variance‐ratio Statistics and High‐frequency Data: Testing for Changes in Intraday Volatility Patterns",
+    "year": 2001,
+    "author": "Torben G. Andersen; Tim Bollerslev; Ashish Das",
+    "url": "https://doi.org/10.1111/0022-1082.00326",
+    "identifier": "10.1111/0022-1082.00326",
+    "read_scope": "出版商向Crossref登记的作者摘要",
+    "finding": "作者针对高频波动结构构造稳健检验。在东京取消午间外汇交易限制的案例中，常规方差比与一个异常值曾让变动看起来更普遍，重新检验后只在午间区间能辨认变化。",
+    "application": "用于集中仓位的同钟历史样本很短，宜对个别极端日的影响作检查；外汇交易制度案例只支持测量方法。"
+  },
+  {
+    "title": "Predicting Volatility: Getting the Most out of Return Data Sampled at Different Frequencies",
+    "year": 2004,
+    "author": "Eric Ghysels; Pedro Santa-Clara; Rossen Valkanov",
+    "url": "https://www.nber.org/papers/w10914",
+    "identifier": "10.3386/w10914",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "用股票数据比较多种波动指标和取样频率时，五分钟绝对收益构造的日度已实现幂表现好；直接塞入所有五分钟数据未进一步改善预测。",
+    "application": "构造风险尺度先尝试只用历史完整交易日的简单汇总；新增盘中参数需要单独证明有增量。"
+  },
+  {
+    "title": "Real-Time Price Discovery in Stock, Bond and Foreign Exchange Markets",
+    "year": 2005,
+    "author": "Torben G. Andersen; Tim Bollerslev; Francis X. Diebold; Clara Vega",
+    "url": "https://www.nber.org/papers/w11312",
+    "identifier": "10.3386/w11312",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "美国、德国、英国的高频期货收益会在美国宏观意外消息附近跳动。样本中同类坏消息对股市的反应可随扩张和衰退状态改变。",
+    "application": "将已知宏观发布时间和公司事件分开记账，比较同一时刻的市场反应；宏观共振容易被误认为公司新闻的方向。"
+  },
+  {
+    "title": "Do ETFs Increase Volatility?",
+    "year": 2014,
+    "author": "Itzhak Ben-David; Francesco Franzoni; Rabih Moussawi",
+    "url": "https://www.nber.org/papers/w20071",
+    "identifier": "10.3386/w20071",
+    "read_scope": "NBER工作论文发布页的作者摘要",
+    "finding": "利用ETF持股比例的机械变化，作者发现更高ETF持有与标的股票更强日内及日度波动有关，并提供套利交易与换手增加的证据。",
+    "application": "个股放量或随指数急动时应保留行业、基准同步变化的记录。ETF关系本身不足以证明某家公司有新的独立信息。"
+  },
+  {
+    "title": "The Pre-FOMC Announcement Drift",
+    "year": 2011,
+    "author": "David O. Lucca; Emanuel Moench",
+    "url": "https://www.newyorkfed.org/research/staff_reports/sr512.html",
+    "identifier": "nyfed:sr512",
+    "read_scope": "作者机构或论文托管页的作者摘要",
+    "finding": "纽约联储作者在其历史样本中发现计划内FOMC决议公布之前，美股已有较大的平均超额收益；并非所有美国宏观公告都有相同结果。",
+    "application": "记录美联储预定决议日和公告前后窗口，评估公司信号是否承担了宏观风险。经验来自该报告的历史区间。"
+  },
+  {
+    "title": "The Overnight Drift",
+    "year": 2020,
+    "author": "Nina Boyarchenko; Lars C. Larsen; Paul Whelan",
+    "url": "https://www.newyorkfed.org/research/staff_reports/sr917",
+    "identifier": "nyfed:sr917",
+    "read_scope": "作者机构或论文托管页的作者摘要",
+    "finding": "纽约联储作者在样本中发现美股隔夜收益集中在欧洲市场开盘附近，并与前一美股收盘时的订单失衡相关。抛售后隔夜反转强于上涨后的反转。",
+    "application": "对前收至今开产生的跳空单独分类，日内空仓策略只能在盘中交易自己实际获得的部分。"
+  },
+  {
+    "title": "When do stop-loss rules stop losses?",
+    "year": 2014,
+    "author": "Kathryn M. Kaminski; Andrew W. Lo",
+    "url": "https://dspace.mit.edu/entities/publication/bb69ca4b-0cdc-487f-831d-63b2e84fafee",
+    "identifier": "10.1016/j.finmar.2013.07.001",
+    "read_scope": "MIT机构库作者摘要与期刊引文；年份取期刊版",
+    "finding": "以日频指数期货买入持有为对照，作者研究累计亏损后降低敞口的规则；在较低取样频率下，部分止损政策兼有降低波动和提高期望回报的结果。",
+    "application": "以原持仓为对照测量退出价值，并报告继续持有后重回盈利的机会损失。该研究没有验证五分钟执行或某个固定金额。"
+  },
+  {
+    "title": "The 52‐Week High and Momentum Investing",
+    "year": 2004,
+    "author": "THOMAS J. GEORGE; CHUAN‐YANG HWANG",
+    "url": "https://doi.org/10.1111/j.1540-6261.2004.00695.x",
+    "identifier": "10.1111/j.1540-6261.2004.00695.x",
+    "read_scope": "出版商向Crossref登记的作者摘要",
+    "finding": "作者发现距离52周高点的远近比过去的个股或行业收益更能解释样本中的部分中期动量；以该指标预测的收益没有表现出相同长期反转。",
+    "application": "历史高点可作为长期背景分组。计算时使用截至昨日的高点，另行检验它是否改善十五分钟开盘区间的判断。"
+  },
+  {
+    "title": "End-of-Day Reversal",
+    "year": 2026,
+    "author": "Guido Baltussen; Zhi Da; Amar Soebhag",
+    "url": "https://academicweb.nd.edu/~zda/EOD.pdf",
+    "identifier": "ssrn:5039009",
+    "read_scope": "作者高校工作论文PDF首页摘要（2026年9月版本）",
+    "finding": "作者发现个股当日横截面弱势者在收盘前最后30分钟受到向上的价格压力，形成尾盘反转，并讨论散户逢低买入及空头风险管理。该结果与市场指数的日内延续可同时存在。",
+    "application": "若扩大到尾盘交易，分别核算个股和市场的方向，特别记录做空当日弱势股后回补的损益。这里只读到作者工作论文版本。"
+  }
+]

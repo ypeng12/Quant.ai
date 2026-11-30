@@ -1,0 +1,33 @@
+{
+  "registered_utc": "2026-11-22T22:07:00.446756+00:00",
+  "purpose": "A literature-informed, pre-specified research challenger. These historical windows have been studied before.",
+  "policy": "Retain all original entry and exit instructions. At original relative-strength eligible base orders only, an extra purchase/sale requires current 2\u20133 completed five-minute dollar-volume proxy at least its same-clock median over the prior 14 full XNYS sessions. A fresh issuer-led FinBERT headline favoring the position may substitute for below-median activity; an opposite fresh headline vetoes the extra. Missing history falls back to the base order. No profit threshold.",
+  "windows": {
+    "older1": 167,
+    "older2": 106,
+    "development": 65,
+    "evaluation": 78
+  },
+  "diagnostic": {
+    "date": "2026-11-20",
+    "starting_equity": 46977.15
+  },
+  "reset_equity": 50000,
+  "cost_bps_per_side": [
+    5,
+    15
+  ],
+  "arms": [
+    "capped",
+    "selective",
+    "activity",
+    "tone_proxy",
+    "tone_observed"
+  ],
+  "base_news": "Same parent fills in all arms; earlier 273 sessions price only; later 143 sessions use the existing vendor-clock issuer-event ledger. Clock contrast changes only the new sizing card.",
+  "fees": "Integer shares, next observed open, cost each side, post-fill gross limit 95%, no margin funding stress in this 1x study.",
+  "decision": "Observed-clock challenger versus original selective. Require mean net daily P&L at least baseline in evaluation at both 5 and 15bp; and gain>=2000 days no fewer and loss<=-2000 days no more in all 416 sessions at 5bp. Diagnostics do not determine selection. Passing only qualifies for further prospective observation, not deployment.",
+  "timing_null": "At 5bp, condition on the original eligible offers. Shuffle the strict challenger's requested boost flags within chronological window, symbol, sleeve, and long/short side. Maintain the exact number of requests in each group and rerun the whole integer-capital ledger per day. Post-hoc conditional diagnostic, unable to guarantee equal funded notional or exchangeability; no future P&L used to assign flags. 499 permutations, RNG seed 20261122. Net delta from capped, with all and last-window comparisons.",
+  "paired_uncertainty": "5000 five-day moving-block bootstrap replicates of matched daily net deltas vs selective. Within each chronological window draw consecutive blocks with replacement, trim to original window size and pool windows by days. 2.5%/97.5% empirical percentiles, seed 6101122; indicative in a reused sample.",
+  "funding_control": "Report requested/funded counts, funded notional, and actual mean daily dollar exposure across completed closes for the unchanged 1x accounts."
+}

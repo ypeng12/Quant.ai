@@ -1,0 +1,252 @@
+[
+  {
+    "identifier": "10.3386/w6553",
+    "access_url": "https://www.nber.org/papers/w6553",
+    "retrieved_utc": "2026-11-22T21:59:49.207907+00:00",
+    "response_sha256": "8324e30c053f7617ed742461f8d35b79ebd994d583717badfa18258dd524ab2b",
+    "response_bytes": 89790,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 859,
+    "reviewed_abstract_sha256": "3f1029bbe55ca0c275fe45453703a6bf6bf8e252ce0cdff37f5f4a91dc9d22c4"
+  },
+  {
+    "identifier": "10.3386/w10852",
+    "access_url": "https://www.nber.org/papers/w10852",
+    "retrieved_utc": "2026-11-22T21:59:49.372369+00:00",
+    "response_sha256": "173243bb3642cb306f410798c92049634a6376e3b7f2b6bdc144701d7bb29df8",
+    "response_bytes": 88819,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 697,
+    "reviewed_abstract_sha256": "21bbb72e823d34467d87cf662ef1b3aa43e8859fce5f8a71756fa6bb478d5e7d"
+  },
+  {
+    "identifier": "nyfed:sr207",
+    "access_url": "https://www.newyorkfed.org/research/staff_reports/sr207.html",
+    "retrieved_utc": "2026-11-22T22:03:44.413852+00:00",
+    "response_sha256": "3bc3fee084383d8fb4f39514679d0a65ff01405e4a1273b27a85cff8da09b463",
+    "response_bytes": 98966,
+    "reading_scope": "纽约联储研究报告的作者摘要",
+    "reviewed_abstract_chars": 950,
+    "reviewed_abstract_sha256": "49e8e9e5f7b2457bd77054d7e5ced78120ac5c250e7670b6b8a444a60e239105"
+  },
+  {
+    "identifier": "10.1016/j.jfineco.2019.03.011",
+    "access_url": "https://researchportal.hkust.edu.hk/en/publications/a-tug-of-war-overnight-versus-intraday-expected-returns/",
+    "retrieved_utc": "2026-11-22T21:59:52.093499+00:00",
+    "response_sha256": "c27a4662f2d00020123fac0655c5a9114a1a60a098d634780425c8392ed33267",
+    "response_bytes": 48235,
+    "reading_scope": "作者机构或论文托管页的作者摘要",
+    "reviewed_abstract_chars": 1009,
+    "reviewed_abstract_sha256": "16fde317c303e84024780348130474bfe9950014e6a4338df87f81dc9c5a7bf2"
+  },
+  {
+    "identifier": "10.1016/s0927-5398(97)00004-2",
+    "access_url": "https://public.econ.duke.edu/~boller/Published_Papers/joef_97.pdf",
+    "retrieved_utc": "2026-11-22T22:02:31.642536+00:00",
+    "response_sha256": "d9e7f09e5ff1ec88afc389ad86c84919940336c163adc296e15197deed1381d1",
+    "response_bytes": 2001671,
+    "reading_scope": "作者高校副本PDF首页摘要和引言首段（扫描件识读）",
+    "reviewed_abstract_chars": 736,
+    "reviewed_abstract_sha256": "3c19b0d12dcb704dfcd654b2124591460abc81c5bef0510085b215aee2160d15"
+  },
+  {
+    "identifier": "10.3386/w26329",
+    "access_url": "https://www.nber.org/papers/w26329",
+    "retrieved_utc": "2026-11-22T21:59:49.300818+00:00",
+    "response_sha256": "0f2fc222cec2eb622c8fbc05b84fda8bc1392492ff1a893942a4affd902d5b69",
+    "response_bytes": 89888,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 1237,
+    "reviewed_abstract_sha256": "9cb0bcde8d1fb04103b860fa88d951ccd3e724a41fd0ea7425c6cd69a900e6e0"
+  },
+  {
+    "identifier": "arxiv:1401.0462",
+    "access_url": "https://arxiv.org/abs/1401.0462",
+    "retrieved_utc": "2026-11-22T22:00:54.786598+00:00",
+    "response_sha256": "b2cce50bc809538a71c93b345201bc7d7a1c85fa3abb48b8fbf25560d0083a44",
+    "response_bytes": 42011,
+    "reading_scope": "作者机构或论文托管页的作者摘要",
+    "reviewed_abstract_chars": 1423,
+    "reviewed_abstract_sha256": "354511946eaa89ddd4f862079e22648397cabc7db5fe0b42107fd5ca0233066d"
+  },
+  {
+    "identifier": "arxiv:1111.7103",
+    "access_url": "https://arxiv.org/abs/1111.7103",
+    "retrieved_utc": "2026-11-22T22:00:54.882850+00:00",
+    "response_sha256": "6198fe4cc8fd445afb2cd480e13d0e09c6b718ced271624a608632e3fcec423d",
+    "response_bytes": 41070,
+    "reading_scope": "作者机构或论文托管页的作者摘要",
+    "reviewed_abstract_chars": 1215,
+    "reviewed_abstract_sha256": "9ee6e70e34efe263f7edad7af43df47d3852b0a769f4f4d2838d777f31d27e43"
+  },
+  {
+    "identifier": "10.3386/w8312",
+    "access_url": "https://www.nber.org/papers/w8312",
+    "retrieved_utc": "2026-11-22T21:59:45.941819+00:00",
+    "response_sha256": "bf92ccac22e1695990accea603c7cd39187863ed5db58d63fe04bc23524c812c",
+    "response_bytes": 88650,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 707,
+    "reviewed_abstract_sha256": "d35f2ebe04f2417cac5fe1be143e321e3c35911b81ebbd226ea368c487490408"
+  },
+  {
+    "identifier": "10.3386/w4193",
+    "access_url": "https://www.nber.org/papers/w4193",
+    "retrieved_utc": "2026-11-22T21:59:45.057325+00:00",
+    "response_sha256": "87b61a1dc697b8837393b7013e5ae06d5ae89c9b27735d2ef48581567aaa1284",
+    "response_bytes": 88388,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 661,
+    "reviewed_abstract_sha256": "a60d581169be54eae7d77c5017f431990888c79ac78559edd175abb72ab7af65"
+  },
+  {
+    "identifier": "10.1111/0022-1082.00349",
+    "access_url": "https://api.crossref.org/works/10.1111/0022-1082.00349",
+    "retrieved_utc": "2026-11-22T21:59:48.821188+00:00",
+    "response_sha256": "cf9e6d28d1e02797475883f9198e74d110a31a0dad502f4e080b4305a3d2fe5e",
+    "response_bytes": 9297,
+    "reading_scope": "出版商向Crossref登记的作者摘要",
+    "reviewed_abstract_chars": 593,
+    "reviewed_abstract_sha256": "fc7b118543478f8754c4a22f2ba658eaef0ad49ecead7591b823f592bdd4f0df"
+  },
+  {
+    "identifier": "10.1111/0022-1082.00280",
+    "access_url": "https://api.crossref.org/works/10.1111/0022-1082.00280",
+    "retrieved_utc": "2026-11-22T21:59:49.511480+00:00",
+    "response_sha256": "1804a8f730fb51a3a0b63c338d5a40788c17ec424eb06f62520dae3b832d6dbf",
+    "response_bytes": 8062,
+    "reading_scope": "出版商向Crossref登记的作者摘要",
+    "reviewed_abstract_chars": 732,
+    "reviewed_abstract_sha256": "bbd705b0847ad50ebc3bcbf843726d1708f68e3485b278baed124dc694a9f2ea"
+  },
+  {
+    "identifier": "10.1111/0022-1082.00146",
+    "access_url": "https://api.crossref.org/works/10.1111/0022-1082.00146",
+    "retrieved_utc": "2026-11-22T21:59:48.811400+00:00",
+    "response_sha256": "3c6828cb0b544e4779c51a76e562547b918d67e2642ae2721023befd38868e7d",
+    "response_bytes": 8073,
+    "reading_scope": "出版商向Crossref登记的作者摘要",
+    "reviewed_abstract_chars": 686,
+    "reviewed_abstract_sha256": "981c238551a665df4e37c7ffab48423e918142b2c70876c439b6717a12949be6"
+  },
+  {
+    "identifier": "10.3386/w30917",
+    "access_url": "https://www.nber.org/papers/w30917",
+    "retrieved_utc": "2026-11-22T21:59:45.900390+00:00",
+    "response_sha256": "5828e2e24648ed6a40ca08eb085f0024a04d3dce4281adc721b7268a7d69c4c4",
+    "response_bytes": 90165,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 420,
+    "reviewed_abstract_sha256": "f5c96c2a40dd544c2dc9a3bed0d7c002c5b4c36928016d3ff144bbb3958167cf"
+  },
+  {
+    "identifier": "10.3386/w2977",
+    "access_url": "https://www.nber.org/papers/w2977",
+    "retrieved_utc": "2026-11-22T21:59:46.051747+00:00",
+    "response_sha256": "7ed32085ff681884aeafe4d0c41e10c5d9849f02fc2b02ebebcdd7f3dd0376a7",
+    "response_bytes": 88329,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 908,
+    "reviewed_abstract_sha256": "fba7340ce99101902e539033abbe486df9cdea26ebfe5138fe1c29a9314a53bb"
+  },
+  {
+    "identifier": "nyfed:sr246",
+    "access_url": "https://www.newyorkfed.org/research/staff_reports/sr246.html",
+    "retrieved_utc": "2026-11-22T22:03:44.126351+00:00",
+    "response_sha256": "c6238232e8b00ff4a1accd12f507c18df354e4cb65d87a6a8c64afdc23ac8270",
+    "response_bytes": 98584,
+    "reading_scope": "纽约联储研究报告的作者摘要",
+    "reviewed_abstract_chars": 860,
+    "reviewed_abstract_sha256": "b2d7d1b0a936477162d53513b50a030ba7007fd483ae9c186fdd4818735a3882"
+  },
+  {
+    "identifier": "10.1111/0022-1082.00326",
+    "access_url": "https://api.crossref.org/works/10.1111/0022-1082.00326",
+    "retrieved_utc": "2026-11-22T22:03:43.484868+00:00",
+    "response_sha256": "8a11416a4530658e8246603aefa9fc681e46ebab191044f94e9d591b75967f93",
+    "response_bytes": 8441,
+    "reading_scope": "出版商向Crossref登记的作者摘要",
+    "reviewed_abstract_chars": 720,
+    "reviewed_abstract_sha256": "c5ce1a3040cef9be61c4d2172defc0c91da05f7009a6377b2e4c4f1ea82e45bb"
+  },
+  {
+    "identifier": "10.3386/w10914",
+    "access_url": "https://www.nber.org/papers/w10914",
+    "retrieved_utc": "2026-11-22T21:59:45.656541+00:00",
+    "response_sha256": "b70dd15e74dbfb29fc3339e41a7dc20072e470e0fa67465711c5fc68dcf43a70",
+    "response_bytes": 89269,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 1002,
+    "reviewed_abstract_sha256": "53c6154c64b327391c3f315d116ac7a9e8cae4ba30ac9815b20f416cbb21e75a"
+  },
+  {
+    "identifier": "10.3386/w11312",
+    "access_url": "https://www.nber.org/papers/w11312",
+    "retrieved_utc": "2026-11-22T21:59:45.443150+00:00",
+    "response_sha256": "cba0dcaf782907798cfedd04914140f8b113e69abce9e3a1c668829188977d85",
+    "response_bytes": 90348,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 1589,
+    "reviewed_abstract_sha256": "ffe975ec355df09f6ab841155523b0bfc6a054f5c67f90fe4b05f4352fec407c"
+  },
+  {
+    "identifier": "10.3386/w20071",
+    "access_url": "https://www.nber.org/papers/w20071",
+    "retrieved_utc": "2026-11-22T21:59:47.932963+00:00",
+    "response_sha256": "0d552cecb21a1da3d2a565be1f8659dad5c5da5b5e5cee13b7606a63893327fc",
+    "response_bytes": 92027,
+    "reading_scope": "NBER工作论文发布页的作者摘要",
+    "reviewed_abstract_chars": 810,
+    "reviewed_abstract_sha256": "a8663bc1025ad6572e15843f042ac14da0bdc1839afa6145d819639c89d173c7"
+  },
+  {
+    "identifier": "nyfed:sr512",
+    "access_url": "https://www.newyorkfed.org/research/staff_reports/sr512.html",
+    "retrieved_utc": "2026-11-22T21:59:51.808364+00:00",
+    "response_sha256": "4374fa1dbcae64ecc8f93d56e34bf6b2334cf4d74318d52ad4fd2df232564d0e",
+    "response_bytes": 103636,
+    "reading_scope": "作者机构或论文托管页的作者摘要",
+    "reviewed_abstract_chars": 858,
+    "reviewed_abstract_sha256": "3532bad7d936a4920d1243c6a6a623d2ed62fd86142b520881fcca669d5adea3"
+  },
+  {
+    "identifier": "nyfed:sr917",
+    "access_url": "https://www.newyorkfed.org/research/staff_reports/sr917",
+    "retrieved_utc": "2026-11-22T21:59:51.838586+00:00",
+    "response_sha256": "fd9f80bfa373796a2c7a2eaf6e8e3ce1ed648c7c498f8b855cacbda498535806",
+    "response_bytes": 104806,
+    "reading_scope": "作者机构或论文托管页的作者摘要",
+    "reviewed_abstract_chars": 719,
+    "reviewed_abstract_sha256": "8f7c3bf700faa48698c68b1152fccf001c36d51f552357943d384d554c62ff10"
+  },
+  {
+    "identifier": "10.1016/j.finmar.2013.07.001",
+    "access_url": "https://dspace.mit.edu/entities/publication/bb69ca4b-0cdc-487f-831d-63b2e84fafee",
+    "retrieved_utc": "2026-11-22T22:00:54.834826+00:00",
+    "response_sha256": "5085098a1b7ef942e5fd2b2374360ea1ac98f58819f0c25a9e824f5161359922",
+    "response_bytes": 607601,
+    "reading_scope": "MIT机构库作者摘要与期刊引文；年份取期刊版",
+    "reviewed_abstract_chars": 630,
+    "reviewed_abstract_sha256": "9f6e7a2541de6cb805651ba9cd7c142d32f9541c418536d3f7616cb50a0e0471"
+  },
+  {
+    "identifier": "10.1111/j.1540-6261.2004.00695.x",
+    "access_url": "https://api.crossref.org/works/10.1111/j.1540-6261.2004.00695.x",
+    "retrieved_utc": "2026-11-22T21:59:49.677134+00:00",
+    "response_sha256": "7216d6c7a6f2972824053accb16e892494d8d6dd78bf514865fa9bc3f3de52bf",
+    "response_bytes": 5604,
+    "reading_scope": "出版商向Crossref登记的作者摘要",
+    "reviewed_abstract_chars": 667,
+    "reviewed_abstract_sha256": "1d1a6ae689033f120572012eeb1b80a2c49bf0d029f984b93cdf14d8c85a768a"
+  },
+  {
+    "identifier": "ssrn:5039009",
+    "access_url": "https://academicweb.nd.edu/~zda/EOD.pdf",
+    "retrieved_utc": "2026-11-22T22:03:43.559573+00:00",
+    "response_sha256": "3cb4d084074dfef8250b915b9c16744c752203b388dc84436f832f465f08638a",
+    "response_bytes": 521601,
+    "reading_scope": "作者高校工作论文PDF首页摘要（2026年9月版本）",
+    "reviewed_abstract_chars": 576,
+    "reviewed_abstract_sha256": "afae36698ccdc4618cd12537921b21db85f79426e3117605cc3ea98226b3559a"
+  }
+]

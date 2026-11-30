@@ -1,0 +1,238 @@
+[
+  {
+    "url": "https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data",
+    "fetched_url": "https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data.md",
+    "retrieved_at_utc": "2026-11-22T21:59:34.811349+00:00",
+    "body_bytes": 22528,
+    "extracted_characters": 14486,
+    "response_sha256": "5a1857f5d0cd4652079dadd45df0a674b370ea725e8ddf2c9f1ccb4ade211f83",
+    "identifier": "https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data",
+    "title": "Real-time Stock Data"
+  },
+  {
+    "url": "https://docs.alpaca.markets/us/docs/margin-and-short-selling",
+    "fetched_url": "https://docs.alpaca.markets/us/docs/margin-and-short-selling.md",
+    "retrieved_at_utc": "2026-11-22T21:59:34.484324+00:00",
+    "body_bytes": 12916,
+    "extracted_characters": 12395,
+    "response_sha256": "1a8bd0e5f12485e46881b08c2074c38d7a41af2a0bc81736fa693e2ed0be1ff7",
+    "identifier": "https://docs.alpaca.markets/us/docs/margin-and-short-selling",
+    "title": "Margin and Short Selling"
+  },
+  {
+    "url": "https://www.nyse.com/trade/auctions",
+    "fetched_url": "https://www.nyse.com/trade/auctions",
+    "retrieved_at_utc": "2026-11-22T21:59:38.986670+00:00",
+    "body_bytes": 185873,
+    "extracted_characters": 4607,
+    "response_sha256": "d0646dcdbf5448a5da510cf319c5ff327bd9d2750054b6a267be2300672a480e",
+    "identifier": "https://www.nyse.com/trade/auctions",
+    "title": "Auctions"
+  },
+  {
+    "url": "https://www.nasdaqtrader.com/Trader.aspx?id=OpenClose",
+    "fetched_url": "https://www.nasdaqtrader.com/Trader.aspx?id=OpenClose",
+    "retrieved_at_utc": "2026-11-22T21:59:41.510078+00:00",
+    "body_bytes": 61035,
+    "extracted_characters": 6918,
+    "response_sha256": "18bb534696791d3eaf9b212a144bc19e9b5e95a756d34e6369b78d0f92059658",
+    "identifier": "https://www.nasdaqtrader.com/Trader.aspx?id=OpenClose",
+    "title": "Opening and Closing Crosses"
+  },
+  {
+    "url": "https://www.luldplan.com/",
+    "fetched_url": "https://www.luldplan.com/",
+    "retrieved_at_utc": "2026-11-22T21:59:36.830335+00:00",
+    "body_bytes": 33589,
+    "extracted_characters": 5358,
+    "response_sha256": "fb0a81117c9ce898fc214f0c4539babf8ec743d3d3bfec105dbad1e448e498af",
+    "identifier": "https://www.luldplan.com/",
+    "title": "Limit Up Limit Down Plan"
+  },
+  {
+    "url": "https://www.nyse.com/publicdocs/nyse/NYSE_MWCB_FAQ.pdf",
+    "accessed_at_utc": "2026-11-22T22:01:30.647495+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "ef648baf2df9c622f4c709ad61d9a91a6dfbd0ba07c352edba06d23074d56bd9",
+    "extracted_characters": 7902,
+    "identifier": "https://www.nyse.com/publicdocs/nyse/NYSE_MWCB_FAQ.pdf",
+    "title": "Market-Wide Circuit Breakers FAQ"
+  },
+  {
+    "url": "https://www.nyse.com/article/understanding-the-market-for-us-equity-market-data",
+    "fetched_url": "https://www.nyse.com/article/understanding-the-market-for-us-equity-market-data",
+    "retrieved_at_utc": "2026-11-22T21:59:41.038448+00:00",
+    "body_bytes": 127618,
+    "extracted_characters": 9993,
+    "response_sha256": "442cfbc104f49d68c017e13d55db583ed84b7aeb1f7f135517ea33a5a6af0823",
+    "identifier": "https://www.nyse.com/article/understanding-the-market-for-us-equity-market-data",
+    "title": "Understanding the Market for U.S. Equity Market Data"
+  },
+  {
+    "url": "https://www.nyse.com/data-products/catalog/daily-taq",
+    "fetched_url": "https://www.nyse.com/data-products/catalog/daily-taq",
+    "retrieved_at_utc": "2026-11-22T21:59:40.001923+00:00",
+    "body_bytes": 81578,
+    "extracted_characters": 660,
+    "response_sha256": "34fd7c7721fbecc53846a0d03d2fb932ceb05ab8cc58aa1301f5e5ef44966d0d",
+    "identifier": "https://www.nyse.com/data-products/catalog/daily-taq",
+    "title": "Daily TAQ"
+  },
+  {
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8",
+    "fetched_url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8",
+    "retrieved_at_utc": "2026-11-22T21:59:43.245412+00:00",
+    "body_bytes": 63327,
+    "extracted_characters": 15788,
+    "response_sha256": "6acb819063b2e1a8181d52cda97c954d6ec5e6ed784669dbb12e513962d75c0a",
+    "identifier": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8",
+    "title": "How to Read an 8-K"
+  },
+  {
+    "url": "https://www.sec.gov/newsroom/press-releases/2024-32",
+    "accessed_at_utc": "2026-11-22T22:01:30.648380+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "c660cf13c27307ff8164ddb339ef96dfc2c05edf77e7d5078b565ddcc511f726",
+    "extracted_characters": 4838,
+    "identifier": "https://www.sec.gov/newsroom/press-releases/2024-32",
+    "title": "SEC Adopts Amendments to Enhance Disclosure of Order Execution Information"
+  },
+  {
+    "url": "https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions-7",
+    "accessed_at_utc": "2026-11-22T22:01:30.648448+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "3edd86c5f7316125b25aea36a488e4060a56affa9a3572d7d017bc18f745158a",
+    "extracted_characters": 17218,
+    "identifier": "https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions-7",
+    "title": "Responses to Frequently Asked Questions Concerning Rule 201 of Regulation SHO"
+  },
+  {
+    "url": "https://www.finra.org/investors/insights/short-interest",
+    "fetched_url": "https://www.finra.org/investors/insights/short-interest",
+    "retrieved_at_utc": "2026-11-22T21:59:45.206987+00:00",
+    "body_bytes": 93051,
+    "extracted_characters": 5246,
+    "response_sha256": "527f555928ea8102918880e0e68c67fdea75ac372f5d84b47b5aae64dcac908a",
+    "identifier": "https://www.finra.org/investors/insights/short-interest",
+    "title": "Short Interest – What It Is, What It Is Not"
+  },
+  {
+    "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2265",
+    "accessed_at_utc": "2026-11-22T22:01:30.648576+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "bf8552f9549598590d111916e93e25ee0d422c98fc201594d3b2c200ff99a96b",
+    "extracted_characters": 12829,
+    "identifier": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2265",
+    "title": "2265. Extended Hours Trading Risk Disclosure"
+  },
+  {
+    "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/5310",
+    "accessed_at_utc": "2026-11-22T22:01:30.648698+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "a148ef7688513db327bde0c788fbd04923c16fa0600ac27310ed1b9bd5e6f3ae",
+    "extracted_characters": 17192,
+    "identifier": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/5310",
+    "title": "5310. Best Execution and Interpositioning"
+  },
+  {
+    "url": "https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets",
+    "fetched_url": "https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets",
+    "retrieved_at_utc": "2026-11-22T21:59:45.423284+00:00",
+    "body_bytes": 90896,
+    "extracted_characters": 3597,
+    "response_sha256": "82bce9c691433fc579ea700a977d965eff0b7ddede56d3b62b1b5c442ef4c22a",
+    "identifier": "https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets",
+    "title": "Stop Orders: Factors to Consider During Volatile Markets"
+  },
+  {
+    "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-celebrates-nasdaq-listing-after-completing-separation",
+    "accessed_at_utc": "2026-11-22T22:01:30.648806+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "3f92da37cae7e3cfecb74537baf8b80a3c53e86a1fa316e666f82feb0206812c",
+    "extracted_characters": 5520,
+    "identifier": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-celebrates-nasdaq-listing-after-completing-separation",
+    "title": "Sandisk Celebrates Nasdaq Listing After Completing Separation from Western Digital"
+  },
+  {
+    "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-fourth-quarter-2025-financial-results",
+    "accessed_at_utc": "2026-11-22T22:01:30.648866+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "929de1e98bd267ab259dd63453f74e4e9cf069a46ec852c843ea48790360874c",
+    "extracted_characters": 13570,
+    "identifier": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-fourth-quarter-2025-financial-results",
+    "title": "Sandisk Reports Fiscal Fourth Quarter 2025 Financial Results"
+  },
+  {
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+    "accessed_at_utc": "2026-11-22T22:01:30.648963+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "ad826995bd82941daa6de4667f7edac8c851f629017758314166032c595a3cf6",
+    "extracted_characters": 14095,
+    "identifier": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+    "title": "NVIDIA Announces Financial Results for First Quarter Fiscal 2025"
+  },
+  {
+    "url": "https://ir.tesla.com/press-release/tesla-fourth-quarter-2024-production-deliveries-and-deployments",
+    "accessed_at_utc": "2026-11-22T22:01:30.649050+00:00",
+    "method": "发布方页面的网页阅读器提取，哈希覆盖返回的文本摘录",
+    "excerpt_sha256": "e497873da6b421b3abad8796b20a30934d8e49bc24d962e6ac24819cc0da14ae",
+    "extracted_characters": 3035,
+    "identifier": "https://ir.tesla.com/press-release/tesla-fourth-quarter-2024-production-deliveries-and-deployments",
+    "title": "Tesla Fourth Quarter 2024 Production, Deliveries & Deployments"
+  },
+  {
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/jofi.12127",
+    "method": "发布方网页阅读器摘录",
+    "excerpt_sha256": "52acbd7498fe67f68303074af58ed23e873422393438949c94bf8954c6a6a031",
+    "extracted_characters": 13100,
+    "accessed_at": "2026-11-22T22:08:27.493608+00:00",
+    "title": "Liquidity Measurement Problems in Fast, Competitive Markets: Expensive and Cheap Solutions",
+    "identifier": "10.1111/jofi.12127"
+  },
+  {
+    "url": "https://doi.org/10.1111/j.1540-6261.1991.tb02683.x",
+    "accessed_url": "https://api.crossref.org/works?query.bibliographic=Inferring+Trade+Direction+from+Intraday+Data&rows=1",
+    "response_sha256": "4058658ed73b53bebf03839f2ae4a93d853dea54406d0e17339134bf38b9cf7f",
+    "response_bytes": 4469,
+    "abstract_characters": 544,
+    "accessed_at": "2026-11-22T22:04:26.414874+00:00",
+    "title": "Inferring Trade Direction from Intraday Data",
+    "identifier": "10.1111/j.1540-6261.1991.tb02683.x"
+  },
+  {
+    "url": "https://www.nyse.com/data-insights/closing-auction-order-impact-size-opportunities-late-in-the-day",
+    "method": "发布方网页阅读器摘录",
+    "excerpt_sha256": "0d05982f1f0cae993b9fb490dea9f498b23cbf42cb1d46e557ff71c5a871cd28",
+    "extracted_characters": 9343,
+    "accessed_at": "2026-11-22T22:08:27.496558+00:00",
+    "title": "Closing Auction Order Impact: Size Opportunities Late in the Day",
+    "identifier": "https://www.nyse.com/data-insights/closing-auction-order-impact-size-opportunities-late-in-the-day"
+  },
+  {
+    "url": "https://www.nyse.com/data-insights/closing-auction-immediate-market-impact-price-drift-and-transaction-cost-of-trading",
+    "method": "发布方网页阅读器摘录",
+    "excerpt_sha256": "004a91d892a044c625f7a336a0c41bb2dfe390de63f42d892258b41c4cbdb6df",
+    "extracted_characters": 10771,
+    "accessed_at": "2026-11-22T22:08:27.496809+00:00",
+    "title": "Closing Auction: Immediate market impact, price drift and transaction cost of trading",
+    "identifier": "https://www.nyse.com/data-insights/closing-auction-immediate-market-impact-price-drift-and-transaction-cost-of-trading"
+  },
+  {
+    "url": "https://www.sec.gov/rules-regulations/2000/08/selective-disclosure-insider-trading",
+    "method": "发布方网页阅读器摘录",
+    "excerpt_sha256": "1578d27d533e085a9b85d73b6ce7585fb619453f04160b1e20ef928b1549ce59",
+    "extracted_characters": 19548,
+    "accessed_at": "2026-11-22T22:08:27.497124+00:00",
+    "title": "Selective Disclosure and Insider Trading",
+    "identifier": "https://www.sec.gov/rules-regulations/2000/08/selective-disclosure-insider-trading"
+  },
+  {
+    "url": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures",
+    "method": "发布方网页阅读器摘录",
+    "excerpt_sha256": "3cafc01a8813790712c15b8b6958943fe7d1da8ddc77db5fc3f7f61cf8582cd8",
+    "extracted_characters": 17450,
+    "accessed_at": "2026-11-22T22:08:27.497477+00:00",
+    "title": "Non-GAAP Financial Measures: Compliance and Disclosure Interpretations",
+    "identifier": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+  }
+]

@@ -1,0 +1,252 @@
+[
+  {
+    "title": "Real-time Stock Data",
+    "year": null,
+    "author": "Alpaca",
+    "url": "https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data",
+    "identifier": "https://docs.alpaca.markets/us/docs/real-time-stock-pricing-data",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "分钟柱生成后，迟到的成交可能产生更新柱；成交更正另有消息。",
+    "application": "事后下载的五分钟柱可能已被修订。观察器应保存首次决策时的数据版本。"
+  },
+  {
+    "title": "Margin and Short Selling",
+    "year": null,
+    "author": "Alpaca",
+    "url": "https://docs.alpaca.markets/us/docs/margin-and-short-selling",
+    "identifier": "https://docs.alpaca.markets/us/docs/margin-and-short-selling",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "资产是否可做空与易借、难借状态有关，难借可能另需券源；购买力还受账户和证券条件影响。",
+    "application": "历史模型产生做空信号时另记券源缺口，不能从K线证明能借到股票。"
+  },
+  {
+    "title": "Auctions",
+    "year": null,
+    "author": "NYSE",
+    "url": "https://www.nyse.com/trade/auctions",
+    "identifier": "https://www.nyse.com/trade/auctions",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "NYSE 的指定做市商可在09:30后才为个股开盘，各市场的撮合时间及不平衡信息发布有区别。",
+    "application": "首15分钟的异常量含开盘机制影响，用同股票、同钟窗作参照更可解释。"
+  },
+  {
+    "title": "Opening and Closing Crosses",
+    "year": null,
+    "author": "Nasdaq",
+    "url": "https://www.nasdaqtrader.com/Trader.aspx?id=OpenClose",
+    "identifier": "https://www.nasdaqtrader.com/Trader.aspx?id=OpenClose",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "纳斯达克公开开收盘撮合安排，开盘前和临收盘发布订单不平衡信息，专用订单有资格限制。",
+    "application": "开盘集合成交与之后连续交易分开，普通成交量不能充当当时的订单不平衡信号。"
+  },
+  {
+    "title": "Limit Up Limit Down Plan",
+    "year": null,
+    "author": "LULD Plan Participants",
+    "url": "https://www.luldplan.com/",
+    "identifier": "https://www.luldplan.com/",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "个股价格带以此前五分钟的参考价格为基础；处于极限状态后可能触发交易暂停。",
+    "application": "止损和做空策略在急跌时特别需要核验停牌与报价，普通OHLC柱不足以重建成交队列。"
+  },
+  {
+    "title": "Market-Wide Circuit Breakers FAQ",
+    "year": null,
+    "author": "NYSE",
+    "url": "https://www.nyse.com/publicdocs/nyse/NYSE_MWCB_FAQ.pdf",
+    "identifier": "https://www.nyse.com/publicdocs/nyse/NYSE_MWCB_FAQ.pdf",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "全市场熔断参考标普500相对前收的7%、13%、20%三个跌幅，较低两档触发还取决于时段。",
+    "application": "整市中断和个股独自走弱是两类现象，对照基准本身交易是否连续也要检查。"
+  },
+  {
+    "title": "Understanding the Market for U.S. Equity Market Data",
+    "year": null,
+    "author": "NYSE",
+    "url": "https://www.nyse.com/article/understanding-the-market-for-us-equity-market-data",
+    "identifier": "https://www.nyse.com/article/understanding-the-market-for-us-equity-market-data",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "交易所说明合并行情与专有产品互补，前者给全市场基础报价成交，专有产品可提供更深的单所信息。",
+    "application": "仅有合并五分钟柱时报告量价条件；挂单深度、排队和撤单另需数据。"
+  },
+  {
+    "title": "Daily TAQ",
+    "year": null,
+    "author": "NYSE",
+    "url": "https://www.nyse.com/data-products/catalog/daily-taq",
+    "identifier": "https://www.nyse.com/data-products/catalog/daily-taq",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "逐日历史数据含全市场成交、报价、NBBO 及管理消息。",
+    "application": "未来有权限时可直接比较决策时点买卖报价与下一成交，本轮五分钟回放不能恢复这一差额。"
+  },
+  {
+    "title": "How to Read an 8-K",
+    "year": null,
+    "author": "U.S. SEC Investor.gov",
+    "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8",
+    "identifier": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/how-read-8",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "多数重大事项通常在四个工作日内申报，业绩新闻稿可以早于对应8-K；条目2.02涉及经营结果。",
+    "application": "区分事件发生、新闻首次披露、申报被接受和系统收到四个时刻。"
+  },
+  {
+    "title": "SEC Adopts Amendments to Enhance Disclosure of Order Execution Information",
+    "year": 2024,
+    "author": "U.S. SEC",
+    "url": "https://www.sec.gov/newsroom/press-releases/2024-32",
+    "identifier": "https://www.sec.gov/newsroom/press-releases/2024-32",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "规则修订按订单大小及类型细分执行，增加有效价差相对报价价差、执行时间等衡量。",
+    "application": "固定5个基点便于横比；真实集中仓位应另按单量和方向核对执行质量。"
+  },
+  {
+    "title": "Responses to Frequently Asked Questions Concerning Rule 201 of Regulation SHO",
+    "year": null,
+    "author": "U.S. SEC",
+    "url": "https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions-7",
+    "identifier": "https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions-7",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "相对前一常规交易日收盘下跌至少10%可能触发卖空价格测试，通常延续到下一交易日并有例外。",
+    "application": "把下跌时的模拟空单记录为待验证成交；需当时标记及全国最佳买价才可判断单笔可执行性。"
+  },
+  {
+    "title": "Short Interest – What It Is, What It Is Not",
+    "year": null,
+    "author": "FINRA",
+    "url": "https://www.finra.org/investors/insights/short-interest",
+    "identifier": "https://www.finra.org/investors/insights/short-interest",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "空头余额为定期未平仓快照，日度卖空成交量反映成交，无法直接推出净空头仓位。",
+    "application": "金融情绪逻辑不能把高卖空成交量直接读成投资者净看空。"
+  },
+  {
+    "title": "2265. Extended Hours Trading Risk Disclosure",
+    "year": null,
+    "author": "FINRA",
+    "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2265",
+    "identifier": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/2265",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "规则列示延长交易时段可能出现较低流动性、更宽价差、资讯影响放大等情况。",
+    "application": "盘前披露可以是背景，但不能以常规时段成本假设回填盘前买卖。"
+  },
+  {
+    "title": "5310. Best Execution and Interpositioning",
+    "year": null,
+    "author": "FINRA",
+    "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/5310",
+    "identifier": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/5310",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "执行质量衡量须考虑当时市场性质、交易大小、类型和可接入的报价。",
+    "application": "对大额集中单的容量应以报价与成交规模另行验证，回放的收益排名不足以说明实际执行质量。"
+  },
+  {
+    "title": "Stop Orders: Factors to Consider During Volatile Markets",
+    "year": null,
+    "author": "FINRA",
+    "url": "https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets",
+    "identifier": "https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "触发后转成市价单时，执行价在剧烈波动中可能明显偏离设定价格。",
+    "application": "将减仓意图和真实或者模拟成交分栏，避免把触发金额误报成最大可亏损额。"
+  },
+  {
+    "title": "Sandisk Celebrates Nasdaq Listing After Completing Separation from Western Digital",
+    "year": 2025,
+    "author": "Sandisk",
+    "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-celebrates-nasdaq-listing-after-completing-separation",
+    "identifier": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-celebrates-nasdaq-listing-after-completing-separation",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "公司宣布完成分拆，并于2025年2月24日以 SNDK 代码作为独立上市公司开始交易。",
+    "application": "计算14个交易日的相对活动基准前核实证券身份与历史覆盖；不拼接旧主体。"
+  },
+  {
+    "title": "Sandisk Reports Fiscal Fourth Quarter 2025 Financial Results",
+    "year": 2025,
+    "author": "Sandisk",
+    "url": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-fourth-quarter-2025-financial-results",
+    "identifier": "https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-fourth-quarter-2025-financial-results",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "公告把已实现季度业绩与下一财季展望分列，并同时列出不同会计口径。",
+    "application": "610 应保存期间、指标和会计口径；没有当时期望值时，乐观展望不足以判定超预期。"
+  },
+  {
+    "title": "NVIDIA Announces Financial Results for First Quarter Fiscal 2025",
+    "year": 2024,
+    "author": "NVIDIA",
+    "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+    "identifier": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "同一公告包含当季营收、下一季展望及十拆一的股份调整公告。",
+    "application": "提取多个事件类型，避免把拆股后机械的价格变化用于训练利空标签。"
+  },
+  {
+    "title": "Tesla Fourth Quarter 2024 Production, Deliveries & Deployments",
+    "year": 2025,
+    "author": "Tesla",
+    "url": "https://ir.tesla.com/press-release/tesla-fourth-quarter-2024-production-deliveries-and-deployments",
+    "identifier": "https://ir.tesla.com/press-release/tesla-fourth-quarter-2024-production-deliveries-and-deployments",
+    "read_scope": "发布方原页的相关正文或规则条款",
+    "finding": "公司先公布交付及储能部署，明确这些只是两项规模指标，净收入与现金流随后公布。",
+    "application": "交付披露可标记公司事件，不能把交付量直接当作已经公布的盈利惊喜。"
+  },
+  {
+    "title": "Liquidity Measurement Problems in Fast, Competitive Markets: Expensive and Cheap Solutions",
+    "year": 2014,
+    "author": "Craig W. Holden, Stacey Jacobsen",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/jofi.12127",
+    "identifier": "10.1111/jofi.12127",
+    "read_scope": "作者摘要",
+    "finding": "与日度逐笔库比较，按秒时间戳、漏记撤回报价等使月度库估计的价差和价格冲击失真。",
+    "application": "从五分钟柱得出的成交额可以衡量活动，无法直接估计有效买卖价差。"
+  },
+  {
+    "title": "Inferring Trade Direction from Intraday Data",
+    "year": 1991,
+    "author": "Charles M. C. Lee, Mark J. Ready",
+    "url": "https://doi.org/10.1111/j.1540-6261.1991.tb02683.x",
+    "identifier": "10.1111/j.1540-6261.1991.tb02683.x",
+    "read_scope": "作者摘要",
+    "finding": "使用逐笔报价判交易方向时，报价可能比触发它的成交更早入库，价差内部的成交也难分类。",
+    "application": "当前项目把成交额当参与度；该指标本身不能判断主动买入或主动卖出。"
+  },
+  {
+    "title": "Closing Auction Order Impact: Size Opportunities Late in the Day",
+    "year": 2024,
+    "author": "NYSE",
+    "url": "https://www.nyse.com/data-insights/closing-auction-order-impact-size-opportunities-late-in-the-day",
+    "identifier": "https://www.nyse.com/data-insights/closing-auction-order-impact-size-opportunities-late-in-the-day",
+    "read_scope": "发布方研究正文或规则问答相关章节",
+    "finding": "对临近收盘的不平衡消息研究显示，许多大额竞价单被吸收，影响与是否为指数调仓日有关。",
+    "application": "尾盘流动性比较应标注竞价和调仓时段，不能把竞价样本外推至连续交易。"
+  },
+  {
+    "title": "Closing Auction: Immediate market impact, price drift and transaction cost of trading",
+    "year": 2023,
+    "author": "NYSE",
+    "url": "https://www.nyse.com/data-insights/closing-auction-immediate-market-impact-price-drift-and-transaction-cost-of-trading",
+    "identifier": "https://www.nyse.com/data-insights/closing-auction-immediate-market-impact-price-drift-and-transaction-cost-of-trading",
+    "read_scope": "发布方研究正文或规则问答相关章节",
+    "finding": "用竞价订单不平衡变化相对股票平均收盘竞价量分组，衡量接下来多次更新的参考价变化；冲击随订单规模变化。",
+    "application": "额外仓位带来的成交成本需相对同期可用流动性衡量；本项目中位成交额只是代理。"
+  },
+  {
+    "title": "Selective Disclosure and Insider Trading",
+    "year": 2000,
+    "author": "U.S. SEC",
+    "url": "https://www.sec.gov/rules-regulations/2000/08/selective-disclosure-insider-trading",
+    "identifier": "https://www.sec.gov/rules-regulations/2000/08/selective-disclosure-insider-trading",
+    "read_scope": "发布方研究正文或规则问答相关章节",
+    "finding": "Regulation FD 对适用的故意选择性披露要求同时公开；非故意披露则要求及时公开，二者时点不同。",
+    "application": "事件发生、公众可知、新闻商推送和策略收讫分别建时钟。"
+  },
+  {
+    "title": "Non-GAAP Financial Measures: Compliance and Disclosure Interpretations",
+    "year": null,
+    "author": "U.S. SEC",
+    "url": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures",
+    "identifier": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures",
+    "read_scope": "发布方研究正文或规则问答相关章节",
+    "finding": "SEC 工作人员指出跨期不一致的调整可能误导，解释了与 GAAP 不一致的个别调整的风险。",
+    "application": "业绩惊喜比较须先对齐公司、期间、GAAP口径和预期来源；只凭标题方向不足。"
+  }
+]

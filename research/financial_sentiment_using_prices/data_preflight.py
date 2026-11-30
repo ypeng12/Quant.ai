@@ -203,6 +203,15 @@ def audit_source_records(records: list[dict], *, cutoff: str, as_of: str) -> dic
             "status": "After cutoff" if late else "Missing or inconsistent evidence" if reasons else "Eligible under supplied evidence",
             "reasons": reasons,
         })
+        if record.get("document_kind") == "sec_10k_metadata":
+            results[-1]["sec_metadata_timing"] = {
+                "accepted_at": iso(optional_time(record.get("sec_accepted_at"))),
+                "acceptance_calendar_date": record.get("sec_acceptance_calendar_date"),
+                "filing_date": record.get("sec_filing_date"),
+                "acceptance_evidence_id": record.get("sec_acceptance_evidence_id"),
+                "first_public_available_at": iso(optional_time(record.get("first_public_available_at"))),
+                "first_public_availability_evidence_id": record.get("first_public_availability_evidence_id"),
+            }
     # Keep an older version's receipt visible, but never substitute it for the
     # current version's first_actual_receipt_at when auditing revisions/reposts.
     source_first = {}
@@ -615,13 +624,21 @@ def _snapshot_source_records(directory):
         accepted = timestamp(row["acceptanceDateTime"])
         if accepted > timestamp(sec_request["received_at"]):
             raise ValueError("Snapshot SEC acceptance is later than its metadata receipt")
-        records.append(record(
+        # Acceptance is SEC system metadata, not publication or first availability.
+        # Preserve it separately; neither a fixed lag nor today's receipt supplies
+        # the missing historical public clock or a business-event date.
+        item = record(
             "financial_report", "sec-accession:" + row["accessionNumber"],
-            accepted.isoformat(), str(directory / "source_capture/sec_submissions.json"),
+            None, None,
             None, None, False, "sec_10k_metadata",
             capture(sec_request, "source_capture/requests.json"),
-            fiscal_period=recent["reportDate"][index] or None,
-            event_calendar_date=accepted.astimezone(NEW_YORK).date().isoformat()))
+            fiscal_period=recent["reportDate"][index] or None)
+        item.update(sec_accepted_at=accepted.isoformat(),
+                    sec_acceptance_calendar_date=accepted.astimezone(NEW_YORK).date().isoformat(),
+                    sec_filing_date=row["filingDate"],
+                    sec_acceptance_evidence_id=str(directory / "source_capture/sec_submissions.json"),
+                    first_public_available_at=None, first_public_availability_evidence_id=None)
+        records.append(item)
 
     def retrieval(name):
         request = request_by_file[name]
@@ -644,6 +661,7 @@ def _snapshot_source_records(directory):
         "independent_event_identity_verified": False,
         "notes": [
             "SEC acceptance and report period are distinct; filing metadata is not report text.",
+            "SEC acceptance does not establish public availability; no fixed dissemination lag or publication clock is inferred.",
             "Manual IR/news summaries are not substituted for successful original document capture.",
             "Industry HTML retrieval is bound but publication, text version and event identity remain unparsed.",
             "first_seen_in_this_audit_at is only this retained capture, not historical first availability.",

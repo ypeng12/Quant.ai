@@ -259,13 +259,52 @@ class SourceSnapshotTests(unittest.TestCase):
 
     def test_annual_acceptance_date_report_period_and_fiscal_label_are_separate(self):
         annual = next(row for row in self.snapshot()[0] if row["source_family"] == "financial_report")
-        self.assertEqual(annual["original_published_at"], "2025-10-30T00:50:29+00:00")
-        self.assertEqual(annual["event_calendar_date"], "2025-10-29")
+        self.assertIsNone(annual["original_published_at"])
+        self.assertIsNone(annual["original_publication_evidence_id"])
+        self.assertIsNone(annual["event_calendar_date"])
+        self.assertIsNone(annual["first_public_available_at"])
+        self.assertIsNone(annual["first_public_availability_evidence_id"])
+        self.assertEqual(annual["sec_accepted_at"], "2025-10-30T00:50:29+00:00")
+        self.assertEqual(annual["sec_acceptance_calendar_date"], "2025-10-29")
+        self.assertEqual(annual["sec_filing_date"], "2025-10-29")
+        self.assertEqual(annual["sec_acceptance_evidence_id"],
+                         str((self.root / "source_capture/sec_submissions.json").resolve()))
         self.assertEqual(annual["fiscal_period"], "2025-06-30")
-        self.assertNotIn("2026", annual["event_calendar_date"])
         self.assertFalse(annual["text_available"])
         self.assertIsNone(annual["text_version_sha256"])
         self.assertIsNone(annual["captures"][0]["text_version_sha256"])
+
+    def test_acceptance_plus_three_minutes_cannot_supply_public_availability(self):
+        records, _, _ = self.snapshot()
+        audited = audit_source_records(records, cutoff="2025-10-30T00:53:29Z", as_of=self.received)
+        annual = next(row for row in audited["records"] if row["document_kind"] == "sec_10k_metadata")
+        self.assertFalse(annual["source_contract_eligible"])
+        self.assertIsNone(annual["original_published_at"])
+        self.assertIsNone(annual["event_calendar_date"])
+        self.assertIsNone(annual["first_actual_receipt_at"])
+        self.assertIn("original_publication_time_missing", annual["reasons"])
+        self.assertIn("original_publication_evidence_missing", annual["reasons"])
+        self.assertEqual(annual["sec_metadata_timing"]["accepted_at"], "2025-10-30T00:50:29Z")
+        self.assertIsNone(annual["sec_metadata_timing"]["first_public_available_at"])
+        self.assertIsNone(annual["sec_metadata_timing"]["first_public_availability_evidence_id"])
+        self.assertEqual(annual["first_response_received_at"], self.received)
+
+    def test_unverified_first_seen_or_latency_claims_in_metadata_are_ignored(self):
+        # Artificial negative claims only; never observations of real filings.
+        path = self.root / "source_capture/sec_submissions.json"
+        raw = read_json(path)
+        recent = raw["filings"]["recent"]
+        recent["first_public_available_at"] = ["2025-10-30T00:53:29Z", None]
+        recent["first_seen_at"] = ["2025-10-30T00:50:29Z", None]
+        write_json(path, raw)
+        self.refresh_request_hashes()
+        records, _, _ = self.snapshot()
+        annual = next(row for row in records if row["document_kind"] == "sec_10k_metadata")
+        self.assertIsNone(annual["original_published_at"])
+        self.assertIsNone(annual["first_public_available_at"])
+        self.assertIsNone(annual["original_publication_evidence_id"])
+        self.assertEqual(annual["sec_accepted_at"], "2025-10-30T00:50:29+00:00")
+        self.assertEqual(annual["captures"][0]["response_received_at"], self.received)
 
     def test_other_filings_failed_html_and_industry_capture_are_not_report_text(self):
         records, _, coverage = self.snapshot()

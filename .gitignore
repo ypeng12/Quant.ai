@@ -69,6 +69,13 @@ reports/trading_logic_audit_20261002/audit.json
 
 # Local decision audits contain private historical operations and source traces.
 /reports/quant_logic_review_20261028/
+# Local account statements, trading activity, and licensed research inputs.
+/reports/account_performance_20261123/
+/outputs/quant-daily-pnl-20261122/
+/reports/strategy_research_20261122/observer_*.json
+/reports/strategy_research_20261122/paper_daily_settled.json
+/reports/strategy_research_20261122/replay/daily_*bp.json.gz
+/reports/strategy_research_20261122/replay/history_receipts.json.gz
 # Only explicitly reviewed public research exports are tracked.
 !/reports/financial_sentiment_strategy_comparison.json
 !/reports/financial_sentiment_signal_explorer.json.gz

@@ -63,6 +63,7 @@ from app.financial_sentiment_research import router as financial_sentiment_resea
 from app.financial_sentiment_comparison import router as financial_sentiment_comparison_router
 from app.financial_sentiment_context import router as financial_sentiment_context_router
 from app.financial_sentiment_signals import router as financial_sentiment_signals_router
+from app.opening_activity_decision import router as opening_activity_decision_router
 
 class LiveStartRequest(BaseModel):
     params: Optional[dict] = None
@@ -89,6 +90,7 @@ app.include_router(financial_sentiment_research_router)
 app.include_router(financial_sentiment_comparison_router)
 app.include_router(financial_sentiment_context_router)
 app.include_router(financial_sentiment_signals_router)
+app.include_router(opening_activity_decision_router)
 
 # Initialize the runner in standby. Trading starts only through an explicit request.
 live_runner = LiveTradingRunner()

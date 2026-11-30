@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from zoneinfo import ZoneInfo
 
 MODULE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MODULE))
@@ -62,6 +63,29 @@ def human_review(labels):
     return {"reviewer": {"kind": "human", "independent": True,
             "blinded_to_predictions": True, "reviewer_id": "synthetic-test-identity",
             "reviewed_at": "2026-11-02T00:00:00Z"}, "cases": labels}
+
+
+def write_calendar_capture(root, sessions):
+    """Hash-consistent synthetic calendar/prices; no external data or broker."""
+    prices = [{"t": datetime.fromisoformat(row["date"]).replace(
+        tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc).isoformat(), "o": 100}
+        for row in sessions]
+    documents = {
+        "protocol.json": {"symbol": "TEST"},
+        "calendar.json": {"complete": True, "sessions": sessions},
+        "news.json": [],
+        "prices_000.json": {"bars": {symbol: prices for symbol in ["TEST", "SPY"]},
+                            "next_page_token": None}}
+    for name, value in documents.items():
+        (root / name).write_text(json.dumps(value))
+    hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in documents}
+    manifest = {"status": "complete_bounded_capture", "files_sha256": hashes,
+        "protocol_sha256": hashes["protocol.json"],
+        "bars_summary": {"pagination_complete": True,
+                         "records": {"TEST": len(sessions), "SPY": len(sessions)}},
+        "requests": [{"file": "prices_000.json", "status": 200,
+            "params": {"adjustment": "split", "timeframe": "1Day"}, "next_page_token": None}]}
+    (root / "manifest.json").write_text(json.dumps(manifest))
 
 
 class TestDetection(unittest.TestCase):
@@ -230,6 +254,39 @@ class TestHumanEvaluation(unittest.TestCase):
 
 
 class TestOfflineCommand(unittest.TestCase):
+    def test_calendar_opening_must_match_declared_new_york_session_date(self):
+        for clock in ["2023-01-04T14:30:00Z", "2023-01-03T00:30:00Z"]:
+            with self.subTest(clock=clock), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                write_calendar_capture(root, [{"date": "2023-01-03", "open_at": clock}])
+                with self.assertRaisesRegex(ValueError, "New York session date"):
+                    capture_inputs(root)
+
+    def test_calendar_opening_requires_exact_aware_clock_before_price_normalization(self):
+        for clock in [None, "2023-01-03", "2023-01-03T09:30:00"]:
+            with self.subTest(clock=clock), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                write_calendar_capture(root, [{"date": "2023-01-03", "open_at": clock}])
+                with self.assertRaisesRegex(ValueError, "timezone-aware"):
+                    capture_inputs(root)
+
+    def test_valid_dst_new_york_offsets_and_early_close_dates_are_preserved(self):
+        examples = [
+            [{"date": "2023-03-10", "open_at": "2023-03-10T14:30:00Z"},
+             {"date": "2023-03-13", "open_at": "2023-03-13T13:30:00Z"}],
+            [{"date": "2023-11-24", "open_at": "2023-11-24T14:30:00Z",
+              "close_at": "2023-11-24T18:00:00Z"}],
+            [{"date": "2023-01-03", "open_at": "2023-01-03T09:30:00-05:00"}]]
+        for sessions in examples:
+            with self.subTest(sessions=sessions), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary); write_calendar_capture(root, sessions)
+                before = {p.name: p.read_bytes() for p in root.iterdir()}
+                normalized, news_rows, _ = capture_inputs(root)
+                self.assertEqual([row["at"] for row in normalized], [row["open_at"] for row in sessions])
+                self.assertEqual([row["session_index"] for row in normalized], list(range(len(sessions))))
+                self.assertEqual(news_rows, [])
+                self.assertEqual(before, {p.name: p.read_bytes() for p in root.iterdir()})
+
     def test_capture_checks_raw_source_hashes_and_keeps_date_only_news_unverified(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

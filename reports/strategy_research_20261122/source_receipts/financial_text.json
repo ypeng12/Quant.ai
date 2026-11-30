@@ -1,0 +1,285 @@
+[
+  {
+    "identifier": "10.1093/rfs/hhq141",
+    "url": "https://business.columbia.edu/faculty/research/all-news-thats-fit-reprint-do-investors-react-stale-information",
+    "resolved_url": "https://business.columbia.edu/faculty/research/all-news-thats-fit-reprint-do-investors-react-stale-information",
+    "retrieved_at": "2026-11-22T22:00:59.792816+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 740,
+    "read_sha256": "3f6a3a79f6bf2b8068114e7a7e8fe5e757544369a0cb3ceae56190b04e4d6108",
+    "source_chars": 4536,
+    "lines": [
+      58,
+      59
+    ],
+    "webtool": "turn67view0"
+  },
+  {
+    "identifier": "10.1111/j.1540-6261.2008.01362.x",
+    "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/3096/More_Than_Words_tetlock.pdf",
+    "resolved_url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/3096/More_Than_Words_tetlock.pdf",
+    "retrieved_at": "2026-11-22T21:59:14.871931+00:00",
+    "read_scope": "作者论文首页摘要",
+    "read_chars": 1809,
+    "read_sha256": "3f4698dde8082dadfc88abb96bdab15bd12a86d9ef6e92ca6d64081a05d31a05",
+    "source_bytes": 317804,
+    "source_sha256": "c92a3694db770cbb95fbdd1d80b7997414074fbcb89097e381670c34b2fd013c"
+  },
+  {
+    "identifier": "10.1111/j.1540-6261.2007.01232.x",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2007.01232.x",
+    "resolved_url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2007.01232.x",
+    "retrieved_at": "2026-11-22T22:00:59.794914+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 636,
+    "read_sha256": "a76579fca39029a9e198773d9549a7f486fa9c0420acf02d6c8fe2d0233e20be",
+    "source_chars": 11779,
+    "lines": [
+      57,
+      58
+    ],
+    "webtool": "turn68view0"
+  },
+  {
+    "identifier": "10.1111/j.1540-6261.2010.01626.x",
+    "url": "https://conference.nber.org/confer/2009/BEF09/Engelberg_Parsons.pdf",
+    "resolved_url": "https://conference.nber.org/confer/2009/BEF09/Engelberg_Parsons.pdf",
+    "retrieved_at": "2026-11-22T21:59:14.362683+00:00",
+    "read_scope": "作者2009年会议稿首页摘要，正式发表于2011年",
+    "read_chars": 2063,
+    "read_sha256": "504014fd3608acb8bebedd4bfcddc25b84478ea54f7990f3945300910ec6afd7",
+    "source_bytes": 239338,
+    "source_sha256": "876985cf506b7a448be8e861d6296b156503b8e922b0306e25581e965822f987"
+  },
+  {
+    "identifier": "10.3386/w18725",
+    "url": "https://www.nber.org/papers/w18725",
+    "resolved_url": "https://www.nber.org/papers/w18725",
+    "retrieved_at": "2026-11-22T21:58:15.151401+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 1260,
+    "read_sha256": "2feb077794d2542d85227879e37c741f74cd0fcc391c868dfea6f2b18dd315cb",
+    "source_bytes": 90077,
+    "source_sha256": "b76e6f3c1be3139a567772a4a8b6a09c3d1f09d77b91f4c1192e994ea8797905"
+  },
+  {
+    "identifier": "10.3386/w26186",
+    "url": "https://www.nber.org/papers/w26186",
+    "resolved_url": "https://www.nber.org/papers/w26186",
+    "retrieved_at": "2026-11-22T21:58:13.477918+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 1019,
+    "read_sha256": "65797555ad4fe9dd048ab04bab9b7dfff448b892fd4d7b6c4b852232e89794e9",
+    "source_bytes": 91539,
+    "source_sha256": "303922de3315919ad973c698bd019994577f0a435c40bb6c67d4a3de26fd04d4"
+  },
+  {
+    "identifier": "10.3386/w11683",
+    "url": "https://www.nber.org/papers/w11683",
+    "resolved_url": "https://www.nber.org/papers/w11683",
+    "retrieved_at": "2026-11-22T21:58:14.625356+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 1139,
+    "read_sha256": "101045a0ba971f1547411e37a24f9fa895c9fd2ee199e1557ef73bbe4e97ce6c",
+    "source_bytes": 88929,
+    "source_sha256": "c1ac7a368fdb93993981ee28a478ce890b35febddf29657ae1185fdc69ec92ca"
+  },
+  {
+    "identifier": "10.3386/w25084",
+    "url": "https://www.nber.org/papers/w25084",
+    "resolved_url": "https://www.nber.org/papers/w25084",
+    "retrieved_at": "2026-11-22T21:58:15.090921+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 1225,
+    "read_sha256": "41910ea8328b2eddb8dfb1ff4f21930b883806c26e27490f18ac178b389dd3c3",
+    "source_bytes": 96395,
+    "source_sha256": "466a7f2c069f54ec0d3e525aa709bc41269248ff9b1b1ab754060cceb4f43ad6"
+  },
+  {
+    "identifier": "10.3386/w28687",
+    "url": "https://www.nber.org/papers/w28687",
+    "resolved_url": "https://www.nber.org/papers/w28687",
+    "retrieved_at": "2026-11-22T21:58:14.828569+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 1045,
+    "read_sha256": "0a5b4973c7c604cdc76dfa89a875b9dc9f7c340e8cb36a8c9021a3d72332fe80",
+    "source_bytes": 93630,
+    "source_sha256": "3dbfac9b47cfd0e456fc126c79da07c93b22aa2194d35658f51b9146e5ff8ff4"
+  },
+  {
+    "identifier": "10.3386/w29344",
+    "url": "https://www.nber.org/papers/w29344",
+    "resolved_url": "https://www.nber.org/papers/w29344",
+    "retrieved_at": "2026-11-22T21:58:15.282968+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 662,
+    "read_sha256": "c38b518959bceb4edc784af568ddefcb9f6b2fb2fc17fd7f3cdfee6313b2f499",
+    "source_bytes": 91976,
+    "source_sha256": "86006104ccb7da8b44d3f34f3adc607a6ae79831f6667c4ba6cf2cd2141eb19f"
+  },
+  {
+    "identifier": "10.3386/w32301",
+    "url": "https://www.nber.org/papers/w32301",
+    "resolved_url": "https://www.nber.org/papers/w32301",
+    "retrieved_at": "2026-11-22T21:58:15.129529+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 530,
+    "read_sha256": "2ebcece654378e4de714edb367f72fcc7f3f90ed0384234e27dae797bde910ee",
+    "source_bytes": 95023,
+    "source_sha256": "6fbb00f6925d12dfbfb4022e640454434edac8abbbda39854db161a9e611c4c3"
+  },
+  {
+    "identifier": "10.3386/w8092",
+    "url": "https://www.nber.org/papers/w8092",
+    "resolved_url": "https://www.nber.org/papers/w8092",
+    "retrieved_at": "2026-11-22T21:58:14.898225+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 1040,
+    "read_sha256": "c0b30c788a21941091cf564f51b63f9c6a746330675c3f490029fce39480ea16",
+    "source_bytes": 89533,
+    "source_sha256": "ad2f15cbe1849db11e80cea4b09c389dedc9f8ba42ff89062075fa97024e44cd"
+  },
+  {
+    "identifier": "10.3386/w25720",
+    "url": "https://www.nber.org/papers/w25720",
+    "resolved_url": "https://www.nber.org/papers/w25720",
+    "retrieved_at": "2026-11-22T21:58:15.080265+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 926,
+    "read_sha256": "c085fb9db4f5714dbd703cf7199ca02d9b2bd9e4e311731242ddfd452bf887c8",
+    "source_bytes": 94381,
+    "source_sha256": "b9a93161de6be2e61e6fe1a315fb7f43af611e6b0511a574a003cfcbf191a676"
+  },
+  {
+    "identifier": "10.3386/w19523",
+    "url": "https://www.nber.org/papers/w19523",
+    "resolved_url": "https://www.nber.org/papers/w19523",
+    "retrieved_at": "2026-11-22T21:58:15.335900+00:00",
+    "read_scope": "作者工作论文摘要",
+    "read_chars": 936,
+    "read_sha256": "93bee827188121cf99f494c3cb5a69256d16fd0bd1014973cd22c21cbd0d6507",
+    "source_bytes": 89793,
+    "source_sha256": "3d8d93d03c7cc8c60561f755f26a2c11fe156dd3b0467bbab266468d36a85c0f"
+  },
+  {
+    "identifier": "10.18653/v1/2023.emnlp-main.956",
+    "url": "https://aclanthology.org/2023.emnlp-main.956/",
+    "resolved_url": "https://aclanthology.org/2023.emnlp-main.956/",
+    "retrieved_at": "2026-11-22T21:58:16.284801+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 847,
+    "read_sha256": "08349afd3b3e26893c355a7e36256d5086a8391375eb678efe92f60311dd04d1",
+    "source_bytes": 41753,
+    "source_sha256": "3c0146cc1b516a55e7aea5e8fccca0b32f664101c90d81b80cffc1cecbe9e3f2"
+  },
+  {
+    "identifier": "10.1002/asi.24634",
+    "url": "https://arxiv.org/abs/2305.12257",
+    "resolved_url": "https://arxiv.org/abs/2305.12257",
+    "retrieved_at": "2026-11-22T21:58:16.761288+00:00",
+    "read_scope": "期刊论文的作者arXiv存档摘要，存档于2023年",
+    "read_chars": 1436,
+    "read_sha256": "29d50ad60157591864d2a2b3095033b4bd92994c2aeb1ff47cc8a365be5cef61",
+    "source_bytes": 43391,
+    "source_sha256": "256768c72cc4cb4b1d26510ea255c3c15c520ab70784a1f46601d296b75c2632"
+  },
+  {
+    "identifier": "acl:2020.lrec-1.623",
+    "url": "https://aclanthology.org/2020.lrec-1.623/",
+    "resolved_url": "https://aclanthology.org/2020.lrec-1.623/",
+    "retrieved_at": "2026-11-22T21:58:16.107087+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 1105,
+    "read_sha256": "176e1c9995f81bb1f25992b7b27de2077bf82308f285e7d0caa07039927ae4ec",
+    "source_bytes": 47670,
+    "source_sha256": "365a76e9d5deedbfb070f30c111598a48c82d3d601aff7531e21e616b764ddb2"
+  },
+  {
+    "identifier": "10.18653/v1/2021.emnlp-main.300",
+    "url": "https://aclanthology.org/2021.emnlp-main.300/",
+    "resolved_url": "https://aclanthology.org/2021.emnlp-main.300/",
+    "retrieved_at": "2026-11-22T21:58:16.506326+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 1236,
+    "read_sha256": "25063b6965da6f54615ac1e2aee8979615c5c266bf1c293469e0aacc2317307f",
+    "source_bytes": 48068,
+    "source_sha256": "e5721e5e2b13aef3dc99a9fbd39d317086565cd4143152a72dfb8adb47b1b597"
+  },
+  {
+    "identifier": "10.18653/v1/2021.econlp-1.6",
+    "url": "https://aclanthology.org/2021.econlp-1.6/",
+    "resolved_url": "https://aclanthology.org/2021.econlp-1.6/",
+    "retrieved_at": "2026-11-22T21:58:15.983188+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 562,
+    "read_sha256": "b3926dc2b185b55f5146b7866eaf0cc7d78eff19fcff2d9ae5fb0a3fcbd986d5",
+    "source_bytes": 39400,
+    "source_sha256": "a2284698e164061d9e7f796ea571d04fe3ed6fe8f15e414f9779246cd203b510"
+  },
+  {
+    "identifier": "10.18653/v1/p19-1038",
+    "url": "https://aclanthology.org/P19-1038/",
+    "resolved_url": "https://aclanthology.org/P19-1038/",
+    "retrieved_at": "2026-11-22T21:58:15.309697+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 1298,
+    "read_sha256": "9f337975f86258dff7749d20fdbe2f0f9db0e40aaf406317f7b3009fedb3d0de",
+    "source_bytes": 41505,
+    "source_sha256": "626c5c44f0b4e9bcb8651b772a0c7fb1a87c7b7f86350ffa93527802b81cc741"
+  },
+  {
+    "identifier": "10.3115/v1/p14-1109",
+    "url": "https://aclanthology.org/P14-1109.pdf",
+    "resolved_url": "https://aclanthology.org/P14-1109.pdf",
+    "retrieved_at": "2026-11-22T21:59:14.494970+00:00",
+    "read_scope": "作者论文首页摘要",
+    "read_chars": 4319,
+    "read_sha256": "8f7c405a67ad27af34ced15c84944edfa1f723252023819ac5b305e48638b9da",
+    "source_bytes": 373995,
+    "source_sha256": "dc54916ab5e7ceacefaa264cf6358a5d56e51e00827e105d3429ce8a09df0b0a"
+  },
+  {
+    "identifier": "10.18653/v1/2021.eacl-main.185",
+    "url": "https://aclanthology.org/2021.eacl-main.185/",
+    "resolved_url": "https://aclanthology.org/2021.eacl-main.185/",
+    "retrieved_at": "2026-11-22T21:58:15.713982+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 1064,
+    "read_sha256": "ba057ab770a218b000bc434860c23746215396b08adf9c05b8eb3680422a2bd2",
+    "source_bytes": 41917,
+    "source_sha256": "78d7160ce5a8d7dde8a4923c026e268b11315642038cd2850455de42db7464c0"
+  },
+  {
+    "identifier": "10.18653/v1/p18-1183",
+    "url": "https://aclanthology.org/P18-1183/",
+    "resolved_url": "https://aclanthology.org/P18-1183/",
+    "retrieved_at": "2026-11-22T21:58:15.896880+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 769,
+    "read_sha256": "50d49c082d197040ff8cf2d2e3fd0b420203508b6ad887c2f54879b519572399",
+    "source_bytes": 39790,
+    "source_sha256": "d16b63aba9954179b8d4b2c54c32ee8c72f79d87ba95af230bccfdc8bc0d057b"
+  },
+  {
+    "identifier": "10.18653/v1/2020.emnlp-main.676",
+    "url": "https://aclanthology.org/2020.emnlp-main.676/",
+    "resolved_url": "https://aclanthology.org/2020.emnlp-main.676/",
+    "retrieved_at": "2026-11-22T21:58:15.709075+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 953,
+    "read_sha256": "adf8be6f1ccf693223b9df9dca83800d8c9d616f0e8f0fc18c848607d6d9afaa",
+    "source_bytes": 42131,
+    "source_sha256": "9635422da6b72985e7b4a280296d99d034e7ab34f297bacc8ba5e8ae3e6cfc77"
+  },
+  {
+    "identifier": "arxiv:2402.12659",
+    "url": "https://arxiv.org/abs/2402.12659",
+    "resolved_url": "https://arxiv.org/abs/2402.12659",
+    "retrieved_at": "2026-11-22T21:58:17.167399+00:00",
+    "read_scope": "作者摘要",
+    "read_chars": 1654,
+    "read_sha256": "9040c5a3352a3a6759370d2f81181c256a5a626bcefce52f160fa23de32c9425",
+    "source_bytes": 47433,
+    "source_sha256": "aefcaa9858116e824197594f6473b050cdef51111db4f6b3f78ea1abca42feed"
+  }
+]

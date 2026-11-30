@@ -1,0 +1,252 @@
+[
+  {
+    "title": "All the News That's Fit to Reprint: Do Investors React to Stale Information?",
+    "year": 2011,
+    "author": "Paul C. Tetlock",
+    "url": "https://business.columbia.edu/faculty/research/all-news-thats-fit-reprint-do-investors-react-stale-information",
+    "identifier": "10.1093/rfs/hhq141",
+    "read_scope": "作者摘要",
+    "finding": "作者按同一公司前十篇报道与新稿的文本相似度度量陈旧程度。旧闻的即日价格反应较小，发生反应后，次周反转在个人投资者交易较活跃的股票中更明显。",
+    "application": "在公司与时间都匹配后，为事件增加与此前公告或报道的相似度。转载次数可单列，避免把更新标题再次视作独立催化。"
+  },
+  {
+    "title": "More Than Words: Quantifying Language to Measure Firms’ Fundamentals",
+    "year": 2008,
+    "author": "Paul C. Tetlock, Maytal Saar-Tsechansky, Sofus Macskassy",
+    "url": "https://business.columbia.edu/sites/default/files-efs/pubfiles/3096/More_Than_Words_tetlock.pdf",
+    "identifier": "10.1111/j.1540-6261.2008.01362.x",
+    "read_scope": "作者论文首页摘要",
+    "finding": "公司新闻中负面词的比例与后续较弱的会计盈利有关，信息聚焦公司基本面的报道关系更强。价格对负面信息出现短暂反应不足。",
+    "application": "将业绩和经营事实与评论分层核对；分别统计同名公司、同一主题的收益增量和生效时段。"
+  },
+  {
+    "title": "Giving Content to Investor Sentiment: The Role of Media in the Stock Market",
+    "year": 2007,
+    "author": "Paul C. Tetlock",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.2007.01232.x",
+    "identifier": "10.1111/j.1540-6261.2007.01232.x",
+    "read_scope": "作者摘要",
+    "finding": "对《华尔街日报》日度市场专栏的研究发现，悲观程度较高后市场先承压再反转；悲观程度处于任一极端时，成交量较高。",
+    "application": "大盘语气适合作市场背景，给个股分配方向前需有该公司的明确证据；对顺势和反转分别评估。"
+  },
+  {
+    "title": "The Causal Impact of Media in Financial Markets",
+    "year": 2011,
+    "author": "Joseph E. Engelberg, Christopher A. Parsons",
+    "url": "https://conference.nber.org/confer/2009/BEF09/Engelberg_Parsons.pdf",
+    "identifier": "10.1111/j.1540-6261.2010.01626.x",
+    "read_scope": "作者2009年会议稿首页摘要，正式发表于2011年",
+    "finding": "用美国19个地区的地方媒体覆盖和当地投资者交易比较同一家公司财报。报道时间不同，交易反应也随之变化；影响传播的极端天气下，该关联消失。",
+    "application": "记录源发布时间、项目第一次实际收到的时刻和推理完成时间，分别评估真实可用时钟与研究代理时钟。"
+  },
+  {
+    "title": "Which News Moves Stock Prices? A Textual Analysis",
+    "year": 2013,
+    "author": "Jacob Boudoukh, Ronen Feldman, Shimon Kogan, Matthew Richardson",
+    "url": "https://www.nber.org/papers/w18725",
+    "identifier": "10.3386/w18725",
+    "read_scope": "作者工作论文摘要",
+    "finding": "用事件类型和语气识别真正相关的公司新闻后，极端波动在有可识别新闻的日子更易延续，未识别到新闻的日子更易反转。研究关注日频层面。",
+    "application": "比较公司事件确认、单纯价格确认与覆盖未知三组。仅在数据源覆盖可核验时才把一个时段记为没有相关报道。"
+  },
+  {
+    "title": "Predicting Returns With Text Data",
+    "year": 2019,
+    "author": "Zheng Tracy Ke, Bryan T. Kelly, Dacheng Xiu",
+    "url": "https://www.nber.org/papers/w26186",
+    "identifier": "10.3386/w26186",
+    "read_scope": "作者工作论文摘要",
+    "finding": "作者从道琼斯新闻线筛选与收益有预测关系的词，再估计词权重并汇总到文章层面，得到专门针对收益预测的监督分数。",
+    "application": "在训练时期估计价格反应标签与文本关系，保留仅用FinBERT语气作基线；严格按后续日期、相同收益期限评价。"
+  },
+  {
+    "title": "Investor Inattention, Firm Reaction, and Friday Earnings Announcements",
+    "year": 2005,
+    "author": "Stefano DellaVigna, Joshua Pollet",
+    "url": "https://www.nber.org/papers/w11683",
+    "identifier": "10.3386/w11683",
+    "read_scope": "作者工作论文摘要",
+    "finding": "财报周五公布时，即时反应较弱、延迟反应占比较高；周五报告利空业绩意外的概率也较高。日期与消息构成会同时变化。",
+    "application": "盘前、盘中、盘后及星期信息应当随事件存档。检验周几效应时同时控制利好利空的构成。"
+  },
+  {
+    "title": "Lazy Prices",
+    "year": 2018,
+    "author": "Lauren Cohen, Christopher Malloy, Quoc Nguyen",
+    "url": "https://www.nber.org/papers/w25084",
+    "identifier": "10.3386/w25084",
+    "read_scope": "作者工作论文摘要",
+    "finding": "1995–2014年美国定期申报中，风险因素、管理层和诉讼章节的改写与后续经营识别及收益有关。作者发现信息常在之后的新闻或财报披露时才逐步反映。",
+    "application": "公司申报可标识本期相对上期的新增内容。该研究的收益周期较长，需单独验证可交易的日内窗口。"
+  },
+  {
+    "title": "What Triggers Stock Market Jumps?",
+    "year": 2021,
+    "author": "Scott R. Baker, Nicholas Bloom, Steven J. Davis, Marco C. Sammon",
+    "url": "https://www.nber.org/papers/w28687",
+    "identifier": "10.3386/w28687",
+    "read_scope": "作者工作论文摘要",
+    "finding": "作者使用次日报纸回顾19国八千余次市场大幅跳动的原因与清晰度，发现货币政策和政府支出对上涨跳动的解释占比较高。",
+    "application": "可把次日报道用作波动解释的事后评价材料；盘中信号只使用当时已经收到的文章版本。"
+  },
+  {
+    "title": "Business News and Business Cycles",
+    "year": 2021,
+    "author": "Leland Bybee, Bryan T. Kelly, Asaf Manela, Dacheng Xiu",
+    "url": "https://www.nber.org/papers/w29344",
+    "identifier": "10.3386/w29344",
+    "read_scope": "作者工作论文摘要",
+    "finding": "作者用约80万篇商业新闻估计各主题获得的注意力并构建宏观指标；主题占比与经济活动及市场整体回报有关。",
+    "application": "市场和行业主题热度应与公司专属新闻并列，尤其在三只股票因同一宏观消息同时移动时避免重复归因。"
+  },
+  {
+    "title": "What Hundreds of Economic News Events Say About Belief Overreaction in the Stock Market",
+    "year": 2024,
+    "author": "Francesco Bianchi, Sydney C. Ludvigson, Sai Ma",
+    "url": "https://www.nber.org/papers/w32301",
+    "identifier": "10.3386/w32301",
+    "read_scope": "作者工作论文摘要",
+    "finding": "将结构估计与机器学习结合研究数百个经济消息事件。多种基础冲击混合后，市场整体对公告可能反应不足，即使投资者对单个冲击过度反应。",
+    "application": "含有财报、指引和宏观消息等多种信息的标题应保留冲突或方向未定状态，另行评估其价格反应。"
+  },
+  {
+    "title": "The Stock Market's Reaction to Unemployment News: Why Bad News is Usually Good for Stocks",
+    "year": 2001,
+    "author": "John H. Boyd, Ravi Jagannathan, Jian Hu",
+    "url": "https://www.nber.org/papers/w8092",
+    "identifier": "10.3386/w8092",
+    "read_scope": "作者工作论文摘要",
+    "finding": "美国失业率走高在经济扩张期往往伴随股价上涨，在收缩期则相反。利率预期与企业盈利预期两种效应的相对作用会变化。",
+    "application": "给宏观数据单列事件类型，观察个股相对指数的实际反应以判断是否另有公司特定信息。"
+  },
+  {
+    "title": "Policy News and Stock Market Volatility",
+    "year": 2019,
+    "author": "Scott R. Baker, Nicholas Bloom, Steven J. Davis, Kyle J. Kost",
+    "url": "https://www.nber.org/papers/w25720",
+    "identifier": "10.3386/w25720",
+    "read_scope": "作者工作论文摘要",
+    "finding": "作者从报纸建立日、月两种股票市场波动指标和约40种分类指标；总体指标与VIX、标普500波动同动，政策来源及公司暴露各异。",
+    "application": "把宏观风险主题作为波动背景变量验证，单独评估方向与波动预测，防止将风险升高直接解释为做空。"
+  },
+  {
+    "title": "Time Variation in Asset Price Responses to Macro Announcements",
+    "year": 2013,
+    "author": "Linda S. Goldberg, Christian Grisse",
+    "url": "https://www.nber.org/papers/w19523",
+    "identifier": "10.3386/w19523",
+    "read_scope": "作者工作论文摘要",
+    "finding": "2000–2011年的高频数据表明，经济公告对收益率曲线和汇率的影响随政策利率和风险状态变化；高风险时政府债收益率对好消息的反应较小。",
+    "application": "股票研究可按波动环境比较消息反应强度。原样本是债券和外汇，需另做个股验证。"
+  },
+  {
+    "title": "FinEntity: Entity-level Sentiment Classification for Financial Texts",
+    "year": 2023,
+    "author": "Yixuan Tang, Yi Yang, Allen Huang, Andy Tam, Justin Tang",
+    "url": "https://aclanthology.org/2023.emnlp-main.956/",
+    "identifier": "10.18653/v1/2023.emnlp-main.956",
+    "read_scope": "作者摘要",
+    "finding": "FinEntity定位新闻中的金融实体跨度并为每个实体标注正中负方向，比较BERT、FinBERT及对话模型在实体层面的表现。",
+    "application": "对照公司级子句打分和整条新闻打分，保存主体跨度、公司名和无法判断的原因，抽检错配率。"
+  },
+  {
+    "title": "SEntFiN 1.0: Entity-Aware Sentiment Analysis for Financial News",
+    "year": 2022,
+    "author": "Ankur Sinha, Satishwar Kedas, Rishu Kumar, Pekka Malo",
+    "url": "https://arxiv.org/abs/2305.12257",
+    "identifier": "10.1002/asi.24634",
+    "read_scope": "期刊论文的作者arXiv存档摘要，存档于2023年",
+    "finding": "SEntFiN中的10,753条人工标注标题有2,847条包含多个实体，不同实体经常得到相反方向。作者还整理了公司在新闻中的多种写法。",
+    "application": "在并购、竞争对手和供应链新闻中逐公司判别角色；多公司标题没有可识别主体子句时，允许放弃方向判断。"
+  },
+  {
+    "title": "Design and Evaluation of SentiEcon: a fine-grained Economic/Financial Sentiment Lexicon from a Corpus of Business News",
+    "year": 2020,
+    "author": "Antonio Moreno-Ortiz, Javier Fernández-Cruz, Chantal Pérez-Hernández",
+    "url": "https://aclanthology.org/2020.lrec-1.623/",
+    "identifier": "acl:2020.lrec-1.623",
+    "read_scope": "作者摘要",
+    "finding": "SentiEcon从商业新闻整理6,470个有方向和强度标签的词或短语，在作者筛选的句子分类数据上，加入专用词典改善了通用词典表现。",
+    "application": "加入简单、可追溯的金融词典基线，分开核对普通词义与证券语境分歧最大的表达。"
+  },
+  {
+    "title": "FinQA: A Dataset of Numerical Reasoning over Financial Data",
+    "year": 2021,
+    "author": "Zhiyu Chen, Wenhu Chen, Charese Smiley, Sameena Shah, Iana Borova, Dylan Langdon, Reema Moussa, Matt Beane, Ting-Hao Huang, Bryan R. Routledge, William Yang Wang",
+    "url": "https://aclanthology.org/2021.emnlp-main.300/",
+    "identifier": "10.18653/v1/2021.emnlp-main.300",
+    "read_scope": "作者摘要",
+    "finding": "FinQA用金融专家编写的报告问答和可复核的运算步骤评估数值推理。作者发现当时的预训练模型在多步运算上明显落后于专家。",
+    "application": "财报惊喜应留存实际值、对照口径、单位和计算过程。数字冲突或缺少比较基准时记录未定。"
+  },
+  {
+    "title": "From Stock Prediction to Financial Relevance: Repurposing Attention Weights to Assess News Relevance Without Manual Annotations",
+    "year": 2021,
+    "author": "Luciano Del Corro, Johannes Hoffart",
+    "url": "https://aclanthology.org/2021.econlp-1.6/",
+    "identifier": "10.18653/v1/2021.econlp-1.6",
+    "read_scope": "作者摘要",
+    "finding": "作者重用股市预测网络的注意力权重，为约150万条标题与四个美国股指的金融相关性排序；排序与最初预测模型的准确率正相关。",
+    "application": "价格弱标签可用于优先排列待人审的材料，独立核对公司相关性和时间先后，防止以单一价格标签循环验证。"
+  },
+  {
+    "title": "What You Say and How You Say It Matters: Predicting Stock Volatility Using Verbal and Vocal Cues",
+    "year": 2019,
+    "author": "Yu Qin, Yi Yang",
+    "url": "https://aclanthology.org/P19-1038/",
+    "identifier": "10.18653/v1/p19-1038",
+    "read_scope": "作者摘要",
+    "finding": "在标普500公司电话会中，合用管理层发言文字和声音特征能降低股票波动预测误差，胜过单一表达渠道。",
+    "application": "将波动与方向设为不同预测目标。本研究只有标题时，应明确遗漏了完整讲话和声学信息。"
+  },
+  {
+    "title": "A Semiparametric Gaussian Copula Regression Model for Predicting Financial Risks from Earnings Calls",
+    "year": 2014,
+    "author": "William Yang Wang, Zhenhao Hua",
+    "url": "https://aclanthology.org/P14-1109.pdf",
+    "identifier": "10.3115/v1/p14-1109",
+    "read_scope": "作者论文首页摘要",
+    "finding": "作者从财报电话会文本预测随后一周的股价波动，用半参数高斯copula建模词语特征之间的相关性，在三组数据上优于所比较的基线。",
+    "application": "加入文本风险分数时，以未来波动而非涨跌作独立评价，并区分一周标签与日内持仓期限。"
+  },
+  {
+    "title": "FAST: Financial News and Tweet Based Time Aware Network for Stock Trading",
+    "year": 2021,
+    "author": "Ramit Sawhney, Arnav Wadhwa, Shivam Agarwal, Rajiv Shah",
+    "url": "https://aclanthology.org/2021.eacl-main.185/",
+    "identifier": "10.18653/v1/2021.eacl-main.185",
+    "read_scope": "作者摘要",
+    "finding": "FAST显式利用新闻与社交文本不规则的发布时间，按预期收益给股票排序；作者在两种文本基准上做了交易模拟与去除特征的对照。",
+    "application": "记录中间打分、排序候选和实际持仓；在相同持股数与成本约束下检验时序文本是否能改善排序。"
+  },
+  {
+    "title": "Stock Movement Prediction from Tweets and Historical Prices",
+    "year": 2018,
+    "author": "Yumo Xu, Shay B. Cohen",
+    "url": "https://aclanthology.org/P18-1183/",
+    "identifier": "10.18653/v1/p18-1183",
+    "read_scope": "作者摘要",
+    "finding": "作者用随时间变化的潜变量联合建模推文与历史价格，在其构造的股票方向分类数据上取得较好的样本表现。",
+    "application": "将价格单独、文本单独和两者联合三项实验放到相同时间划分，同时报告分类与账户净收益。"
+  },
+  {
+    "title": "Deep Attentive Learning for Stock Movement Prediction From Social Media Text and Company Correlations",
+    "year": 2020,
+    "author": "Ramit Sawhney, Shivam Agarwal, Arnav Wadhwa, Rajiv Shah",
+    "url": "https://aclanthology.org/2020.emnlp-main.676/",
+    "identifier": "10.18653/v1/2020.emnlp-main.676",
+    "read_scope": "作者摘要",
+    "finding": "研究在标普500样本和英语推文上，联合建模价格时序、社交媒体与企业间关系，利用图网络处理股票之间的依赖。",
+    "application": "检验富途或资讯的跨公司传播要控制关联股共振。按共享事件或日期成组切分，以减少同一条消息跨股泄漏。"
+  },
+  {
+    "title": "FinBen: A Holistic Financial Benchmark for Large Language Models",
+    "year": 2024,
+    "author": "Qianqian Xie, Weiguang Han, Zhengyu Chen, Ruoyu Xiang, Xiao Zhang, Yueru He, Mengxi Xiao, Dong Li, Yongfu Dai, Duanyu Feng, Yijing Xu, Haoqiang Kang, Ziyan Kuang, Chenhan Yuan, Kailai Yang, Zheheng Luo, Tianlin Zhang, Zhiwei Liu, Guojun Xiong, Zhiyang Deng, Yuechen Jiang, Zhiyuan Yao, Haohang Li, Yangyang Yu, Gang Hu, Jiajia Huang, Xiao-Yang Liu, Alejandro Lopez-Lira, Benyou Wang, Yanzhao Lai, Hao Wang, Min Peng, Sophia Ananiadou, Jimin Huang",
+    "url": "https://arxiv.org/abs/2402.12659",
+    "identifier": "arxiv:2402.12659",
+    "read_scope": "作者摘要",
+    "finding": "FinBen覆盖36个数据集、24项任务。作者对15种模型的结果显示，信息抽取能力和复杂推理、预测能力的表现差异很大。",
+    "application": "对610分别考核公司识别、文本立场、市场反应和含成本交易结果，每项保留自己的分母和失败样本。"
+  }
+]

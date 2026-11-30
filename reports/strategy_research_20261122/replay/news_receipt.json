@@ -1,0 +1,30 @@
+{
+  "vendor_proxy": {
+    "raw_sha256": "c4694f6b40edececc0bcc9c7fd627b784a31181871336fa7fdf34f004f8e838d",
+    "score_sha256": "0187a694c3a7a68b374e5ebfa4185c6b8fd3f5060b031921dfb79b6b06eee005",
+    "raw_articles": 1272,
+    "scored": 694,
+    "capture_scope_sha256": "ffdf8f682d9511dd039e538653bc522731caf99f74c006dc6ddfa43c61a9e63d",
+    "score_receipt_sha256": "a5f6dc58d8eb6ba3a212f41571d2200e1df89f071a070b223ce671bca00d35a3"
+  },
+  "observed": {
+    "pipeline": "7e8f659c5180ac76d8b2ca835b4ddaeab8188f164daba906b5177950ad780dd8",
+    "versions": 4,
+    "raw_sha256": {
+      "0a2fd2bf0a02e3b482c71261277dd13597700cbb04d8e4ec7a39673cc3db94f8.json": "7db26b748c8edcc8ad1921bc0bcfd580079331ce54f30f44ea7e470d826c6864",
+      "55fd090376386ae8b19978963c8c53c073c66a38296e5c4c1894e52a7866b80f.json": "1dfa31cc1fe6f77772aeb36d478ed64526dd90e3fccc412919fa953eb4b984fd",
+      "94ec3e4417bbddcba4efac635ad8b4086d6a9b53a4cd127eebd7d224bfab865a.json": "7bc1a02c732f83a7a03320466781aba47d7a3ea0f958003c13770f3fcb7e95eb",
+      "daa88a5d8d847598f110abc9ebd99a20560f4f65ba0e6cbd154de8cf1286259a.json": "833079209dd9a91066469eceefa7e9d3ed5ccc60967c30286116c2bfc2a3683f"
+    },
+    "score_sha256": {
+      "0a2fd2bf0a02e3b482c71261277dd13597700cbb04d8e4ec7a39673cc3db94f8.json": "3d7d16d126552feffd43b5faf2aba818b91b29855c4f9de7633be106afe5d59f",
+      "55fd090376386ae8b19978963c8c53c073c66a38296e5c4c1894e52a7866b80f.json": "f30168944a6c17f3212396539093c5295795ddcff35997dc8897c0514e6ef927",
+      "94ec3e4417bbddcba4efac635ad8b4086d6a9b53a4cd127eebd7d224bfab865a.json": "055bb25bc6e8175a4f2afe2ba9f5f9b9e8ce15dd56dd4a9326e38cff07f1a153",
+      "daa88a5d8d847598f110abc9ebd99a20560f4f65ba0e6cbd154de8cf1286259a.json": "50a044daf6569ae5d81287c6a5e3ce212121ed5ae26f85c36a7fc12976c9731e",
+      "pipeline.json": "7e8f659c5180ac76d8b2ca835b4ddaeab8188f164daba906b5177950ad780dd8"
+    }
+  },
+  "observed_pipeline_receipt_sha256": "aa4489259928b84141c3101729e622ec095429de5e99012b9be2945cfbc00310",
+  "lookback_distinct_issuer_articles": 10,
+  "headline_age_hours": 4
+}

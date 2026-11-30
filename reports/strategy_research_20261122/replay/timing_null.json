@@ -1,0 +1,56 @@
+{
+  "draws": 499,
+  "seed": 20261122,
+  "stats": {
+    "older1": {
+      "eligible": 74,
+      "selected": 67,
+      "movable_strata": 3,
+      "observed_increment": 2853.863766800001,
+      "null_p05": 819.8656124899704,
+      "null_median": 3264.6815860499846,
+      "null_p95": 5386.747219034959,
+      "one_sided_p": 0.616
+    },
+    "older2": {
+      "eligible": 36,
+      "selected": 34,
+      "movable_strata": 1,
+      "observed_increment": 6145.261113400098,
+      "null_p05": 4047.4237231000734,
+      "null_median": 5545.266407900075,
+      "null_p95": 6594.296098400082,
+      "one_sided_p": 0.232
+    },
+    "development": {
+      "eligible": 32,
+      "selected": 29,
+      "movable_strata": 2,
+      "observed_increment": 4516.37785280004,
+      "null_p05": 3341.07433065003,
+      "null_median": 4461.732915650035,
+      "null_p95": 5822.28442315002,
+      "one_sided_p": 0.46
+    },
+    "evaluation": {
+      "eligible": 33,
+      "selected": 31,
+      "movable_strata": 1,
+      "observed_increment": 2210.7980687000236,
+      "null_p05": 1919.56262110002,
+      "null_median": 2559.6595111000206,
+      "null_p95": 3206.7128771000353,
+      "one_sided_p": 0.85
+    },
+    "all": {
+      "eligible": 175,
+      "selected": 161,
+      "movable_strata": 7,
+      "observed_increment": 15726.300801700163,
+      "null_p05": 12686.102272570148,
+      "null_median": 15787.951587650132,
+      "null_p95": 18628.757666955087,
+      "one_sided_p": 0.514
+    }
+  }
+}

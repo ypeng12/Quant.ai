@@ -1,0 +1,248 @@
+{
+  "tested_sessions": 416,
+  "historical_end": "2026-11-19",
+  "starting_equity_per_session_usd": 50000,
+  "method": "Post-hoc fixed-fill attribution. Start each day with USD 50,000. Preserve integer shares, entry/exit price, side, modeled costs and position lifecycle from the archived selective strategy for all retained base and associated press orders. Skip entire lifecycle otherwise. Freed cash is not reallocated. A qualifying base has a signed relative return vs SPY of at least 1 pp and an absolute move in the same direction over last 2\u20133 completed 5-minute bars. Strict mode additionally needs contemporaneously recorded fresh issuer tone in the same direction and volume ratio >=1. The research archived parent has 95% gross at entry and its 30% extra budget; it does not enforce the broker\u2019s separate 70% single-stock limit. Historical signal grouping studied after observing this window; not independent validation or account net return.",
+  "results": {
+    "5": {
+      "summary": {
+        "all": {
+          "archived": {
+            "days": 416,
+            "traded_days": 270,
+            "entries": 341,
+            "net_usd": 39615.61,
+            "mean_usd": 95.23,
+            "win_days": 123,
+            "losing_days": 147,
+            "no_pnl_days": 146,
+            "gain_2000": 21,
+            "loss_2000": 4,
+            "worst": -2954.28,
+            "best": 5851.45
+          },
+          "relative_strength_only": {
+            "days": 416,
+            "traded_days": 157,
+            "entries": 175,
+            "net_usd": 47693.72,
+            "mean_usd": 114.65,
+            "win_days": 83,
+            "losing_days": 74,
+            "no_pnl_days": 259,
+            "gain_2000": 20,
+            "loss_2000": 3,
+            "worst": -2954.28,
+            "best": 5337.88
+          },
+          "relative_strength_volume_actual_610": {
+            "days": 416,
+            "traded_days": 0,
+            "entries": 0,
+            "net_usd": 0.0,
+            "mean_usd": 0.0,
+            "win_days": 0,
+            "losing_days": 0,
+            "no_pnl_days": 416,
+            "gain_2000": 0,
+            "loss_2000": 0,
+            "worst": 0.0,
+            "best": 0.0
+          }
+        },
+        "latest78": {
+          "archived": {
+            "days": 78,
+            "traded_days": 52,
+            "entries": 63,
+            "net_usd": 7788.53,
+            "mean_usd": 99.85,
+            "win_days": 27,
+            "losing_days": 25,
+            "no_pnl_days": 26,
+            "gain_2000": 2,
+            "loss_2000": 0,
+            "worst": -846.2,
+            "best": 2970.23
+          },
+          "relative_strength_only": {
+            "days": 78,
+            "traded_days": 29,
+            "entries": 33,
+            "net_usd": 9262.38,
+            "mean_usd": 118.75,
+            "win_days": 17,
+            "losing_days": 12,
+            "no_pnl_days": 49,
+            "gain_2000": 2,
+            "loss_2000": 0,
+            "worst": -884.59,
+            "best": 2233.5
+          },
+          "relative_strength_volume_actual_610": {
+            "days": 78,
+            "traded_days": 0,
+            "entries": 0,
+            "net_usd": 0.0,
+            "mean_usd": 0.0,
+            "win_days": 0,
+            "losing_days": 0,
+            "no_pnl_days": 78,
+            "gain_2000": 0,
+            "loss_2000": 0,
+            "worst": 0.0,
+            "best": 0.0
+          }
+        }
+      },
+      "paired_uncertainty": {
+        "method": "Exploratory circular moving block paired bootstrap, block length 5 trading days, 12,000 draws with seed 1123, no correction for historical selection.",
+        "summaries": {
+          "all": {
+            "n_days": 416,
+            "paired_mean_diff_usd": 19.42,
+            "paired_mean_diff_95pct_percentile_ci": [
+              -3.3,
+              41.69
+            ]
+          },
+          "latest78": {
+            "n_days": 78,
+            "paired_mean_diff_usd": 18.9,
+            "paired_mean_diff_95pct_percentile_ci": [
+              -26.93,
+              61.83
+            ]
+          }
+        }
+      },
+      "checks": {
+        "max_abs_daily_error_vs_archived_usd": 2.7702e-11,
+        "observed_headline_state_counts": {
+          "unknown_coverage": 341
+        },
+        "fixed_fill_cashflow_reconciled_all_416": true
+      }
+    },
+    "15": {
+      "summary": {
+        "all": {
+          "archived": {
+            "days": 416,
+            "traded_days": 270,
+            "entries": 341,
+            "net_usd": 18581.19,
+            "mean_usd": 44.67,
+            "win_days": 113,
+            "losing_days": 157,
+            "no_pnl_days": 146,
+            "gain_2000": 21,
+            "loss_2000": 5,
+            "worst": -3025.82,
+            "best": 5748.74
+          },
+          "relative_strength_only": {
+            "days": 416,
+            "traded_days": 157,
+            "entries": 175,
+            "net_usd": 34507.56,
+            "mean_usd": 82.95,
+            "win_days": 81,
+            "losing_days": 76,
+            "no_pnl_days": 259,
+            "gain_2000": 20,
+            "loss_2000": 3,
+            "worst": -3025.82,
+            "best": 5263.57
+          },
+          "relative_strength_volume_actual_610": {
+            "days": 416,
+            "traded_days": 0,
+            "entries": 0,
+            "net_usd": 0.0,
+            "mean_usd": 0.0,
+            "win_days": 0,
+            "losing_days": 0,
+            "no_pnl_days": 416,
+            "gain_2000": 0,
+            "loss_2000": 0,
+            "worst": 0.0,
+            "best": 0.0
+          }
+        },
+        "latest78": {
+          "archived": {
+            "days": 78,
+            "traded_days": 52,
+            "entries": 63,
+            "net_usd": 3833.02,
+            "mean_usd": 49.14,
+            "win_days": 23,
+            "losing_days": 29,
+            "no_pnl_days": 26,
+            "gain_2000": 2,
+            "loss_2000": 0,
+            "worst": -939.86,
+            "best": 2875.93
+          },
+          "relative_strength_only": {
+            "days": 78,
+            "traded_days": 29,
+            "entries": 33,
+            "net_usd": 6782.58,
+            "mean_usd": 86.96,
+            "win_days": 16,
+            "losing_days": 13,
+            "no_pnl_days": 49,
+            "gain_2000": 2,
+            "loss_2000": 0,
+            "worst": -956.49,
+            "best": 2145.14
+          },
+          "relative_strength_volume_actual_610": {
+            "days": 78,
+            "traded_days": 0,
+            "entries": 0,
+            "net_usd": 0.0,
+            "mean_usd": 0.0,
+            "win_days": 0,
+            "losing_days": 0,
+            "no_pnl_days": 78,
+            "gain_2000": 0,
+            "loss_2000": 0,
+            "worst": 0.0,
+            "best": 0.0
+          }
+        }
+      },
+      "paired_uncertainty": {
+        "method": "Exploratory circular moving block paired bootstrap, block length 5 trading days, 12,000 draws with seed 1123, no correction for historical selection.",
+        "summaries": {
+          "all": {
+            "n_days": 416,
+            "paired_mean_diff_usd": 38.28,
+            "paired_mean_diff_95pct_percentile_ci": [
+              15.36,
+              61.26
+            ]
+          },
+          "latest78": {
+            "n_days": 78,
+            "paired_mean_diff_usd": 37.81,
+            "paired_mean_diff_95pct_percentile_ci": [
+              -8.86,
+              83.69
+            ]
+          }
+        }
+      },
+      "checks": {
+        "max_abs_daily_error_vs_archived_usd": 3.10002e-11,
+        "observed_headline_state_counts": {
+          "unknown_coverage": 341
+        },
+        "fixed_fill_cashflow_reconciled_all_416": true
+      }
+    }
+  }
+}

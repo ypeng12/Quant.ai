@@ -188,12 +188,15 @@ def evaluate_attributions(packet, predictions=None, human_review=None):
     Human review must declare independence and blindness to model predictions.
     External news IDs can appear in gold: a retrieval miss must remain a miss.
     All metrics state their actual reviewed denominator; absent gold stays null.
+    Explicit abstain is not an unexplained claim and never matches unexplained
+    gold. Full-reviewed accuracy retains its historical denominator; additional
+    coverage/selective accuracy identify withheld decisions without rewarding them.
     """
     cases = {c["move_id"]: c for c in packet["cases"]}
     if len(cases) != len(packet["cases"]):
         raise ValueError("Duplicate review case")
     result = {"status": "awaiting_predictions", "total_moves": len(cases),
-        "predictions": 0, "model_unexplained_fraction": None,
+        "predictions": 0, "model_unexplained_fraction": None, "model_abstained_fraction": None,
         "human_reviewed_moves": 0, "conclusive_reviewed_moves": 0,
         "review_coverage": 0.0 if cases else None, "metrics": None,
         "provenance_authentication": "declared_by_input_not_independently_authenticated"}
@@ -207,10 +210,14 @@ def evaluate_attributions(packet, predictions=None, human_review=None):
         if key not in cases or key in lookup:
             raise ValueError("Unknown or duplicate prediction identity")
         decision, selected = prediction.get("decision"), prediction.get("news_id")
-        if decision not in {"attributed", "unexplained"}:
-            raise ValueError("Predictions must explicitly attribute or abstain")
+        if decision not in {"attributed", "unexplained", "abstain"}:
+            raise ValueError("Predictions must explicitly attribute, claim unexplained, or abstain")
+        if decision == "abstain":
+            if set(prediction) != {"move_id", "decision", "news_id", "method", "frozen_at", "abstention_reason"}:
+                raise ValueError("Explicit abstain requires exact output fields; labels/outcomes are not prediction inputs")
+            identity(prediction["abstention_reason"], "abstention reason")
         candidates = {n["news_id"] for n in cases[key]["candidates"]}
-        if (decision == "attributed" and selected not in candidates) or (decision == "unexplained" and selected is not None):
+        if (decision == "attributed" and selected not in candidates) or (decision in {"unexplained", "abstain"} and selected is not None):
             raise ValueError("Selected explanation is not an eligible preceding candidate")
         identity(prediction.get("method"), "prediction method")
         aware(prediction.get("frozen_at"))
@@ -218,7 +225,8 @@ def evaluate_attributions(packet, predictions=None, human_review=None):
     if set(lookup) != set(cases):
         raise ValueError("Predictions must cover the entire frozen move cohort")
     result.update(status="awaiting_independent_human_review", predictions=len(lookup),
-        model_unexplained_fraction=sum(p["decision"] == "unexplained" for p in predictions) / len(cases) if cases else None)
+        model_unexplained_fraction=sum(p["decision"] == "unexplained" for p in predictions) / len(cases) if cases else None,
+        model_abstained_fraction=sum(p["decision"] == "abstain" for p in predictions) / len(cases) if cases else None)
     if human_review is None:
         return result
     reviewer = human_review.get("reviewer", {})
@@ -249,9 +257,11 @@ def evaluate_attributions(packet, predictions=None, human_review=None):
         if verdict != "uncertain":
             conclusive.append(label)
     claimed, false_claimed, correct, gold_unexplained, retrieval_hits, gold_explained = 0, 0, 0, 0, 0, 0
+    assertive = 0
     for label in conclusive:
         key, verdict = label["move_id"], label["verdict"]
         prediction = lookup[key]
+        assertive += prediction["decision"] != "abstain"
         gold_unexplained += verdict == "unexplained"
         if verdict == "attributed":
             gold_explained += 1
@@ -271,6 +281,10 @@ def evaluate_attributions(packet, predictions=None, human_review=None):
             "attribution_claims_on_reviewed": claimed, "false_attributions": false_claimed,
             "false_attribution_rate_among_claims": false_claimed / claimed if claimed else None,
             "decision_accuracy_on_reviewed": correct / n,
+            "assertive_decisions_on_reviewed_conclusive": assertive,
+            "abstained_on_reviewed_conclusive": n - assertive,
+            "decision_coverage_on_reviewed_conclusive": assertive / n,
+            "decision_accuracy_on_assertive_reviewed": correct / assertive if assertive else None,
             "human_unexplained_fraction_on_reviewed": gold_unexplained / n,
             "gold_explained_moves": gold_explained,
             "candidate_recall_on_gold_explained": retrieval_hits / gold_explained if gold_explained else None}
@@ -316,6 +330,10 @@ def capture_inputs(directory):
     dates = [row["date"] for row in sessions]
     if calendar.get("complete") is not True or dates != sorted(set(dates)):
         raise ValueError("Require an ordered, complete independent session calendar")
+    for row in sessions:
+        opening = aware(row.get("open_at"))
+        if opening.astimezone(ZoneInfo("America/New_York")).date().isoformat() != row["date"]:
+            raise ValueError("Calendar opening timestamp must match its New York session date")
     symbol = protocol["symbol"]
     prices, counts, prior_token = {}, Counter(), None
     requests = [r for r in manifest["requests"] if r["file"].startswith("prices_")]
