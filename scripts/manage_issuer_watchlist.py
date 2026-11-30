@@ -23,6 +23,7 @@ SOURCES = {
         "observe_issuer_watchlist",
         "watchlist_news",
         "watchlist_fast_prices",
+        "watchlist_forward_ledger",
         "capture_issuer_rss",
         "scheduled_610_capture",
         "observe_opening_activity",
@@ -92,6 +93,7 @@ def install():
         "--save",
         "--keychain",
         "--compare-fast",
+        "--forward-ledger",
         "--archive",
         str(archive),
     ]

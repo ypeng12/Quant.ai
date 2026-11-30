@@ -33,6 +33,8 @@ The macOS research workers archive timestamped news independently of the broker.
 
 A separate post-close worker seals the frozen rules' daily simulated P&L and tracks missing market or news coverage. Historical backfills and observations collected after a session began have distinct labels. An additional test of buying confirmed intraday panic reversals found 57 trades in 416 sessions and a net loss at both cost settings. [Daily close ledger](scripts/frozen_close_ledger.py) · [Panic-recovery experiment](reports/strategy_completion_review/panic_reclaim_replay.json)
 
+The 24-stock forward ledger records the first eligible candidate each day. An observation must be published before its simulated entry minute. Entry and exit use the same market feed, and each frozen rule version retains its own receipts. Days with missing scans carry an unknown full-day return. [Read the forward ledger](scripts/report_watchlist_forward_ledger.py)
+
 ### Ultra-Low Latency C++20 Engine · Microstructure LOB Causal Alpha · Self-Evolving Reinforcement Learning
 
 <div align="center">

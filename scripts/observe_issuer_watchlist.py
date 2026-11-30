@@ -227,6 +227,18 @@ def default_archive():
     return installed if installed.is_dir() else ARCHIVE
 
 
+def market_client(keychain):
+    if keychain:
+        from scheduled_610_capture import credential_pair
+
+        key, secret = credential_pair()
+    else:
+        key, secret = _local_credentials()
+    client = requests.Session()
+    client.headers.update({"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret})
+    return client
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -255,7 +267,18 @@ def main():
         action="store_true",
         help="Compare IEX minute prices for NVDA, SNDK, TSLA and SPY with the delayed SIP observation",
     )
+    p.add_argument(
+        "--forward-ledger",
+        action="store_true",
+        help="Record the first eligible live candidate and seal its simulated account after the close",
+    )
     args = p.parse_args()
+    if args.forward_ledger and (
+        args.at or not (args.save and args.refresh_news and args.compare_fast)
+    ):
+        p.error(
+            "--forward-ledger requires a live --save --refresh-news --compare-fast run"
+        )
     now = datetime.now(UTC)
     if args.at and (args.at.tzinfo is None or args.at > now):
         p.error("Use a timezone-aware decision instant that has already occurred")
@@ -268,18 +291,26 @@ def main():
         if args.at:
             raise
         return
+    ledger = None
+    if args.forward_ledger:
+        from watchlist_forward_ledger import (
+            close_registered_policies,
+            record_scan,
+            register,
+        )
+
+        ledger = register(args.archive, now)
     if not args.at and not opening - timedelta(minutes=15) <= at <= closing:
         if args.save and closing < at < closing + timedelta(minutes=10):
             write_daily_summary(args.archive, at.date(), closing, at)
+        if ledger is not None and closing + timedelta(
+            minutes=20
+        ) <= at <= closing + timedelta(hours=2):
+            close_registered_policies(
+                ledger, at.date(), at, lambda: market_client(args.keychain)
+            )
         return
-    if args.keychain:
-        from scheduled_610_capture import credential_pair
-
-        key, secret = credential_pair()
-    else:
-        key, secret = _local_credentials()
-    with requests.Session() as client:
-        client.headers.update({"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret})
+    with market_client(args.keychain) as client:
         if args.refresh_news:
             try:
                 captured = dict(
@@ -310,7 +341,11 @@ def main():
         filename = directory / (
             datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ") + ".json"
         )
+        if ledger is not None:
+            report["forward_ledger_policy_sha256"] = ledger.name
         write_new(filename, encoded(report))
+        if ledger is not None:
+            record_scan(ledger, filename)
         if not args.at:
             write_daily_summary(args.archive, at.date(), closing, datetime.now(NY))
         print(filename)
