@@ -29,6 +29,7 @@ from app.research.opening_press import DEFAULT_EXIT_MODE, run_opening_press_day 
 from app.research.universe import LIQUID_US_IEX_30  # noqa: E402
 
 SOURCE = ROOT / ".local_backups/quant-active-system-20261120/stocks_in_play"
+DEFAULT_NEWS_ARCHIVE = ROOT / ".local_backups/opening-sentiment-forward"
 SYMBOLS = tuple(sorted(set(LIQUID_US_IEX_30) - set("SPY QQQ IWM XLK SOXX XLF".split())))
 ENDPOINT = "https://data.alpaca.markets/v2/stocks/bars"
 FIVE = timedelta(minutes=5)
@@ -348,9 +349,9 @@ def catalyst_observation(
     participation_history=None,
     sentiment_scores=None,
 ):
-    from observed_catalysts import observed_catalyst_day
-
     try:
+        from observed_catalysts import observed_catalyst_day
+
         expected = set(range(terminal + 1))
         if not expected.issubset(spy) or any(
             not expected.issubset(bars[s]) for s in rule.COMMON
@@ -367,7 +368,7 @@ def catalyst_observation(
             bps,
             compare_concentration=compare_concentration,
         )
-    except (KeyError, TypeError, ValueError, OSError) as exc:
+    except (ImportError, KeyError, TypeError, ValueError, OSError) as exc:
         return {"state": "unavailable", "reason": str(exc)}
     if participation_history is not None:
         from app.research.relative_strength_sizing import run_concentrated_day
@@ -626,9 +627,9 @@ def observe(
         exit_mode,
     )
     if sentiment_scores is not None and scenarios["original3"]["state"] == "observed":
-        from observed_opening_sentiment import observed_shadow
-
         try:
+            from observed_opening_sentiment import observed_shadow
+
             report["financial_sentiment"] = observed_shadow(
                 sentiment_scores,
                 day,
@@ -640,7 +641,7 @@ def observe(
                 press_mode,
                 exit_mode,
             )
-        except (KeyError, TypeError, ValueError, OSError) as exc:
+        except (ImportError, KeyError, TypeError, ValueError, OSError) as exc:
             report["financial_sentiment"] = {"state": "unavailable", "reason": str(exc)}
     report.update(
         universes=scenarios,
@@ -650,6 +651,47 @@ def observe(
     )
 
 
+def refresh_news_inputs(report, archive, *, sentiment, catalysts):
+    """Refresh the requested research inputs with one paginated provider fetch."""
+    score_dir = None
+    with requests.Session() as client:
+        if sentiment:
+            try:
+                from capture_opening_sentiment import MODEL_REVISION, capture
+
+                receipt = capture(archive, archive / "weights" / MODEL_REVISION, session=client)
+                report["sentiment_refresh"] = {
+                    "state": "complete",
+                    **{k: v for k, v in receipt.items() if k != "version_sha256"},
+                }
+                score_dir = archive / "scores" / receipt["pipeline_sha256"]
+            except Exception as exc:
+                # Optional model runtimes have their own inference and loading exceptions.
+                reason = f"News capture or FinBERT scoring failed ({type(exc).__name__}): {exc}"
+                report["sentiment_refresh"] = {"state": "unavailable", "reason": reason}
+                report["financial_sentiment"] = {"state": "unavailable", "reason": reason}
+                if catalysts:
+                    report["news_refresh"] = {
+                        "state": "unavailable",
+                        "reason": "The shared refresh did not return a completed capture receipt.",
+                    }
+                return None
+        if catalysts:
+            try:
+                from observed_catalysts import classify_captured_run, refresh_catalysts
+
+                if sentiment:
+                    report["news_refresh"] = classify_captured_run(
+                        archive, archive / "runs" / receipt["run"], receipt["pages"],
+                        receipt["version_sha256"],
+                    )
+                else:
+                    report["news_refresh"] = refresh_catalysts(archive, client)
+            except (requests.RequestException, ImportError, RuntimeError, ValueError, KeyError, OSError) as exc:
+                report["news_refresh"] = {"state": "unavailable", "reason": str(exc)}
+    return score_dir
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--date", type=date.fromisoformat, required=True)
@@ -657,10 +699,17 @@ def main():
     p.add_argument("--history", type=Path, default=SOURCE)
     p.add_argument("--equity", type=float, default=rule.INITIAL)
     p.add_argument("--cost-bps", type=float, choices=[2, 5], default=2)
-    p.add_argument(
+    scores = p.add_mutually_exclusive_group()
+    scores.add_argument(
         "--sentiment-scores",
         type=Path,
         help="One locally captured 610 score pipeline to evaluate alongside the price ledger",
+    )
+    scores.add_argument(
+        "--refresh-sentiment", action="store_true",
+        help="Capture the current four-hour news window, score it with the local pinned FinBERT "
+             "runtime and weights, and use that run's score pipeline. Can share the capture "
+             "with --refresh-catalysts. Historical cutoffs still use actual receipt and scoring times.",
     )
     p.add_argument(
         "--catalyst-archive",
@@ -694,7 +743,7 @@ def main():
     p.add_argument(
         "--compare-participation", action="store_true",
         help="Compare extra sizing using same-clock activity and optional observed company news "
-             "from --sentiment-scores. Include the ordinary concentration control.",
+             "from --sentiment-scores or --refresh-sentiment. Include the ordinary concentration control.",
     )
     a = p.parse_args()
     if a.as_of.tzinfo is not None or not math.isfinite(a.equity) or a.equity <= 0:
@@ -702,9 +751,7 @@ def main():
     if a.compare_participation:
         a.compare_concentration = True
     if (a.refresh_catalysts or a.compare_concentration) and a.catalyst_archive is None:
-        from capture_opening_sentiment import DEFAULT_ARCHIVE
-
-        a.catalyst_archive = DEFAULT_ARCHIVE
+        a.catalyst_archive = DEFAULT_NEWS_ARCHIVE
     cutoff = datetime.combine(a.date, a.as_of, rule.NY)
     report = dict(
         kind="paperless_asof_replay",
@@ -723,22 +770,13 @@ def main():
         sources=[],
     )
     try:
-        if a.refresh_catalysts:
-            from observed_catalysts import refresh_catalysts
-
-            try:
-                with requests.Session() as client:
-                    report["news_refresh"] = refresh_catalysts(
-                        a.catalyst_archive, client
-                    )
-            except (
-                requests.RequestException,
-                RuntimeError,
-                ValueError,
-                KeyError,
-                OSError,
-            ) as exc:
-                report["news_refresh"] = {"state": "unavailable", "reason": str(exc)}
+        if a.refresh_catalysts or a.refresh_sentiment:
+            captured_scores = refresh_news_inputs(
+                report, a.catalyst_archive or DEFAULT_NEWS_ARCHIVE,
+                sentiment=a.refresh_sentiment, catalysts=a.refresh_catalysts,
+            )
+            if a.refresh_sentiment:
+                a.sentiment_scores = captured_scores
         if a.sentiment_scores is not None:
             report["financial_sentiment"] = {
                 "state": "unavailable",
@@ -798,6 +836,11 @@ def main():
             f.write(text)
     else:
         print(text, end="")
+    if a.refresh_sentiment and (
+        report["sentiment_refresh"]["state"] != "complete"
+        or (report["state"] == "observed" and report["financial_sentiment"]["state"] == "unavailable")
+    ):
+        return 1
     if (
         a.refresh_catalysts
         and report.get("news_refresh", {}).get("state") != "complete"

@@ -8,6 +8,17 @@ In the fixed-size entry comparison, a candidate position opens only if the stock
 
 The [aggregate results](../../reports/strategy_research_20261122/replay/selective_entry_summary.json) cover 416 previously studied sessions. Each session starts at $50,000. The results include both cost assumptions, skipped trading days, the best and worst days, and uncertainty in the paired differences. The strict historical news comparison had no qualifying contemporaneous headline coverage at the candidate entries.
 
+### Collect and score the same news batch
+
+From the repository root, use the local research environment with the pinned FinBERT weights and authorized Alpaca market-data credentials. For example, this command evaluates a November 30 price cutoff in New York time.
+
+```bash
+python3 scripts/observe_opening_activity.py --date 2026-11-30 --as-of 14:35 \
+  --equity 50000 --cost-bps 5 --refresh-sentiment --refresh-catalysts --compare-participation
+```
+
+Each invocation fetches the current four-hour provider window once. The report gives separate completion states for headline scoring and structured event classification. The price cutoff controls which evidence can enter a simulated decision. Articles received after that cutoff become available for later observations. For an existing archived score pipeline, use `--sentiment-scores PATH` instead of `--refresh-sentiment`. The observer performs one research run per invocation. The [November 30 operational review](../../reports/strategy_research_20261130/review_summary.json) records collection coverage and the paired results.
+
 ## Attribution acceptance and research accounting (2026-11-04)
 
 [`move_attribution.py`](move_attribution.py) adds an offline review pipeline:

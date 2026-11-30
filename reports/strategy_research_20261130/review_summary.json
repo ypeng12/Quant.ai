@@ -1,0 +1,90 @@
+{
+  "scope": "Local research review performed on 2026-11-30. These are retrospective as-of simulations using the rules recorded in the project by November 23, with USD 50,000 reset each session and 5 basis points per side. They are not broker account results. The November 30 observation is intraday. A missing session has no P&L value.",
+  "session_reviews": [
+    {
+      "cutoff_new_york": "2026-11-24T16:00:00-05:00",
+      "coverage": "observed",
+      "reason": null,
+      "opening_price_rule_net_usd": 0.0,
+      "opening_with_observed_610_tone_net_usd": 0.0,
+      "text_increment_net_usd": 0.0,
+      "relative_strength_net_usd": 0.0,
+      "relative_strength_entries_only_net_usd": 0.0,
+      "retained_entries": 0,
+      "skipped_entries": 0,
+      "private_observer_report_sha256": "67d1a7abfcfc49c071587fe0dbd66c32f39052751af6d737355294efd071c0b0"
+    },
+    {
+      "cutoff_new_york": "2026-11-25T16:00:00-05:00",
+      "coverage": "observed",
+      "reason": null,
+      "opening_price_rule_net_usd": 0.0,
+      "opening_with_observed_610_tone_net_usd": 0.0,
+      "text_increment_net_usd": 0.0,
+      "relative_strength_net_usd": 0.0,
+      "relative_strength_entries_only_net_usd": 0.0,
+      "retained_entries": 0,
+      "skipped_entries": 0,
+      "private_observer_report_sha256": "ef60ad5c588b3530853a4f2d74cea827e491affca4e352852e2e87caab07b4aa"
+    },
+    {
+      "cutoff_new_york": "2026-11-27T13:00:00-05:00",
+      "coverage": "unavailable",
+      "reason": "Rule only evaluates full NYSE trading sessions",
+      "opening_price_rule_net_usd": null,
+      "opening_with_observed_610_tone_net_usd": null,
+      "text_increment_net_usd": null,
+      "relative_strength_net_usd": null,
+      "relative_strength_entries_only_net_usd": null,
+      "retained_entries": null,
+      "skipped_entries": null,
+      "private_observer_report_sha256": "170436582ccbfd3c0e088c1f3198e1f3b88d9ceee525e49faf43ec91c5f11250"
+    },
+    {
+      "cutoff_new_york": "2026-11-30T14:35:00-05:00",
+      "coverage": "observed",
+      "reason": null,
+      "opening_price_rule_net_usd": -404.17,
+      "opening_with_observed_610_tone_net_usd": -404.17,
+      "text_increment_net_usd": 0.0,
+      "relative_strength_net_usd": -676.07,
+      "relative_strength_entries_only_net_usd": -676.07,
+      "retained_entries": 1,
+      "skipped_entries": 0,
+      "private_observer_report_sha256": "ec75097a2ecd58206c4296564ed14a9bcddc54cd4d5b0c819cfc2220cb48f67f"
+    }
+  ],
+  "news_coverage_before_manual_restart": {
+    "scope": "Provider records retrieved retrospectively, not decision-time receipts",
+    "from_utc": "2026-11-23T20:25:02.343715Z",
+    "through_utc": "2026-11-30T19:50:56Z",
+    "distinct_provider_news_ids": 26,
+    "symbol_tag_counts": {
+      "TSLA": 12,
+      "SNDK": 3,
+      "NVDA": 11
+    },
+    "response_sha256": [
+      "6d6b65cc83f17e5348ff10d27ab7e39b8c39fee5e66458438ae4896fce2e543f"
+    ]
+  },
+  "manual_collection": {
+    "completed_at_utc": "2026-11-30T19:52:49.249170+00:00",
+    "source_versions": 2,
+    "classification_outcomes": {
+      "excluded": 1,
+      "scored": 1
+    }
+  },
+  "joint_collection": {
+    "same_capture_run": true,
+    "pages": 1,
+    "news_versions": 2,
+    "tone_refresh": "complete",
+    "event_refresh": "complete",
+    "new_tone_reviews": {},
+    "cutoff_new_york": "2026-11-30T14:35:00-05:00",
+    "completed_at_utc": "2026-11-30T19:54:41.043513+00:00",
+    "pinned_score_pipeline_sha256": "7e8f659c5180ac76d8b2ca835b4ddaeab8188f164daba906b5177950ad780dd8"
+  }
+}

@@ -131,6 +131,27 @@ def observed_versions(archive, *, now=lambda: datetime.now(timezone.utc)):
     return pipeline, versions
 
 
+def classify_captured_run(archive, run, pages, versions, *, clock=utc_now):
+    """Classify an already captured news batch and persist its separate receipt."""
+    pipeline, _ = observed_versions(archive, now=clock)
+    request = json.loads((run / "request.json").read_bytes())
+    receipt = dict(
+        state="complete",
+        run=run.name,
+        through=request["query"]["end"],
+        pages=pages,
+        observed_versions=len(versions),
+        pipeline_sha256=pipeline,
+        pagination_complete=True,
+        completed_at=clock().isoformat(),
+    )
+    write_new(
+        run / "catalysts_complete.json",
+        encoded({**receipt, "version_sha256": sorted(versions)}),
+    )
+    return receipt
+
+
 def refresh_catalysts(
     archive, session, *, credential_loader=_local_credentials, clock=utc_now
 ):
@@ -153,22 +174,7 @@ def refresh_catalysts(
                 end,
                 clock,
             )
-            pipeline, _ = observed_versions(archive, now=clock)
-            receipt = dict(
-                state="complete",
-                run=run.name,
-                through=end.isoformat(),
-                pages=pages,
-                observed_versions=len(versions),
-                pipeline_sha256=pipeline,
-                pagination_complete=True,
-                completed_at=clock().isoformat(),
-            )
-            write_new(
-                run / "catalysts_complete.json",
-                encoded({**receipt, "version_sha256": sorted(versions)}),
-            )
-            return receipt
+            return classify_captured_run(archive, run, pages, versions, clock=clock)
         except Exception as exc:
             write_new(
                 run / "catalysts_failed.json",
