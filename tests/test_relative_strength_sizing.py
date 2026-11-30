@@ -4,7 +4,10 @@ import pytest
 
 from backend.app.research.relative_strength_sizing import (
     allocate_fills,
+    compare_issuer_capped_fills,
     concentration_signal,
+    range_budgeted_strength_entries,
+    range_risk_per_share,
     relative_strength_entry_attribution,
     run_concentrated_day,
     window_dollar_volume,
@@ -87,6 +90,60 @@ def test_confirmed_relative_signal_uses_only_completed_returns_with_minimum_two_
     assert not concentration_signal(tape, {i: bar(100, 105) for i in tape}, 2, -1)[
         "qualified"
     ]
+
+
+@pytest.mark.parametrize("side", [1, -1])
+def test_issuer_capped_books_rebuild_funded_sizes_and_require_directional_receipt(side):
+    market = {i: bar(100) for i in range(7)}
+    tape = {s: dict(market) for s in ("NVDA", "TSLA")}
+    tape["NVDA"][2] = bar(100, 100 + side * 2)
+    fills = [order("TSLA", 3, 60, 100), order("NVDA", 3, side * 90, 100),
+             order("NVDA", 4, side * 10, 100, leg="press"),
+             order("TSLA", 5, -60, 100, action="exit"),
+             order("NVDA", 5, -side * 90, 100, action="exit"),
+             order("NVDA", 5, -side * 10, 100, action="exit", leg="press")]
+    common = dict(equity=10000, cost_bps=5, as_of_slot=5)
+    confirm = {("NVDA", 2): {"state": "fresh", "sign": side}}
+    medians = {("NVDA", 2): 20000}
+    books = compare_issuer_capped_fills(fills, tape, market, activity_medians=medians,
+                                       headline_evidence=confirm, **common)
+    selected = books["relative_strength_entries"]
+    assert [f["signed_shares"] for f in selected["fills"]] == [69 * side, -69 * side]
+    assert books["strict_610_entries"]["fills"] == selected["fills"]
+    assert selected["net_pnl"] == pytest.approx(-6.90)
+    assert [abs(f["signed_shares"]) for f in books["base"]["fills"][:2]] == [60, 34]
+    for book in books.values():
+        assert not book["positions"]
+        for fill in book["fills"]:
+            assert fill["largest_issuer_at_fill"] <= .70 and fill["gross_at_fill"] <= .95
+    for card, prior in (({}, medians), ({("NVDA", 2): {"state": "fresh", "sign": -side}}, medians),
+                        (confirm, {("NVDA", 2): 50000})):
+        strict = compare_issuer_capped_fills(fills, tape, market, activity_medians=prior,
+                                            headline_evidence=card, **common)["strict_610_entries"]
+        assert strict["fills"] == [] and strict["net_pnl"] == 0
+
+
+@pytest.mark.parametrize("side", [1, -1])
+def test_range_risk_budget_uses_only_completed_windows_and_includes_existing_press_shares(side):
+    spy = {i: bar(100) for i in range(7)}
+    tape = dict(spy)
+    tape[2] = bar(100, 100 + 2 * side)
+    tape[5] = bar(100, 150)
+    risk = 2 + (100 + 2 * side) * .003
+    assert range_risk_per_share(tape, 2) == pytest.approx(risk)
+    assert range_risk_per_share(tape, 0) is None
+    assert range_risk_per_share({2: tape[2]}, 2) is None
+    fills = [order("NVDA", 3, 90 * side, 100), order("NVDA", 4, 20 * side, 100, leg="press"),
+             order("NVDA", 5, -90 * side, 100, action="exit"),
+             order("NVDA", 5, -20 * side, 100, action="exit", leg="press")]
+    book = range_budgeted_strength_entries(fills, {"NVDA": tape}, spy,
+                                          equity=10000, cost_bps=5, as_of_slot=5)
+    q = int(100 / risk)
+    assert book["offers"][0]["max_issuer_shares"] == q
+    assert [f["signed_shares"] for f in book["fills"]] == [q * side, -q * side]
+    earlier = range_budgeted_strength_entries(fills, {"NVDA": dict(list(tape.items())[:4])},
+                                             spy, equity=10000, cost_bps=5, as_of_slot=3)
+    assert earlier["fills"] == book["fills"][:1]
 
 
 def test_shared_cap_and_fees_actual_units_and_closeouts():

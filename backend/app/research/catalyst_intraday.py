@@ -3,12 +3,12 @@
 from collections import defaultdict
 from math import floor, isfinite
 
+from .session_clock import scheduled_exit_reason, validate_session_cutoff
 from .opening_press import COMMON, run_opening_press_day
 
 STRATEGY_ID = "issuer_catalyst_reaction_v1"
 MODES = ("catalyst", "price_reaction", "reverse")
 MIN_EXCESS = 0.002
-LAST_EXIT = 77  # 15:55 open
 
 
 def _bar(rows, slot):
@@ -30,18 +30,18 @@ def _pressure(stocks, spy, s, i):
     return last, stock_move, stock_move - market_move, abs(last - first) / 2
 
 
-def _reaction_windows(catalysts, as_of_slot, mode):
+def _reaction_windows(catalysts, as_of_slot, mode, session_exit_slot):
     if mode == "price_reaction":
         catalysts = (
             dict(
                 id=f"price-{s}-{i}",
                 symbol=s,
                 available_slot=i,
-                expires_slot=LAST_EXIT,
+                expires_slot=session_exit_slot,
                 event_type="price_only",
                 direction=0,
             )
-            for i in range(min(as_of_slot, LAST_EXIT - 2))
+            for i in range(min(as_of_slot, session_exit_slot - 2))
             for s in COMMON
         )
     groups = defaultdict(list)
@@ -52,7 +52,7 @@ def _reaction_windows(catalysts, as_of_slot, mode):
                 "available_slot must be a nonnegative integer open boundary"
             )
         signal = begin + 1
-        if signal > as_of_slot or signal > LAST_EXIT - 2:
+        if signal > as_of_slot or signal > session_exit_slot - 2:
             continue
         if fact["symbol"] not in COMMON or fact["direction"] not in (-1, 0, 1):
             raise ValueError("Unsupported issuer or economic direction")
@@ -65,9 +65,9 @@ def _reaction_windows(catalysts, as_of_slot, mode):
     return groups
 
 
-def _core_at(bars, ratios, equity, cost, cutoff):
+def _core_at(bars, ratios, equity, cost, cutoff, session_exit_slot):
     return run_opening_press_day(
-        bars, ratios, equity=equity, cost_bps=cost, as_of_slot=cutoff
+        bars, ratios, equity=equity, cost_bps=cost, as_of_slot=cutoff, session_exit_slot=session_exit_slot
     )
 
 
@@ -78,7 +78,7 @@ def _core_committed(core, slot):
     return slot < 24 and bool(core["events"])
 
 
-def _choose(bars, ratios, spy, groups, equity, cost, decisions):
+def _choose(bars, ratios, spy, groups, equity, cost, decisions, session_exit_slot):
     for slot, facts in sorted(groups.items()):
         choices = []
         for fact in sorted(facts, key=lambda f: (f["symbol"], str(f["id"]))):
@@ -108,7 +108,7 @@ def _choose(bars, ratios, spy, groups, equity, cost, decisions):
                 choices.append((decision, close, distance))
         if not choices:
             continue
-        core = _core_at(bars, ratios, equity, cost, slot)
+        core = _core_at(bars, ratios, equity, cost, slot, session_exit_slot)
         if core["state"] == "unavailable":
             raise ValueError(core["reason"])
         if _core_committed(core, slot):
@@ -140,7 +140,7 @@ def _follow_through(price, market, entry, benchmark_entry, side):
     return side * stock_move > 0 and side * excess > 0
 
 
-def _event_book(core, choice, bars, spy, equity, cost_bps, as_of_slot, mode, decisions):
+def _event_book(core, choice, bars, spy, equity, cost_bps, as_of_slot, mode, decisions, session_exit_slot):
     signal, signal_price, half_move = choice
     signal["reason"] = "selected"
     side = -signal["reaction_side"] if mode == "reverse" else signal["reaction_side"]
@@ -152,7 +152,7 @@ def _event_book(core, choice, bars, spy, equity, cost_bps, as_of_slot, mode, dec
     positions, lots = {}, {}
     cash = capital
     entry_slot = start + 1
-    deadline = min(entry_slot + 12, LAST_EXIT)
+    deadline = min(entry_slot + 12, session_exit_slot)
     quantity = floor(0.35 * capital / signal_price)
     pending = (
         [
@@ -239,8 +239,8 @@ def _event_book(core, choice, bars, spy, equity, cost_bps, as_of_slot, mode, dec
             continue
         if slot + 1 >= deadline or side * (last - selected["stop_price"]) <= 0:
             reason = (
-                "scheduled_1555"
-                if slot + 1 == LAST_EXIT
+                scheduled_exit_reason(session_exit_slot)
+                if slot + 1 == session_exit_slot
                 else (
                     "event_time_exit"
                     if slot + 1 >= deadline
@@ -282,7 +282,7 @@ def _event_book(core, choice, bars, spy, equity, cost_bps, as_of_slot, mode, dec
     return dict(
         strategy_id=STRATEGY_ID,
         mode=mode,
-        state="complete" if as_of_slot == LAST_EXIT else "as_of",
+        state="complete" if as_of_slot == session_exit_slot else "as_of",
         net_pnl=ending - equity,
         ending_equity=ending,
         events=events,
@@ -306,6 +306,7 @@ def run_catalyst_day(
     equity=50000.0,
     cost_bps=2.0,
     as_of_slot=77,
+    session_exit_slot=77,
     mode="catalyst",
 ):
     """Use the first qualifying setup, while keeping an already committed opening account intact.
@@ -314,18 +315,15 @@ def run_catalyst_day(
     may affect this result. Event availability, expiry and cancellation use bar-open
     boundaries. With no qualifying event the full opening strategy runs normally.
     """
-    if (
-        mode not in MODES
-        or type(as_of_slot) is not int
-        or not -1 <= as_of_slot <= LAST_EXIT
-    ):
+    validate_session_cutoff(as_of_slot, session_exit_slot)
+    if mode not in MODES:
         raise ValueError("Invalid strategy mode or last completed five-minute slot")
     if not isfinite(equity) or equity <= 0 or not isfinite(cost_bps) or cost_bps < 0:
         raise ValueError("Positive capital and nonnegative finite costs are required")
     decisions = []
-    groups = _reaction_windows(catalysts, as_of_slot, mode)
+    groups = _reaction_windows(catalysts, as_of_slot, mode, session_exit_slot)
     chosen = _choose(
-        bars_by_symbol, opening_ratios, spy_bars, groups, equity, cost_bps, decisions
+        bars_by_symbol, opening_ratios, spy_bars, groups, equity, cost_bps, decisions, session_exit_slot
     )
     if chosen:
         core, choice = chosen
@@ -339,8 +337,9 @@ def run_catalyst_day(
             as_of_slot,
             mode,
             decisions,
+            session_exit_slot,
         )
-    core = _core_at(bars_by_symbol, opening_ratios, equity, cost_bps, as_of_slot)
+    core = _core_at(bars_by_symbol, opening_ratios, equity, cost_bps, as_of_slot, session_exit_slot)
     return dict(
         core,
         strategy_id=STRATEGY_ID,

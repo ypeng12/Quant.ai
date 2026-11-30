@@ -157,3 +157,17 @@ def test_missing_opening_information_marks_optional_book_waiting():
     filtered = comparison["relative_strength_entries_only"]
     assert filtered["state"] == "waiting_for_first_close" and filtered["net_pnl"] is None
     assert filtered["included_base_entries"] is None and filtered["ending_equity"] is None
+
+
+def test_dated_decisions_follow_the_exchange_early_close():
+    payload = body(41)
+    payload.update(session="2026-11-27", versions=[])
+    for rows in [*payload["bars_by_symbol"].values(), payload["benchmark_bars"]]:
+        for bar in rows:
+            bar.update(open=100, high=101, low=99, close=100)
+    result = client.post(url, json=payload)
+    assert result.status_code == 200 and result.json()["state"] == "complete"
+    assert client.post(url, json=dict(payload, session="2026-11-26")).status_code == 422
+    for rows in [*payload["bars_by_symbol"].values(), payload["benchmark_bars"]]:
+        rows.append(dict(rows[-1], slot=42))
+    assert client.post(url, json=dict(payload, as_of_slot=42)).status_code == 422

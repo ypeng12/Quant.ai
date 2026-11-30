@@ -22,37 +22,43 @@ def _valid(row):
     )
 
 
+def trailing_market_metrics(tape, slot):
+    """Six completed bars, split into consecutive fifteen-minute return windows."""
+    segment = [tape.get(i) for i in range(slot - 5, slot + 1)]
+    if not all(_valid(row) for row in segment):
+        return None
+    return (
+        sum(r[3] * r[4] for r in segment),
+        segment[2][3] / segment[0][0] - 1,
+        segment[5][3] / segment[3][0] - 1,
+        segment[5][3] / segment[0][0] - 1,
+    )
+
+
 def rotation_signal(bars_by_symbol, spy_bars, slot, mode="wide24"):
     """Rank the trailing half hour at a completed scan, without inspecting later rows."""
     if slot not in SCANS or mode not in ("wide24", "original3"):
         raise ValueError("Unsupported checkpoint or universe")
-    start = slot - 5
     tickers = (*PANEL, "SPY")
     observations = {}
     for symbol in tickers:
         tape = spy_bars if symbol == "SPY" else bars_by_symbol.get(symbol, {})
-        segment = [tape.get(i) for i in range(start, slot + 1)]
-        if not all(_valid(r) for r in segment):
+        metrics = trailing_market_metrics(tape, slot)
+        if metrics is None:
             return dict(
                 slot=slot,
                 scan=SCANS[slot],
                 reason="incomplete_panel",
                 missing_symbol=symbol,
             )
-        turnover = sum(r[3] * r[4] for r in segment)
-        if turnover <= 0:
+        if metrics[0] <= 0:
             return dict(
                 slot=slot,
                 scan=SCANS[slot],
                 reason="no_observed_turnover",
                 missing_symbol=symbol,
             )
-        observations[symbol] = (
-            turnover,
-            segment[2][3] / segment[0][0] - 1,
-            segment[5][3] / segment[3][0] - 1,
-            segment[5][3] / segment[0][0] - 1,
-        )
+        observations[symbol] = metrics
     liquid = sorted(PANEL, key=lambda s: (-observations[s][0], s))[:12]
     benchmark = observations["SPY"]
     candidates = []

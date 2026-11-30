@@ -18,7 +18,7 @@ def clock(value):
     return stamp.astimezone(timezone.utc)
 
 
-def session_catalysts(versions, session, as_of_slot):
+def session_catalysts(versions, session, as_of_slot, session_exit_slot=77):
     """Retire a superseded article at receipt even if its replacement is unclassified."""
     opening = datetime.combine(session, time(9, 30), NY)
     cutoff = opening + FIVE_MINUTES * (as_of_slot + 1)
@@ -75,7 +75,7 @@ def session_catalysts(versions, session, as_of_slot):
             start = max(0, ceil((classified - opening) / FIVE_MINUTES))
             expiry = floor((published + timedelta(hours=4) - opening) / FIVE_MINUTES)
             if classified.astimezone(NY).date() != session or start + 2 > min(
-                76, expiry
+                session_exit_slot - 1, expiry
             ):
                 continue
             for symbol, assessment in sorted(assessments.items()):
@@ -96,7 +96,7 @@ def session_catalysts(versions, session, as_of_slot):
     for _, title, event in sorted(
         events, key=lambda candidate: (candidate[0], candidate[2]["id"])
     ):
-        if event["available_slot"] + 2 >= event.get("cancel_slot", 78):
+        if event["available_slot"] + 2 >= event.get("cancel_slot", session_exit_slot + 1):
             continue
         identity = event["symbol"], title
         if identity not in seen_titles:
@@ -116,14 +116,16 @@ def evaluate_observed_session(
     cost_bps,
     as_of_slot,
     compare_concentration=False,
+    session_exit_slot=77,
 ):
     """Compare both capital policies on the same causal disclosure and price inputs."""
     from .catalyst_intraday import run_catalyst_day
     from .catalyst_reentry import run_catalyst_reentry_day
 
-    events = session_catalysts(versions, session, as_of_slot)
+    events = session_catalysts(versions, session, as_of_slot, session_exit_slot)
     args = bars, ratios, benchmark, events
-    kwargs = dict(equity=equity, cost_bps=cost_bps, as_of_slot=as_of_slot)
+    kwargs = dict(equity=equity, cost_bps=cost_bps, as_of_slot=as_of_slot,
+                  session_exit_slot=session_exit_slot)
     first = run_catalyst_day(*args, **kwargs)
     released = run_catalyst_reentry_day(*args, **kwargs)
     result = {

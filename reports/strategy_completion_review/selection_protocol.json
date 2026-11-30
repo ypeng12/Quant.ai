@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-11-30T20:10:39+00:00",
+  "scope": "Historical replay plus a prospective shadow choice. Historical samples have been studied before.",
+  "daily_equity_usd": 50000,
+  "max_single_name": 0.7,
+  "max_gross": 0.95,
+  "primary_cost_bps_each_side": 5,
+  "stress_cost_bps_each_side": 15,
+  "candidates": [
+    "price baseline",
+    "selective price sizing",
+    "opening participation sizing",
+    "same sizing with timely issuer-specific FinBERT catalyst if available"
+  ],
+  "training": "Historical common calendar excluding the last 78 sessions",
+  "assessment": "Last 78 common sessions, then dated November checks with partial or missing history flagged, never counted as flat",
+  "eligibility": "On training only, the worst daily net must be at least the baseline worst and the count of daily nets at or below -2000 must be at most baseline. Baseline always eligible.",
+  "rank": [
+    "Most training days netting at least 2000 USD",
+    "Highest total training net USD",
+    "Least complex on an exact tie, in listed candidate order"
+  ],
+  "diagnostics": [
+    "positive/flat/negative days and fill days",
+    "daily net dollars, total and mean across all covered sessions",
+    "number at or above 2000, 3000 and 10000 USD",
+    "worst day and drawdown",
+    "repeat same choice with 15 bps on each side"
+  ],
+  "publication": "Persist the choice and time, evaluate future complete common sessions without reranking; a backfill is not a forward success."
+}

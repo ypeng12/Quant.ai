@@ -143,7 +143,7 @@ def observed_decision(versions, symbol, at):
 
 
 def observed_shadow(
-    score_dir, day, bars, ratios, terminal, equity, bps, press_mode, exit_mode
+    score_dir, day, bars, ratios, terminal, equity, bps, press_mode, exit_mode, *, session_exit_slot=77
 ):
     versions = load_observations(score_dir)
     signals = []
@@ -171,6 +171,7 @@ def observed_shadow(
         equity=equity,
         cost_bps=bps,
         as_of_slot=terminal,
+        session_exit_slot=session_exit_slot,
         press_mode=press_mode,
         exit_mode=exit_mode,
         allow_opening_action=filter_action,

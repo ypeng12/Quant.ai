@@ -1,0 +1,14 @@
+{
+  "recorded_before_candidate_replay": "2026-11-30T20:17:48Z",
+  "purpose": "Second research iteration following the first archived comparison. These historical sessions have already been examined.",
+  "candidate": "range_budgeted_strength_entries",
+  "equity_reset_each_session": 50000,
+  "candidate_parent": "Existing relative-strength-only funded lifecycles. An issuer must qualify on its original base decision. Keep the parent's next-open entries, add-ons and exits.",
+  "risk_budget_fraction_of_start_equity_per_issuer": 0.01,
+  "risk_per_share_at_decision": "Larger dollar high-low range of (a) the first up to three completed regular-session bars and (b) the last up to three completed bars. Require at least two bars and use only data through the signal close. Add 30bp of the signal close as a round-trip cost reserve.",
+  "max_total_shares_per_issuer": "Floor of risk budget divided by the signal-time risk per share. Subtract already-open shares before adding. A tighter new limit never forces a sale.",
+  "capital": "Existing 70% issuer/95% gross hard allocation bounds after the actual entry fee, long/short whole shares, no minimum position, $50,000 frozen daily funding.",
+  "cost_bps_each_side": [5, 15],
+  "tests": "Report all 416 previously studied dates and their final 78 separately, plus the first 338. Compare paired daily nets and $2k/$3k/$10k days, worst daily net vs base and ordinary strength entries, cost stress and overlap. No parameter sweep or post-hoc stop.",
+  "promotion": "Research only. Apply the original training risk gates vs base. Require at least as many $2k days as base and higher total net on training, and report the latest 78 independently. No live promotion."
+}

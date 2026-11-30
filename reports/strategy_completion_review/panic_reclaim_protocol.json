@@ -1,0 +1,27 @@
+{
+  "registered_at_utc": "2026-11-30T20:33:23.819754+00:00",
+  "study": "Panic and confirmed intraday recovery, price arm with separate point-in-time 610 news audit. One rule, no threshold search.",
+  "universe": [
+    "NVDA",
+    "SNDK",
+    "TSLA"
+  ],
+  "benchmark": "SPY",
+  "source": "Same 416 archived common regular full SIP sessions as strategy_selection; chronologically first 338, then 78. Existing previously studied samples.",
+  "capital": "Independent $50,000 every day. Long only. One stock and at most one trade per day. Caps reserve execution fee within $35,000.",
+  "panic_before_recovery": "Only earlier completed 5-minute bars, excluding the recovery decision bar: running low of SPY at or below 99% of its opening print AND running low of the stock at or below 98% of its own opening print on the same date. The two lows need not be simultaneous.",
+  "entry": "Starting with the sixth completed bar, both SPY and stock close strictly above both respective previous two completed highs. Stock return from the close two bars earlier through the signal close must exceed the same SPY return. Act at the very next open before the forced liquidation bar. Select the earliest signal, then highest stock-minus-SPY return; exact ties alphabetical. A gap at/below initial stop cancels that day.",
+  "sizing": "Whole shares floored at 70% of initial equity divided by decision close, additionally clamped to 70% of initial equity divided by [actual next open * (1 + fee)]. No more than one entry.",
+  "exit": "Initial protection uses the lower low of the two complete bars preceding the trigger. After entry, on each fully completed 5m bar, ratchet the stop up to the latest confirmed strictly lower-than-both-neighbors 3-bar swing low (only pivots at or after entry). A close strictly below stop exits next open. Mandatory exit at open of the final regular 5-minute bar, also on stop gaps. Never fill at the stop itself.",
+  "costs_bps_per_side": [
+    5,
+    15
+  ],
+  "comparison": "Passive cash and the frozen selected base from the same issuer-capped 416-day decimal ledger, separate daily accounts. No pooling of signals or hindsight replacement.",
+  "news": "Separately audit same-session publication, actual receipt and completed classification of the pinned three-issuer 610 model by the signal close. At each trigger require a still-current negative issuer-specific FinBERT version for the selected security, no older than four hours, excluding unknown/late and retrospective headlines. Only dates with bona fide archive coverage can test the headline idea. Missing coverage is unknown, not no news or zero news P&L.",
+  "report": [
+    "all/training/latest total and mean across all calendar dates, median, invested/winning/losing days, highest and lowest day, cumulative closing-equity dollar drawdown",
+    "days reaching +550/+2000/+3000/+10000 and losing at least 2000",
+    "daily signals, entries, exits, stop, notional and cash reconciliation kept privately; no changes to Paper or live accounts"
+  ]
+}
