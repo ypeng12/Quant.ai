@@ -35,6 +35,10 @@ A separate post-close worker seals the frozen rules' daily simulated P&L and tra
 
 The 24-stock forward ledger records the first eligible candidate each day. An observation must be published before its simulated entry minute. Entry and exit use the same market feed, and each frozen rule version retains its own receipts. Days with missing scans carry an unknown full-day return. [Read the forward ledger](scripts/report_watchlist_forward_ledger.py)
 
+The December research compares position sizing on identical trades, same-day and overnight exits on identical entries, and 225 filing events from 20 issuers. Each experiment has a dated protocol, separate cost assumptions, and a chronological evaluation. The broader discovery worker observes listed common stocks and depositary shares using company reporting, financial news, and market activity. It retains the local receipt and decision times for every event. [Experiments and source coverage](reports/strategy_flex_20261201/) · [Discovery worker](scripts/discover_issuer_events.py)
+
+On macOS, run `python3 scripts/manage_market_discovery.py install` to register the five-minute research worker using the existing market-data Keychain item. Run `python3 scripts/manage_market_discovery.py status` to inspect the job. Financial reports refresh hourly during the collection window. The latest stock, filing, and event evidence is written to `~/Library/Application Support/QuantAI/market-discovery/archive/latest.json`. The optional `python3 scripts/collect_tsm_guidance.py --year 2026 --quarter 3` cross-checks management guidance with the issuer's subsequent results and requires `pypdf`.
+
 The November close checks include the November 27 early close and the November 30 session in which the rules were frozen. Results cover six trading dates with both cost assumptions. [Six-session research returns](reports/strategy_completion_review/november_close_checks.json)
 
 ### Ultra-Low Latency C++20 Engine · Microstructure LOB Causal Alpha · Self-Evolving Reinforcement Learning

@@ -1,0 +1,20 @@
+{
+  "frozen_at_utc": "2026-12-01T15:19:30Z",
+  "purpose": "Historical engineering comparison of closing the same opening signal today, after one overnight, or after three overnights. Descriptive price control for 610, independent of textual sentiment.",
+  "universe": ["AAPL", "AMD", "AMZN", "AVGO", "BAC", "COIN", "CRM", "GOOGL", "HOOD", "INTC", "JPM", "MARA", "META", "MSFT", "MU", "NFLX", "NVDA", "ORCL", "PLTR", "SMCI", "SNDK", "TSLA", "TSM", "UBER"],
+  "reference": "SPY",
+  "source": "Alpaca SIP historical daily bars, raw and all adjustments, asof=-, from 2023-11-01 through 2026-11-30, including early-close sessions. Raw prior close and raw trailing close x volume determine eligibility. Fully adjusted relative returns and marking allow for splits, spin-offs and dividends; adjusted values are a total-return proxy. No prices or signals from Dec 1.",
+  "development": ["2024-01-02", "2025-12-31"],
+  "later": ["2026-01-02", "2026-11-30"],
+  "selection": "At yesterday's close, require 21 consecutive XNYS sessions with daily records, prior raw close >= $10, trailing 20-session mean raw close x volume >= $100 million. Largest strictly positive five-session total return minus SPY's five-session total return wins if stock five-session return also positive. Ties alphabetical. Long only. No news imputations.",
+  "horizons_overnights": [0, 1, 3],
+  "bps_each_side": [5, 15],
+  "account_base_usd_each_phase": 100000,
+  "portfolio_modes": {
+    "matched_four": "Four initially equal self-financing rotating cash sleeves, one assigned each session. Each sleeve commits its available cash to the preselected issuer at the following daily open, including its buy fee. Same dates/symbols across horizons. Earlier exits retain cash pending the next rotation.",
+    "first_free": "One fully funded cash sleeve; enter first available eligible session, skip morning entries while still holding. Previous trades expiring that close cannot finance a same-day open. Descriptive utilization check with distinct entry dates."
+  },
+  "benchmark": "In matched_four use SPY on precisely the stock-eligible entry dates with the same holding horizon/fees; never use its selection results to tune rules.",
+  "accounting": "Notional opening fills using previously known cash budgets, daily open/close proxies, fractional economic units. Mark every holding at each close, attribute prior close -> today's open to overnight and open -> close to regular hours, subtract fees once each side. No interest, leverage, shorting, margin, or tax. No new entries on final three sessions of each independently reset phase, common across all horizons.",
+  "outputs": "For every phase/mode/horizon/cost: dollars, daily percent, drawdown, win-day rate including zero, best/worst, daily ledger, overnight contribution, gross exposure, matched benchmark. No hyperparameter tuning or selecting a winner using later results."
+}

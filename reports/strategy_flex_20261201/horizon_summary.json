@@ -1,0 +1,1897 @@
+{
+  "protocol_sha256": "6041f416721af6db3916c7dd26cec70f41abd1d2472e091b0608d36540e5bca9",
+  "market_data": {
+    "raw": {
+      "sha256": "65d2c19cdf76c8dede930c30582b0bb1a08458d582f59a8782dd5e474f15eab1",
+      "pages": 2,
+      "received_at": "2026-12-01T15:20:04.051133+00:00",
+      "zero_trade_placeholders": {
+        "SNDK": 327
+      }
+    },
+    "all": {
+      "sha256": "6915ea0d7344d20bb665b1f4a2b7fc8648d8d07750941c69a26a973b157aaf29",
+      "pages": 2,
+      "received_at": "2026-12-01T15:20:04.688481+00:00",
+      "zero_trade_placeholders": {
+        "SNDK": 327
+      }
+    }
+  },
+  "coverage": {
+    "AAPL": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "AMD": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "AMZN": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "AVGO": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "BAC": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "COIN": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "CRM": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "GOOGL": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "HOOD": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "INTC": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "JPM": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "MARA": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "META": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "MSFT": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "MU": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "NFLX": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "NVDA": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "ORCL": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "PLTR": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "SMCI": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "SNDK": {
+      "sessions": 445,
+      "from_day": "2025-02-24",
+      "to_day": "2026-11-30"
+    },
+    "TSLA": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "TSM": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "UBER": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    },
+    "SPY": {
+      "sessions": 772,
+      "from_day": "2023-11-01",
+      "to_day": "2026-11-30"
+    }
+  },
+  "account_base_usd": 100000,
+  "computed_at_utc": "2026-12-01T15:20:55.182230+00:00",
+  "scope": "Historical, single fixed candidate panel, previously examined market periods. No cross-sectional index membership history. No actual fills, verified sentiment alpha, or live P&L. Later period is retrospective and chronologically separate.",
+  "price_model": "SIP daily open/close proxies, not auction confirmations. Fractional notional and historical total-return adjustments approximate splits, dividends and spin-offs; no implementation of event payment lags. No interest or taxes.",
+  "phases": {
+    "development": {
+      "first": "2024-01-02",
+      "last": "2025-12-31",
+      "sessions": 502,
+      "strategies": {
+        "matched_four_stock": {
+          "5": {
+            "0": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -3209.1,
+              "total_pct": -3.2091,
+              "wins": 235,
+              "losses": 255,
+              "flat": 12,
+              "winning_session_pct": 46.81,
+              "mean_daily_usd": -6.39,
+              "mean_daily_pct": -0.0006,
+              "median_daily_usd": -9.62,
+              "max_drawdown_pct": -21.6598,
+              "best_day": {
+                "day": "2025-02-14",
+                "net_usd": 4680.73,
+                "pct": 5.0129
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -5897.8,
+                "pct": -5.7007
+              },
+              "largest_dollar_gain": {
+                "day": "2025-03-11",
+                "net_usd": 4794.37,
+                "pct": 4.9754
+              },
+              "largest_dollar_loss": {
+                "day": "2024-02-16",
+                "net_usd": -5897.8,
+                "pct": -5.7007
+              },
+              "days_ge_2000": 21,
+              "days_ge_3000": 4,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 16,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": 8406.41,
+              "costs_usd": 11615.51,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.28,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": 33871.25,
+              "total_pct": 33.8713,
+              "wins": 261,
+              "losses": 235,
+              "flat": 6,
+              "winning_session_pct": 51.99,
+              "mean_daily_usd": 67.47,
+              "mean_daily_pct": 0.0801,
+              "median_daily_usd": 37.96,
+              "max_drawdown_pct": -41.1908,
+              "best_day": {
+                "day": "2025-02-18",
+                "net_usd": 10185.28,
+                "pct": 9.5493
+              },
+              "worst_day": {
+                "day": "2025-10-16",
+                "net_usd": -10099.34,
+                "pct": -7.7493
+              },
+              "largest_dollar_gain": {
+                "day": "2025-10-29",
+                "net_usd": 11512.45,
+                "pct": 9.2837
+              },
+              "largest_dollar_loss": {
+                "day": "2025-10-16",
+                "net_usd": -10099.34,
+                "pct": -7.7493
+              },
+              "days_ge_2000": 60,
+              "days_ge_3000": 34,
+              "days_ge_10000": 3,
+              "days_le_minus_2000": 51,
+              "days_le_minus_10000": 1,
+              "overnight_usd": 55182.93,
+              "regular_hours_usd": -8604.33,
+              "costs_usd": 12707.36,
+              "worst_overnight": {
+                "day": "2025-07-24",
+                "usd": -5330.3
+              },
+              "mean_open_exposure_pct": 48.59,
+              "mean_close_exposure_pct": 24.26
+            },
+            "3": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": 115226.22,
+              "total_pct": 115.2262,
+              "wins": 245,
+              "losses": 256,
+              "flat": 1,
+              "winning_session_pct": 48.8,
+              "mean_daily_usd": 229.53,
+              "mean_daily_pct": 0.2315,
+              "median_daily_usd": -63.18,
+              "max_drawdown_pct": -51.0249,
+              "best_day": {
+                "day": "2025-09-04",
+                "net_usd": 15077.02,
+                "pct": 17.1375
+              },
+              "worst_day": {
+                "day": "2024-04-19",
+                "net_usd": -19417.14,
+                "pct": -16.5261
+              },
+              "largest_dollar_gain": {
+                "day": "2025-10-29",
+                "net_usd": 26769.84,
+                "pct": 13.8222
+              },
+              "largest_dollar_loss": {
+                "day": "2025-11-13",
+                "net_usd": -33901.06,
+                "pct": -12.575
+              },
+              "days_ge_2000": 132,
+              "days_ge_3000": 90,
+              "days_ge_10000": 22,
+              "days_le_minus_2000": 108,
+              "days_le_minus_10000": 12,
+              "overnight_usd": 157748.37,
+              "regular_hours_usd": -28580.73,
+              "costs_usd": 13941.42,
+              "worst_overnight": {
+                "day": "2025-10-30",
+                "usd": -11201.67
+              },
+              "mean_open_exposure_pct": 97.4,
+              "mean_close_exposure_pct": 73.04
+            }
+          },
+          "15": {
+            "0": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -24202.81,
+              "total_pct": -24.2028,
+              "wins": 222,
+              "losses": 268,
+              "flat": 12,
+              "winning_session_pct": 44.22,
+              "mean_daily_usd": -48.21,
+              "mean_daily_pct": -0.0493,
+              "median_daily_usd": -33.17,
+              "max_drawdown_pct": -31.1579,
+              "best_day": {
+                "day": "2025-02-14",
+                "net_usd": 3998.16,
+                "pct": 4.9203
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -5842.48,
+                "pct": -5.7384
+              },
+              "largest_dollar_gain": {
+                "day": "2025-03-11",
+                "net_usd": 4066.55,
+                "pct": 4.8805
+              },
+              "largest_dollar_loss": {
+                "day": "2024-02-16",
+                "net_usd": -5842.48,
+                "pct": -5.7384
+              },
+              "days_ge_2000": 15,
+              "days_ge_3000": 4,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 13,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": 6677.43,
+              "costs_usd": 30880.24,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.28,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": 4884.02,
+              "total_pct": 4.884,
+              "wins": 250,
+              "losses": 246,
+              "flat": 6,
+              "winning_session_pct": 49.8,
+              "mean_daily_usd": 9.73,
+              "mean_daily_pct": 0.0314,
+              "median_daily_usd": 0.0,
+              "max_drawdown_pct": -45.7325,
+              "best_day": {
+                "day": "2025-02-18",
+                "net_usd": 8792.12,
+                "pct": 9.4787
+              },
+              "worst_day": {
+                "day": "2025-10-16",
+                "net_usd": -8181.61,
+                "pct": -7.8121
+              },
+              "largest_dollar_gain": {
+                "day": "2025-10-29",
+                "net_usd": 9151.43,
+                "pct": 9.2249
+              },
+              "largest_dollar_loss": {
+                "day": "2025-10-16",
+                "net_usd": -8181.61,
+                "pct": -7.8121
+              },
+              "days_ge_2000": 49,
+              "days_ge_3000": 27,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 46,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 47792.29,
+              "regular_hours_usd": -9432.76,
+              "costs_usd": 33475.51,
+              "worst_overnight": {
+                "day": "2025-07-24",
+                "usd": -4421.19
+              },
+              "mean_open_exposure_pct": 48.57,
+              "mean_close_exposure_pct": 24.26
+            },
+            "3": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": 68509.43,
+              "total_pct": 68.5094,
+              "wins": 244,
+              "losses": 257,
+              "flat": 1,
+              "winning_session_pct": 48.61,
+              "mean_daily_usd": 136.47,
+              "mean_daily_pct": 0.1826,
+              "median_daily_usd": -88.71,
+              "max_drawdown_pct": -54.3026,
+              "best_day": {
+                "day": "2025-09-04",
+                "net_usd": 12278.98,
+                "pct": 17.1073
+              },
+              "worst_day": {
+                "day": "2024-04-19",
+                "net_usd": -18725.73,
+                "pct": -16.5355
+              },
+              "largest_dollar_gain": {
+                "day": "2025-10-29",
+                "net_usd": 21331.13,
+                "pct": 13.7654
+              },
+              "largest_dollar_loss": {
+                "day": "2025-11-13",
+                "net_usd": -27107.11,
+                "pct": -12.6354
+              },
+              "days_ge_2000": 119,
+              "days_ge_3000": 79,
+              "days_ge_10000": 16,
+              "days_le_minus_2000": 104,
+              "days_le_minus_10000": 11,
+              "overnight_usd": 136506.98,
+              "regular_hours_usd": -31388.41,
+              "costs_usd": 36609.14,
+              "worst_overnight": {
+                "day": "2025-10-30",
+                "usd": -8959.12
+              },
+              "mean_open_exposure_pct": 97.38,
+              "mean_close_exposure_pct": 73.04
+            }
+          }
+        },
+        "matched_four_spy": {
+          "5": {
+            "0": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -10380.44,
+              "total_pct": -10.3804,
+              "wins": 221,
+              "losses": 269,
+              "flat": 12,
+              "winning_session_pct": 44.02,
+              "mean_daily_usd": -20.68,
+              "mean_daily_pct": -0.0217,
+              "median_daily_usd": -7.54,
+              "max_drawdown_pct": -11.1584,
+              "best_day": {
+                "day": "2025-04-11",
+                "net_usd": 446.67,
+                "pct": 0.4853
+              },
+              "worst_day": {
+                "day": "2025-11-20",
+                "net_usd": -731.3,
+                "pct": -0.8105
+              },
+              "largest_dollar_gain": {
+                "day": "2025-04-11",
+                "net_usd": 446.67,
+                "pct": 0.4853
+              },
+              "largest_dollar_loss": {
+                "day": "2025-11-20",
+                "net_usd": -731.3,
+                "pct": -0.8105
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 0,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": 1269.49,
+              "costs_usd": 11649.93,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.39,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -923.61,
+              "total_pct": -0.9236,
+              "wins": 254,
+              "losses": 242,
+              "flat": 6,
+              "winning_session_pct": 50.6,
+              "mean_daily_usd": -1.84,
+              "mean_daily_pct": -0.0013,
+              "median_daily_usd": 3.81,
+              "max_drawdown_pct": -8.979,
+              "best_day": {
+                "day": "2025-04-22",
+                "net_usd": 923.55,
+                "pct": 0.9842
+              },
+              "worst_day": {
+                "day": "2025-10-10",
+                "net_usd": -1530.89,
+                "pct": -1.5203
+              },
+              "largest_dollar_gain": {
+                "day": "2025-04-22",
+                "net_usd": 923.55,
+                "pct": 0.9842
+              },
+              "largest_dollar_loss": {
+                "day": "2025-10-10",
+                "net_usd": -1530.89,
+                "pct": -1.5203
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 0,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 9084.6,
+              "regular_hours_usd": 2256.62,
+              "costs_usd": 12264.82,
+              "worst_overnight": {
+                "day": "2024-08-05",
+                "usd": -979.38
+              },
+              "mean_open_exposure_pct": 48.78,
+              "mean_close_exposure_pct": 24.39
+            },
+            "3": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": 19791.81,
+              "total_pct": 19.7918,
+              "wins": 274,
+              "losses": 227,
+              "flat": 1,
+              "winning_session_pct": 54.58,
+              "mean_daily_usd": 39.43,
+              "mean_daily_pct": 0.0388,
+              "median_daily_usd": 88.94,
+              "max_drawdown_pct": -15.8553,
+              "best_day": {
+                "day": "2025-05-12",
+                "net_usd": 2676.99,
+                "pct": 2.5313
+              },
+              "worst_day": {
+                "day": "2024-12-18",
+                "net_usd": -3437.69,
+                "pct": -2.9918
+              },
+              "largest_dollar_gain": {
+                "day": "2025-05-12",
+                "net_usd": 2676.99,
+                "pct": 2.5313
+              },
+              "largest_dollar_loss": {
+                "day": "2024-12-18",
+                "net_usd": -3437.69,
+                "pct": -2.9918
+              },
+              "days_ge_2000": 5,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 13,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 29539.62,
+              "regular_hours_usd": 3898.61,
+              "costs_usd": 13646.42,
+              "worst_overnight": {
+                "day": "2024-08-05",
+                "usd": -3224.39
+              },
+              "mean_open_exposure_pct": 97.59,
+              "mean_close_exposure_pct": 73.19
+            }
+          },
+          "15": {
+            "0": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -29853.35,
+              "total_pct": -29.8534,
+              "wins": 174,
+              "losses": 316,
+              "flat": 12,
+              "winning_session_pct": 34.66,
+              "mean_daily_usd": -59.47,
+              "mean_daily_pct": -0.0705,
+              "median_daily_usd": -50.77,
+              "max_drawdown_pct": -29.873,
+              "best_day": {
+                "day": "2025-04-11",
+                "net_usd": 342.29,
+                "pct": 0.4344
+              },
+              "worst_day": {
+                "day": "2025-11-20",
+                "net_usd": -615.78,
+                "pct": -0.8611
+              },
+              "largest_dollar_gain": {
+                "day": "2025-04-11",
+                "net_usd": 342.29,
+                "pct": 0.4344
+              },
+              "largest_dollar_loss": {
+                "day": "2024-12-18",
+                "net_usd": -673.11,
+                "pct": -0.7987
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 0,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": 1218.94,
+              "costs_usd": 31072.3,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.39,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -22445.08,
+              "total_pct": -22.4451,
+              "wins": 227,
+              "losses": 269,
+              "flat": 6,
+              "winning_session_pct": 45.22,
+              "mean_daily_usd": -44.71,
+              "mean_daily_pct": -0.05,
+              "median_daily_usd": -27.01,
+              "max_drawdown_pct": -23.3661,
+              "best_day": {
+                "day": "2025-04-22",
+                "net_usd": 749.82,
+                "pct": 0.936
+              },
+              "worst_day": {
+                "day": "2025-10-10",
+                "net_usd": -1274.29,
+                "pct": -1.5732
+              },
+              "largest_dollar_gain": {
+                "day": "2025-04-22",
+                "net_usd": 749.82,
+                "pct": 0.936
+              },
+              "largest_dollar_loss": {
+                "day": "2024-12-18",
+                "net_usd": -1342.99,
+                "pct": -1.5019
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 0,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 8064.26,
+              "regular_hours_usd": 2144.27,
+              "costs_usd": 32653.61,
+              "worst_overnight": {
+                "day": "2024-08-05",
+                "usd": -912.25
+              },
+              "mean_open_exposure_pct": 48.77,
+              "mean_close_exposure_pct": 24.39
+            },
+            "3": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -6224.42,
+              "total_pct": -6.2244,
+              "wins": 257,
+              "losses": 244,
+              "flat": 1,
+              "winning_session_pct": 51.2,
+              "mean_daily_usd": -12.4,
+              "mean_daily_pct": -0.01,
+              "median_daily_usd": 27.32,
+              "max_drawdown_pct": -21.3985,
+              "best_day": {
+                "day": "2025-05-12",
+                "net_usd": 2226.18,
+                "pct": 2.4819
+              },
+              "worst_day": {
+                "day": "2024-12-18",
+                "net_usd": -3099.44,
+                "pct": -3.0405
+              },
+              "largest_dollar_gain": {
+                "day": "2025-05-12",
+                "net_usd": 2226.18,
+                "pct": 2.4819
+              },
+              "largest_dollar_loss": {
+                "day": "2024-12-18",
+                "net_usd": -3099.44,
+                "pct": -3.0405
+              },
+              "days_ge_2000": 1,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 7,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 26221.64,
+              "regular_hours_usd": 3774.67,
+              "costs_usd": 36220.73,
+              "worst_overnight": {
+                "day": "2024-08-05",
+                "usd": -3001.37
+              },
+              "mean_open_exposure_pct": 97.56,
+              "mean_close_exposure_pct": 73.19
+            }
+          }
+        },
+        "first_free_stock": {
+          "5": {
+            "0": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -49995.48,
+              "total_pct": -49.9955,
+              "wins": 235,
+              "losses": 255,
+              "flat": 12,
+              "winning_session_pct": 46.81,
+              "mean_daily_usd": -99.59,
+              "mean_daily_pct": -0.0569,
+              "median_daily_usd": -19.32,
+              "max_drawdown_pct": -71.649,
+              "best_day": {
+                "day": "2024-02-05",
+                "net_usd": 12245.19,
+                "pct": 12.3473
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -26445.9,
+                "pct": -23.2427
+              },
+              "largest_dollar_gain": {
+                "day": "2024-02-05",
+                "net_usd": 12245.19,
+                "pct": 12.3473
+              },
+              "largest_dollar_loss": {
+                "day": "2024-02-16",
+                "net_usd": -26445.9,
+                "pct": -23.2427
+              },
+              "days_ge_2000": 60,
+              "days_ge_3000": 37,
+              "days_ge_10000": 1,
+              "days_le_minus_2000": 64,
+              "days_le_minus_10000": 2,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -23985.04,
+              "costs_usd": 26010.44,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 97.56,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 502,
+              "entries": 247,
+              "net_usd": 31524.15,
+              "total_pct": 31.5242,
+              "wins": 249,
+              "losses": 245,
+              "flat": 8,
+              "winning_session_pct": 49.6,
+              "mean_daily_usd": 62.8,
+              "mean_daily_pct": 0.1776,
+              "median_daily_usd": 0.0,
+              "max_drawdown_pct": -75.5379,
+              "best_day": {
+                "day": "2024-12-02",
+                "net_usd": 15180.51,
+                "pct": 28.6121
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -24169.14,
+                "pct": -23.2043
+              },
+              "largest_dollar_gain": {
+                "day": "2025-10-29",
+                "net_usd": 19488.96,
+                "pct": 16.3957
+              },
+              "largest_dollar_loss": {
+                "day": "2024-02-16",
+                "net_usd": -24169.14,
+                "pct": -23.2043
+              },
+              "days_ge_2000": 99,
+              "days_ge_3000": 68,
+              "days_ge_10000": 9,
+              "days_le_minus_2000": 89,
+              "days_le_minus_10000": 7,
+              "overnight_usd": 79571.98,
+              "regular_hours_usd": -30958.65,
+              "costs_usd": 17089.18,
+              "worst_overnight": {
+                "day": "2025-04-30",
+                "usd": -14316.17
+              },
+              "mean_open_exposure_pct": 98.38,
+              "mean_close_exposure_pct": 49.2
+            },
+            "3": {
+              "sessions": 502,
+              "entries": 124,
+              "net_usd": 24429.34,
+              "total_pct": 24.4293,
+              "wins": 250,
+              "losses": 246,
+              "flat": 6,
+              "winning_session_pct": 49.8,
+              "mean_daily_usd": 48.66,
+              "mean_daily_pct": 0.172,
+              "median_daily_usd": 0.0,
+              "max_drawdown_pct": -72.9735,
+              "best_day": {
+                "day": "2024-02-22",
+                "net_usd": 25141.13,
+                "pct": 32.7993
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -25340.59,
+                "pct": -23.2043
+              },
+              "largest_dollar_gain": {
+                "day": "2024-02-22",
+                "net_usd": 25141.13,
+                "pct": 32.7993
+              },
+              "largest_dollar_loss": {
+                "day": "2025-11-20",
+                "net_usd": -33354.52,
+                "pct": -20.365
+              },
+              "days_ge_2000": 83,
+              "days_ge_3000": 49,
+              "days_ge_10000": 8,
+              "days_le_minus_2000": 75,
+              "days_le_minus_10000": 6,
+              "overnight_usd": 66433.32,
+              "regular_hours_usd": -34417.5,
+              "costs_usd": 7586.48,
+              "worst_overnight": {
+                "day": "2025-11-04",
+                "usd": -12774.95
+              },
+              "mean_open_exposure_pct": 98.79,
+              "mean_close_exposure_pct": 74.1
+            }
+          },
+          "15": {
+            "0": {
+              "sessions": 502,
+              "entries": 490,
+              "net_usd": -81232.77,
+              "total_pct": -81.2328,
+              "wins": 222,
+              "losses": 268,
+              "flat": 12,
+              "winning_session_pct": 44.22,
+              "mean_daily_usd": -161.82,
+              "mean_daily_pct": -0.2518,
+              "median_daily_usd": -63.75,
+              "max_drawdown_pct": -86.3306,
+              "best_day": {
+                "day": "2024-02-05",
+                "net_usd": 11482.07,
+                "pct": 12.1229
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -24970.06,
+                "pct": -23.3961
+              },
+              "largest_dollar_gain": {
+                "day": "2024-02-05",
+                "net_usd": 11482.07,
+                "pct": 12.1229
+              },
+              "largest_dollar_loss": {
+                "day": "2024-02-16",
+                "net_usd": -24970.06,
+                "pct": -23.3961
+              },
+              "days_ge_2000": 30,
+              "days_ge_3000": 14,
+              "days_ge_10000": 1,
+              "days_le_minus_2000": 37,
+              "days_le_minus_10000": 2,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -28148.45,
+              "costs_usd": 53084.31,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 97.46,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 502,
+              "entries": 247,
+              "net_usd": -19746.53,
+              "total_pct": -19.7465,
+              "wins": 246,
+              "losses": 248,
+              "flat": 8,
+              "winning_session_pct": 49.0,
+              "mean_daily_usd": -39.34,
+              "mean_daily_pct": 0.0791,
+              "median_daily_usd": 0.0,
+              "max_drawdown_pct": -79.2296,
+              "best_day": {
+                "day": "2024-12-02",
+                "net_usd": 11995.19,
+                "pct": 28.4835
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -23485.32,
+                "pct": -23.281
+              },
+              "largest_dollar_gain": {
+                "day": "2024-02-05",
+                "net_usd": 13211.54,
+                "pct": 14.2866
+              },
+              "largest_dollar_loss": {
+                "day": "2024-02-16",
+                "net_usd": -23485.32,
+                "pct": -23.281
+              },
+              "days_ge_2000": 73,
+              "days_ge_3000": 46,
+              "days_ge_10000": 3,
+              "days_le_minus_2000": 74,
+              "days_le_minus_10000": 2,
+              "overnight_usd": 56974.98,
+              "regular_hours_usd": -37618.02,
+              "costs_usd": 39103.49,
+              "worst_overnight": {
+                "day": "2025-04-30",
+                "usd": -10323.16
+              },
+              "mean_open_exposure_pct": 98.33,
+              "mean_close_exposure_pct": 49.2
+            },
+            "3": {
+              "sessions": 502,
+              "entries": 124,
+              "net_usd": -2900.36,
+              "total_pct": -2.9004,
+              "wins": 248,
+              "losses": 248,
+              "flat": 6,
+              "winning_session_pct": 49.4,
+              "mean_daily_usd": -5.78,
+              "mean_daily_pct": 0.1227,
+              "median_daily_usd": 0.0,
+              "max_drawdown_pct": -74.8258,
+              "best_day": {
+                "day": "2024-02-22",
+                "net_usd": 24617.24,
+                "pct": 32.6664
+              },
+              "worst_day": {
+                "day": "2024-02-16",
+                "net_usd": -25020.78,
+                "pct": -23.281
+              },
+              "largest_dollar_gain": {
+                "day": "2024-02-22",
+                "net_usd": 24617.24,
+                "pct": 32.6664
+              },
+              "largest_dollar_loss": {
+                "day": "2025-11-20",
+                "net_usd": -26472.29,
+                "pct": -20.4447
+              },
+              "days_ge_2000": 65,
+              "days_ge_3000": 44,
+              "days_ge_10000": 6,
+              "days_le_minus_2000": 67,
+              "days_le_minus_10000": 6,
+              "overnight_usd": 56347.63,
+              "regular_hours_usd": -39261.95,
+              "costs_usd": 19986.03,
+              "worst_overnight": {
+                "day": "2025-11-04",
+                "usd": -10160.29
+              },
+              "mean_open_exposure_pct": 98.77,
+              "mean_close_exposure_pct": 74.1
+            }
+          }
+        }
+      }
+    },
+    "later": {
+      "first": "2026-01-02",
+      "last": "2026-11-30",
+      "sessions": 229,
+      "strategies": {
+        "matched_four_stock": {
+          "5": {
+            "0": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -8760.25,
+              "total_pct": -8.7602,
+              "wins": 104,
+              "losses": 119,
+              "flat": 6,
+              "winning_session_pct": 45.41,
+              "mean_daily_usd": -38.25,
+              "mean_daily_pct": -0.0356,
+              "median_daily_usd": -24.38,
+              "max_drawdown_pct": -17.993,
+              "best_day": {
+                "day": "2026-02-02",
+                "net_usd": 3423.89,
+                "pct": 3.3682
+              },
+              "worst_day": {
+                "day": "2026-07-02",
+                "net_usd": -3020.57,
+                "pct": -3.0487
+              },
+              "largest_dollar_gain": {
+                "day": "2026-04-29",
+                "net_usd": 3439.99,
+                "pct": 3.3445
+              },
+              "largest_dollar_loss": {
+                "day": "2026-07-02",
+                "net_usd": -3020.57,
+                "pct": -3.0487
+              },
+              "days_ge_2000": 8,
+              "days_ge_3000": 3,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 4,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -3228.83,
+              "costs_usd": 5531.42,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.31,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -14615.53,
+              "total_pct": -14.6155,
+              "wins": 103,
+              "losses": 123,
+              "flat": 3,
+              "winning_session_pct": 44.98,
+              "mean_daily_usd": -63.82,
+              "mean_daily_pct": -0.0497,
+              "median_daily_usd": -131.46,
+              "max_drawdown_pct": -42.3837,
+              "best_day": {
+                "day": "2026-04-29",
+                "net_usd": 8746.07,
+                "pct": 7.1507
+              },
+              "worst_day": {
+                "day": "2026-07-02",
+                "net_usd": -9397.31,
+                "pct": -7.3938
+              },
+              "largest_dollar_gain": {
+                "day": "2026-05-05",
+                "net_usd": 9300.35,
+                "pct": 7.0954
+              },
+              "largest_dollar_loss": {
+                "day": "2026-07-02",
+                "net_usd": -9397.31,
+                "pct": -7.3938
+              },
+              "days_ge_2000": 30,
+              "days_ge_3000": 15,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 32,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 17732.69,
+              "regular_hours_usd": -26113.59,
+              "costs_usd": 6234.64,
+              "worst_overnight": {
+                "day": "2026-06-04",
+                "usd": -2569.44
+              },
+              "mean_open_exposure_pct": 48.52,
+              "mean_close_exposure_pct": 24.24
+            },
+            "3": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -13223.01,
+              "total_pct": -13.223,
+              "wins": 111,
+              "losses": 118,
+              "flat": 0,
+              "winning_session_pct": 48.47,
+              "mean_daily_usd": -57.74,
+              "mean_daily_pct": 0.0046,
+              "median_daily_usd": -160.39,
+              "max_drawdown_pct": -61.3037,
+              "best_day": {
+                "day": "2026-05-08",
+                "net_usd": 25423.92,
+                "pct": 14.6374
+              },
+              "worst_day": {
+                "day": "2026-02-04",
+                "net_usd": -17352.01,
+                "pct": -11.764
+              },
+              "largest_dollar_gain": {
+                "day": "2026-05-08",
+                "net_usd": 25423.92,
+                "pct": 14.6374
+              },
+              "largest_dollar_loss": {
+                "day": "2026-06-05",
+                "net_usd": -23169.48,
+                "pct": -10.9882
+              },
+              "days_ge_2000": 68,
+              "days_ge_3000": 49,
+              "days_ge_10000": 8,
+              "days_le_minus_2000": 67,
+              "days_le_minus_10000": 5,
+              "overnight_usd": 49673.35,
+              "regular_hours_usd": -55252.55,
+              "costs_usd": 7643.81,
+              "worst_overnight": {
+                "day": "2026-06-04",
+                "usd": -9685.74
+              },
+              "mean_open_exposure_pct": 97.16,
+              "mean_close_exposure_pct": 72.86
+            }
+          },
+          "15": {
+            "0": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -18381.48,
+              "total_pct": -18.3815,
+              "wins": 98,
+              "losses": 125,
+              "flat": 6,
+              "winning_session_pct": 42.79,
+              "mean_daily_usd": -80.27,
+              "mean_daily_pct": -0.0842,
+              "median_daily_usd": -69.22,
+              "max_drawdown_pct": -23.2718,
+              "best_day": {
+                "day": "2026-02-02",
+                "net_usd": 3330.45,
+                "pct": 3.3092
+              },
+              "worst_day": {
+                "day": "2026-07-02",
+                "net_usd": -2908.58,
+                "pct": -3.1212
+              },
+              "largest_dollar_gain": {
+                "day": "2026-02-02",
+                "net_usd": 3330.45,
+                "pct": 3.3092
+              },
+              "largest_dollar_loss": {
+                "day": "2026-07-02",
+                "net_usd": -2908.58,
+                "pct": -3.1212
+              },
+              "days_ge_2000": 7,
+              "days_ge_3000": 3,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 5,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -2661.93,
+              "costs_usd": 15719.56,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.3,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -23595.84,
+              "total_pct": -23.5958,
+              "wins": 101,
+              "losses": 125,
+              "flat": 3,
+              "winning_session_pct": 44.1,
+              "mean_daily_usd": -103.04,
+              "mean_daily_pct": -0.0982,
+              "median_daily_usd": -190.34,
+              "max_drawdown_pct": -46.1464,
+              "best_day": {
+                "day": "2026-04-29",
+                "net_usd": 8329.68,
+                "pct": 7.0805
+              },
+              "worst_day": {
+                "day": "2026-07-02",
+                "net_usd": -8916.91,
+                "pct": -7.4568
+              },
+              "largest_dollar_gain": {
+                "day": "2026-05-05",
+                "net_usd": 8837.44,
+                "pct": 7.0237
+              },
+              "largest_dollar_loss": {
+                "day": "2026-07-02",
+                "net_usd": -8916.91,
+                "pct": -7.4568
+              },
+              "days_ge_2000": 26,
+              "days_ge_3000": 14,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 31,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 17491.73,
+              "regular_hours_usd": -23355.37,
+              "costs_usd": 17732.2,
+              "worst_overnight": {
+                "day": "2026-06-04",
+                "usd": -2441.69
+              },
+              "mean_open_exposure_pct": 48.5,
+              "mean_close_exposure_pct": 24.24
+            },
+            "3": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -22363.47,
+              "total_pct": -22.3635,
+              "wins": 107,
+              "losses": 122,
+              "flat": 0,
+              "winning_session_pct": 46.72,
+              "mean_daily_usd": -97.66,
+              "mean_daily_pct": -0.044,
+              "median_daily_usd": -203.62,
+              "max_drawdown_pct": -63.5719,
+              "best_day": {
+                "day": "2026-05-08",
+                "net_usd": 24253.55,
+                "pct": 14.5624
+              },
+              "worst_day": {
+                "day": "2026-02-04",
+                "net_usd": -17229.67,
+                "pct": -11.802
+              },
+              "largest_dollar_gain": {
+                "day": "2026-05-08",
+                "net_usd": 24253.55,
+                "pct": 14.5624
+              },
+              "largest_dollar_loss": {
+                "day": "2026-06-05",
+                "net_usd": -22090.97,
+                "pct": -11.0307
+              },
+              "days_ge_2000": 65,
+              "days_ge_3000": 47,
+              "days_ge_10000": 8,
+              "days_le_minus_2000": 67,
+              "days_le_minus_10000": 4,
+              "overnight_usd": 48937.65,
+              "regular_hours_usd": -49573.06,
+              "costs_usd": 21728.05,
+              "worst_overnight": {
+                "day": "2026-06-04",
+                "usd": -9204.17
+              },
+              "mean_open_exposure_pct": 97.13,
+              "mean_close_exposure_pct": 72.86
+            }
+          }
+        },
+        "matched_four_spy": {
+          "5": {
+            "0": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -6895.38,
+              "total_pct": -6.8954,
+              "wins": 95,
+              "losses": 128,
+              "flat": 6,
+              "winning_session_pct": 41.48,
+              "mean_daily_usd": -30.11,
+              "mean_daily_pct": -0.031,
+              "median_daily_usd": -11.62,
+              "max_drawdown_pct": -7.119,
+              "best_day": {
+                "day": "2026-03-09",
+                "net_usd": 425.26,
+                "pct": 0.4271
+              },
+              "worst_day": {
+                "day": "2026-11-05",
+                "net_usd": -1059.53,
+                "pct": -1.1137
+              },
+              "largest_dollar_gain": {
+                "day": "2026-03-09",
+                "net_usd": 425.26,
+                "pct": 0.4271
+              },
+              "largest_dollar_loss": {
+                "day": "2026-11-05",
+                "net_usd": -1059.53,
+                "pct": -1.1137
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 0,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -1444.97,
+              "costs_usd": 5450.41,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.34,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -6503.41,
+              "total_pct": -6.5034,
+              "wins": 106,
+              "losses": 120,
+              "flat": 3,
+              "winning_session_pct": 46.29,
+              "mean_daily_usd": -28.4,
+              "mean_daily_pct": -0.0287,
+              "median_daily_usd": -15.34,
+              "max_drawdown_pct": -8.4902,
+              "best_day": {
+                "day": "2026-11-09",
+                "net_usd": 838.8,
+                "pct": 0.8737
+              },
+              "worst_day": {
+                "day": "2026-11-05",
+                "net_usd": -2306.63,
+                "pct": -2.3479
+              },
+              "largest_dollar_gain": {
+                "day": "2026-11-09",
+                "net_usd": 838.8,
+                "pct": 0.8737
+              },
+              "largest_dollar_loss": {
+                "day": "2026-11-05",
+                "net_usd": -2306.63,
+                "pct": -2.3479
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 1,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 2007.56,
+              "regular_hours_usd": -2971.55,
+              "costs_usd": 5539.42,
+              "worst_overnight": {
+                "day": "2026-11-25",
+                "usd": -482.01
+              },
+              "mean_open_exposure_pct": 48.65,
+              "mean_close_exposure_pct": 24.32
+            },
+            "3": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -3865.42,
+              "total_pct": -3.8654,
+              "wins": 112,
+              "losses": 117,
+              "flat": 0,
+              "winning_session_pct": 48.91,
+              "mean_daily_usd": -16.88,
+              "mean_daily_pct": -0.0137,
+              "median_daily_usd": -12.5,
+              "max_drawdown_pct": -12.5888,
+              "best_day": {
+                "day": "2026-11-23",
+                "net_usd": 2177.97,
+                "pct": 2.3281
+              },
+              "worst_day": {
+                "day": "2026-11-05",
+                "net_usd": -4551.36,
+                "pct": -4.3909
+              },
+              "largest_dollar_gain": {
+                "day": "2026-11-23",
+                "net_usd": 2177.97,
+                "pct": 2.3281
+              },
+              "largest_dollar_loss": {
+                "day": "2026-11-05",
+                "net_usd": -4551.36,
+                "pct": -4.3909
+              },
+              "days_ge_2000": 2,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 4,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 9672.98,
+              "regular_hours_usd": -7843.83,
+              "costs_usd": 5694.57,
+              "worst_overnight": {
+                "day": "2026-03-03",
+                "usd": -1231.84
+              },
+              "mean_open_exposure_pct": 97.37,
+              "mean_close_exposure_pct": 73.03
+            }
+          },
+          "15": {
+            "0": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -16720.88,
+              "total_pct": -16.7209,
+              "wins": 69,
+              "losses": 154,
+              "flat": 6,
+              "winning_session_pct": 30.13,
+              "mean_daily_usd": -73.02,
+              "mean_daily_pct": -0.0797,
+              "median_daily_usd": -54.54,
+              "max_drawdown_pct": -16.766,
+              "best_day": {
+                "day": "2026-03-09",
+                "net_usd": 365.74,
+                "pct": 0.3755
+              },
+              "worst_day": {
+                "day": "2026-11-05",
+                "net_usd": -996.95,
+                "pct": -1.1645
+              },
+              "largest_dollar_gain": {
+                "day": "2026-03-09",
+                "net_usd": 365.74,
+                "pct": 0.3755
+              },
+              "largest_dollar_loss": {
+                "day": "2026-11-05",
+                "net_usd": -996.95,
+                "pct": -1.1645
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 0,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -1240.79,
+              "costs_usd": 15480.09,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 24.34,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -16360.03,
+              "total_pct": -16.36,
+              "wins": 98,
+              "losses": 128,
+              "flat": 3,
+              "winning_session_pct": 42.79,
+              "mean_daily_usd": -71.44,
+              "mean_daily_pct": -0.0773,
+              "median_daily_usd": -59.3,
+              "max_drawdown_pct": -16.5738,
+              "best_day": {
+                "day": "2026-11-09",
+                "net_usd": 712.38,
+                "pct": 0.8251
+              },
+              "worst_day": {
+                "day": "2026-11-05",
+                "net_usd": -2123.24,
+                "pct": -2.4009
+              },
+              "largest_dollar_gain": {
+                "day": "2026-02-06",
+                "net_usd": 736.13,
+                "pct": 0.7518
+              },
+              "largest_dollar_loss": {
+                "day": "2026-11-05",
+                "net_usd": -2123.24,
+                "pct": -2.4009
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 1,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 1873.16,
+              "regular_hours_usd": -2505.19,
+              "costs_usd": 15728.0,
+              "worst_overnight": {
+                "day": "2026-11-25",
+                "usd": -430.5
+              },
+              "mean_open_exposure_pct": 48.64,
+              "mean_close_exposure_pct": 24.32
+            },
+            "3": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -14009.05,
+              "total_pct": -14.0091,
+              "wins": 108,
+              "losses": 121,
+              "flat": 0,
+              "winning_session_pct": 47.16,
+              "mean_daily_usd": -61.17,
+              "mean_daily_pct": -0.0624,
+              "median_daily_usd": -58.69,
+              "max_drawdown_pct": -17.6583,
+              "best_day": {
+                "day": "2026-11-23",
+                "net_usd": 1928.67,
+                "pct": 2.3025
+              },
+              "worst_day": {
+                "day": "2026-11-05",
+                "net_usd": -4141.6,
+                "pct": -4.4368
+              },
+              "largest_dollar_gain": {
+                "day": "2026-11-23",
+                "net_usd": 1928.67,
+                "pct": 2.3025
+              },
+              "largest_dollar_loss": {
+                "day": "2026-11-05",
+                "net_usd": -4141.6,
+                "pct": -4.4368
+              },
+              "days_ge_2000": 0,
+              "days_ge_3000": 0,
+              "days_ge_10000": 0,
+              "days_le_minus_2000": 4,
+              "days_le_minus_10000": 0,
+              "overnight_usd": 8894.35,
+              "regular_hours_usd": -6746.44,
+              "costs_usd": 16156.97,
+              "worst_overnight": {
+                "day": "2026-03-03",
+                "usd": -1208.66
+              },
+              "mean_open_exposure_pct": 97.34,
+              "mean_close_exposure_pct": 73.03
+            }
+          }
+        },
+        "first_free_stock": {
+          "5": {
+            "0": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -40503.95,
+              "total_pct": -40.504,
+              "wins": 104,
+              "losses": 119,
+              "flat": 6,
+              "winning_session_pct": 45.41,
+              "mean_daily_usd": -176.87,
+              "mean_daily_pct": -0.1607,
+              "median_daily_usd": -110.16,
+              "max_drawdown_pct": -54.0107,
+              "best_day": {
+                "day": "2026-02-02",
+                "net_usd": 13635.62,
+                "pct": 12.8762
+              },
+              "worst_day": {
+                "day": "2026-02-04",
+                "net_usd": -12812.27,
+                "pct": -10.7071
+              },
+              "largest_dollar_gain": {
+                "day": "2026-02-02",
+                "net_usd": 13635.62,
+                "pct": 12.8762
+              },
+              "largest_dollar_loss": {
+                "day": "2026-02-04",
+                "net_usd": -12812.27,
+                "pct": -10.7071
+              },
+              "days_ge_2000": 42,
+              "days_ge_3000": 34,
+              "days_ge_10000": 3,
+              "days_le_minus_2000": 65,
+              "days_le_minus_10000": 1,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -20548.5,
+              "costs_usd": 19955.45,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 97.33,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 229,
+              "entries": 112,
+              "net_usd": -21633.17,
+              "total_pct": -21.6332,
+              "wins": 105,
+              "losses": 119,
+              "flat": 5,
+              "winning_session_pct": 45.85,
+              "mean_daily_usd": -94.47,
+              "mean_daily_pct": -0.018,
+              "median_daily_usd": -91.42,
+              "max_drawdown_pct": -62.5213,
+              "best_day": {
+                "day": "2026-02-02",
+                "net_usd": 15500.31,
+                "pct": 12.9327
+              },
+              "worst_day": {
+                "day": "2026-07-02",
+                "net_usd": -21541.81,
+                "pct": -14.1751
+              },
+              "largest_dollar_gain": {
+                "day": "2026-05-05",
+                "net_usd": 20019.16,
+                "pct": 12.8586
+              },
+              "largest_dollar_loss": {
+                "day": "2026-06-05",
+                "net_usd": -22934.53,
+                "pct": -11.2597
+              },
+              "days_ge_2000": 62,
+              "days_ge_3000": 44,
+              "days_ge_10000": 11,
+              "days_le_minus_2000": 73,
+              "days_le_minus_10000": 9,
+              "overnight_usd": 15253.96,
+              "regular_hours_usd": -23368.51,
+              "costs_usd": 13518.62,
+              "worst_overnight": {
+                "day": "2026-05-15",
+                "usd": -10980.6
+              },
+              "mean_open_exposure_pct": 97.79,
+              "mean_close_exposure_pct": 48.91
+            },
+            "3": {
+              "sessions": 229,
+              "entries": 57,
+              "net_usd": 17923.91,
+              "total_pct": 17.9239,
+              "wins": 108,
+              "losses": 120,
+              "flat": 1,
+              "winning_session_pct": 47.16,
+              "mean_daily_usd": 78.27,
+              "mean_daily_pct": 0.174,
+              "median_daily_usd": -241.04,
+              "max_drawdown_pct": -51.8735,
+              "best_day": {
+                "day": "2026-05-08",
+                "net_usd": 27250.36,
+                "pct": 16.591
+              },
+              "worst_day": {
+                "day": "2026-02-04",
+                "net_usd": -28157.02,
+                "pct": -15.9535
+              },
+              "largest_dollar_gain": {
+                "day": "2026-06-25",
+                "net_usd": 30678.12,
+                "pct": 15.7416
+              },
+              "largest_dollar_loss": {
+                "day": "2026-02-04",
+                "net_usd": -28157.02,
+                "pct": -15.9535
+              },
+              "days_ge_2000": 82,
+              "days_ge_3000": 66,
+              "days_ge_10000": 19,
+              "days_le_minus_2000": 75,
+              "days_le_minus_10000": 17,
+              "overnight_usd": 86691.75,
+              "regular_hours_usd": -59265.54,
+              "costs_usd": 9502.3,
+              "worst_overnight": {
+                "day": "2026-06-26",
+                "usd": -13844.2
+              },
+              "mean_open_exposure_pct": 99.55,
+              "mean_close_exposure_pct": 74.67
+            }
+          },
+          "15": {
+            "0": {
+              "sessions": 229,
+              "entries": 223,
+              "net_usd": -61911.61,
+              "total_pct": -61.9116,
+              "wins": 98,
+              "losses": 125,
+              "flat": 6,
+              "winning_session_pct": 42.79,
+              "mean_daily_usd": -270.36,
+              "mean_daily_pct": -0.3549,
+              "median_daily_usd": -215.77,
+              "max_drawdown_pct": -66.769,
+              "best_day": {
+                "day": "2026-02-02",
+                "net_usd": 12871.49,
+                "pct": 12.6507
+              },
+              "worst_day": {
+                "day": "2026-02-04",
+                "net_usd": -12465.05,
+                "pct": -10.8855
+              },
+              "largest_dollar_gain": {
+                "day": "2026-02-02",
+                "net_usd": 12871.49,
+                "pct": 12.6507
+              },
+              "largest_dollar_loss": {
+                "day": "2026-02-04",
+                "net_usd": -12465.05,
+                "pct": -10.8855
+              },
+              "days_ge_2000": 35,
+              "days_ge_3000": 25,
+              "days_ge_10000": 1,
+              "days_le_minus_2000": 54,
+              "days_le_minus_10000": 1,
+              "overnight_usd": 0.0,
+              "regular_hours_usd": -12635.24,
+              "costs_usd": 49276.37,
+              "worst_overnight": null,
+              "mean_open_exposure_pct": 97.23,
+              "mean_close_exposure_pct": 0.0
+            },
+            "1": {
+              "sessions": 229,
+              "entries": 112,
+              "net_usd": -37360.22,
+              "total_pct": -37.3602,
+              "wins": 102,
+              "losses": 122,
+              "flat": 5,
+              "winning_session_pct": 44.54,
+              "mean_daily_usd": -163.15,
+              "mean_daily_pct": -0.1158,
+              "median_daily_usd": -214.6,
+              "max_drawdown_pct": -65.9615,
+              "best_day": {
+                "day": "2026-02-02",
+                "net_usd": 15060.9,
+                "pct": 12.8199
+              },
+              "worst_day": {
+                "day": "2026-07-02",
+                "net_usd": -19164.05,
+                "pct": -14.261
+              },
+              "largest_dollar_gain": {
+                "day": "2026-05-05",
+                "net_usd": 18262.88,
+                "pct": 12.7456
+              },
+              "largest_dollar_loss": {
+                "day": "2026-06-05",
+                "net_usd": -20811.35,
+                "pct": -11.3485
+              },
+              "days_ge_2000": 56,
+              "days_ge_3000": 41,
+              "days_ge_10000": 11,
+              "days_le_minus_2000": 72,
+              "days_le_minus_10000": 6,
+              "overnight_usd": 16752.08,
+              "regular_hours_usd": -17521.2,
+              "costs_usd": 36591.1,
+              "worst_overnight": {
+                "day": "2026-05-15",
+                "usd": -10025.49
+              },
+              "mean_open_exposure_pct": 97.74,
+              "mean_close_exposure_pct": 48.91
+            },
+            "3": {
+              "sessions": 229,
+              "entries": 57,
+              "net_usd": 5218.53,
+              "total_pct": 5.2185,
+              "wins": 105,
+              "losses": 123,
+              "flat": 1,
+              "winning_session_pct": 45.85,
+              "mean_daily_usd": 22.79,
+              "mean_daily_pct": 0.124,
+              "median_daily_usd": -338.08,
+              "max_drawdown_pct": -54.4034,
+              "best_day": {
+                "day": "2026-05-08",
+                "net_usd": 26103.46,
+                "pct": 16.591
+              },
+              "worst_day": {
+                "day": "2026-02-04",
+                "net_usd": -27849.02,
+                "pct": -15.9535
+              },
+              "largest_dollar_gain": {
+                "day": "2026-06-25",
+                "net_usd": 28920.5,
+                "pct": 15.7416
+              },
+              "largest_dollar_loss": {
+                "day": "2026-02-04",
+                "net_usd": -27849.02,
+                "pct": -15.9535
+              },
+              "days_ge_2000": 78,
+              "days_ge_3000": 65,
+              "days_ge_10000": 17,
+              "days_le_minus_2000": 74,
+              "days_le_minus_10000": 15,
+              "overnight_usd": 85395.12,
+              "regular_hours_usd": -53291.56,
+              "costs_usd": 26885.04,
+              "worst_overnight": {
+                "day": "2026-06-26",
+                "usd": -13051.03
+              },
+              "mean_open_exposure_pct": 99.53,
+              "mean_close_exposure_pct": 74.67
+            }
+          }
+        }
+      }
+    }
+  },
+  "private_ledger_sha256": "0b9dbacc31de227929cd2c375913b0f02872e54bbd64a47af3d56199a28a0554"
+}

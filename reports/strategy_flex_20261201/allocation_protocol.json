@@ -1,0 +1,16 @@
+{
+  "frozen_at_utc": "2026-12-01T15:18:07Z",
+  "purpose": "Offline test of position sizing alone on one historical entry/exit stream, before measuring any new candidate.",
+  "signal_stream": "The existing observed-clock parent generated at its historical 50000 reference and 5 bps; route qualifying base entries whose stock moves in the trade direction and outperforms SPY by at least 1 percentage point, and subsequent press entries only if the base is funded. Keep all parent timestamps, side, exit and same-open order. The historical reference does not bound any candidate account.",
+  "variants": {
+    "fixed_50": 0.5,
+    "fixed_80": 0.8,
+    "fixed_100": 1.0,
+    "range_adaptive": "Issuer target is min(1,max(0.25,0.02/(range_risk_per_share/decision_close))). The pre-existing range function takes the larger of the opening and trailing three completed bars' high-low widths, plus 30 bps of price. Re-evaluate at each eligible entry. Shared portfolio gross limit is 1.0."
+  },
+  "sizing": "Initial base intent uses 75% of the issuer target, each press intent up to 25%; additionally limit the aggregate issuer and shared gross exposure on post-fee equity after each new entry. Fixed arms use their target for both issuer and portfolio limits. Round down from decision-close equity and price, clip for next-open execution and capacity, no forced sales on drift. Compound daily, flat at the final open used by the parent. No fees or borrow/locate restrictions beyond the stated per-side friction.",
+  "capital": "Private owner-specified prior equity and a round public 100000 reference. Independent accounts for the full tape, first 338 sessions and final 78 sessions. A separate fixed-50000-per-day control replays the preceding 70%-issuer/95%-gross exact policy and each candidate for comparability.",
+  "friction_bps_per_side": [5, 15],
+  "selection": "At the 100000 reference, choose on first 338 sessions only: require positive return at 15 bps, maximize (5-bp total percentage return / largest peak-to-trough percentage drawdown measured on bar-close equity including overnight account continuity). Exact ties favor the lower marked gross exposure. If none passes, choose no candidate. Evaluate the choice once on the later 78 previously studied sessions, with no refitting.",
+  "metrics": "Dollar and percentage net returns, traded/all-day win rates, profit factor, worst/best day, ≥1.1% and dollar target days, severe loss days, fees, marked and closing drawdown and per-entry/marked peak gross. No trading costs or income beyond stated per-side friction; no short availability, borrow, queue, impact, intrabar path or financing model."
+}
