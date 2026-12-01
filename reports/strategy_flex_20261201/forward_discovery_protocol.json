@@ -1,0 +1,8 @@
+{
+  "frozen_at_utc": "2026-12-01T15:36:39Z",
+  "policy": "forward_discovery_sip_v1",
+  "activation": "Activate once in the independent SQLite archive on the first live invocation; require a completed discovery snapshot and confirmed reaction window after activation. Use only the current day, latest atomically written snapshot, first ranked confirmed candidate, exact identity/time and live freshness. Do not recover an already elapsed entry by assigning a later minute to the same opportunity. One registered shadow allocation per exchange session.",
+  "timing": "An intent must be written before the first strictly future NYSE regular-session minute after the discovery snapshot is on disk. Record a post-commit clock. If registration misses that minute or a prior snapshot already offered this top opportunity at a missed minute, decline the entry. Frozen exits are the final regular-session minute closes on entry day, next trading day, and after three overnight gaps, including early closes.",
+  "valuation": "Wait 16 minutes after each completed minute before querying consolidated SIP. Require the exact issuer and SPY timestamps, report missing observations and retry transient service failures. Use split-adjusted prices for the pair as of exit to avoid mechanical split P&L across nights. Report price returns per unit of entry notional for long/short and same-side SPY, with costs of 5 and 15 bps on both entry and exit. Dividends, borrow, borrow availability, depth and margin are not modeled. Overlapping observations are not a funded portfolio.",
+  "broker": "Read-only market-data GETs; no brokerage orders."
+}
