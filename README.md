@@ -41,6 +41,8 @@ On macOS, run `python3 scripts/manage_market_discovery.py install` to register t
 
 The forward scoring ledger records up to one confirmed discovery per trading day. Registration must precede the next regular-session minute. The same issuer and SPY price windows are evaluated at the same-day close, the next session close, and the third following session close. Inactive sessions and pending marks stay visible. [Forward protocol](reports/strategy_flex_20261201/forward_discovery_protocol.json) · [December 1 source coverage](reports/strategy_flex_20261201/discovery_observation.json)
 
+A second forward ledger follows primary disclosures. It checks SEC current-report items, reads original AMD and NVIDIA release bodies for technology milestones, and records published software releases from three issuer-linked projects. A customer deployment, a management forecast, and a release candidate carry different evidence. Fresh qualifying filings and attributable commercial milestones can enter a separate price-confirmation study. [Disclosure policy](reports/strategy_flex_20261201/primary_disclosure_protocol.json) · [Historical technology study](reports/strategy_flex_20261201/technology_reaction_summary.json)
+
 The November close checks include the November 27 early close and the November 30 session in which the rules were frozen. Results cover six trading dates with both cost assumptions. [Six-session research returns](reports/strategy_completion_review/november_close_checks.json)
 
 ### Ultra-Low Latency C++20 Engine · Microstructure LOB Causal Alpha · Self-Evolving Reinforcement Learning

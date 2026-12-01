@@ -939,3 +939,22 @@ if __name__ == "__main__":
                 }
             )
         )
+
+        from observe_primary_disclosures import run as observe_primary_disclosures
+
+        observed = observe_primary_disclosures(args.archive, args.filings)
+        if observed:
+            print(
+                json.dumps(
+                    {
+                        "primary_disclosures": {
+                            key: observed[key]
+                            for key in (
+                                "registrations",
+                                "scored_outcomes",
+                                "latest_reason",
+                            )
+                        }
+                    }
+                )
+            )

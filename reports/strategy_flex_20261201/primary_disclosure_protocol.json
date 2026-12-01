@@ -1,0 +1,29 @@
+{
+  "policy": "primary_disclosure_price_response_v1",
+  "frozen_at": "2026-12-01T16:05:03+00:00",
+  "sources": "SEC current filings from the existing 24-issuer submissions cache; original NVIDIA and AMD article bodies; official release metadata from three named software repositories.",
+  "rules": {
+    "sec_item_codes": [
+      "1.01",
+      "1.02",
+      "1.03",
+      "2.01",
+      "2.02",
+      "2.03",
+      "2.05",
+      "2.06",
+      "4.02"
+    ],
+    "tech_body_stages": [
+      "customer_deployment",
+      "shipment_started",
+      "generally_available"
+    ],
+    "software": "Repository-published releases and prereleases are technology context; neither establishes sales.",
+    "freshness": "New source evidence, no first inventories or revisions. Existing market discovery liquidity screen, up to ten minutes old. The completed observation has the same timeliness rule as the existing issuer experiment.",
+    "direction": "First five complete IEX minutes AFTER local classification. The security must move in the same direction as its excess return over SPY and exceed the common 0.20 percentage point threshold, with price at least five dollars. Both long and short signals possible.",
+    "accounting": "Independent equal-notional research book. First eligible issuer per day, register before the entry minute. Same-day, one- and three-overnight exits under existing SIP scoring and costs. No broker orders.",
+    "issuer_attribution": "Forward technology eligibility requires an attributable issuer product or action in the same source evidence. A generic milestone by a different partner remains context.",
+    "overnight_publications": "For new pre-open or prior-session post-close releases, use the next regular opening window; freshness of a confirmed reaction uses its window end."
+  }
+}

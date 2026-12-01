@@ -27,6 +27,10 @@ INITIAL = ROOT / ".local_backups/strategy-flex-20261201/sources"
 FILES = (
     "scripts/discover_issuer_events.py",
     "scripts/score_discovered_events.py",
+    "scripts/observe_primary_disclosures.py",
+    "scripts/observe_software_releases.py",
+    "scripts/technology_disclosures.py",
+    "scripts/current_filing_events.py",
     "scripts/collect_issuer_evidence.py",
     "scripts/scheduled_610_capture.py",
     "scripts/audit_610_sec.py",
@@ -115,7 +119,7 @@ def stage_release(support):
     # Exercise lazy imports too, from outside the checkout with no inherited PYTHONPATH.
     check = (
         "import sys; sys.path.insert(0, sys.argv[1]); "
-        "import exchange_calendars, discover_issuer_events, collect_issuer_evidence, score_discovered_events; "
+        "import exchange_calendars, discover_issuer_events, collect_issuer_evidence, score_discovered_events, observe_primary_disclosures; "
         "from scripts.audit_610_sec import VisibleText"
     )
     subprocess.run(

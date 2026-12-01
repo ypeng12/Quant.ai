@@ -28,6 +28,8 @@ from scheduled_610_capture import atomic_json, calendar_window, credential_pair
 
 POLICY = "forward_discovery_sip_v1"
 FROZEN = "2026-12-01T15:36:39Z"
+DISCLOSURE_POLICY = "primary_disclosure_price_response_v1"
+POLICY_FREEZE = {POLICY: FROZEN, DISCLOSURE_POLICY: "2026-12-01T16:05:03+00:00"}
 SIP_DELAY = 16 * MINUTE
 HORIZONS = {"same_day": 0, "one_overnight": 1, "three_overnights": 3}
 MISSING_FINAL_AFTER = timedelta(days=1)
@@ -41,7 +43,7 @@ def info(db, key):
     return db.execute("SELECT value FROM metadata WHERE key=?", (key,)).fetchone()[0]
 
 
-def initialize(db, now):
+def initialize(db, now, policy=POLICY):
     db.executescript("""
         CREATE TABLE IF NOT EXISTS metadata(key TEXT PRIMARY KEY, value TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS attempts(
@@ -53,9 +55,9 @@ def initialize(db, now):
             PRIMARY KEY(session,code));
     """)
     with db:
-        for key, value in (("policy", POLICY), ("activated_at", now.isoformat())):
+        for key, value in (("policy", policy), ("activated_at", now.isoformat())):
             db.execute("INSERT OR IGNORE INTO metadata VALUES (?,?)", (key, value))
-    if info(db, "policy") != POLICY:
+    if info(db, "policy") != policy:
         raise ValueError("Shadow archive policy mismatch")
     return utc(info(db, "activated_at"))
 
@@ -372,7 +374,11 @@ def comparisons(observations):
     return results
 
 
-def record_and_score(archive=DEFAULT_ARCHIVE, *, clock=stamp, fetch_minute=None):
+def record_and_score(
+    archive=DEFAULT_ARCHIVE, *, clock=stamp, fetch_minute=None, policy=POLICY
+):
+    if policy not in POLICY_FREEZE:
+        raise ValueError("Unknown forward research policy")
     archive = Path(archive)
     folder = archive / "shadow"
     folder.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -382,7 +388,7 @@ def record_and_score(archive=DEFAULT_ARCHIVE, *, clock=stamp, fetch_minute=None)
     ):
         fcntl.flock(lock, fcntl.LOCK_EX)
         current = clock()
-        activation = initialize(db, current)
+        activation = initialize(db, current, policy)
         session = schedule(archive, current.astimezone(NY).date())
         active = bool(session and session[0][0] <= current <= session[0][1])
         reason = "outside_discovery_session"
@@ -456,8 +462,8 @@ def record_and_score(archive=DEFAULT_ARCHIVE, *, clock=stamp, fetch_minute=None)
             observations.append(item)
         summary = {
             "status": "observing" if active else "outside_session",
-            "policy": POLICY,
-            "policy_frozen_at": FROZEN,
+            "policy": policy,
+            "policy_frozen_at": POLICY_FREEZE[policy],
             "activated_at": activation.isoformat(),
             "checked_at": clock().isoformat(),
             "registrations": len(observations),
