@@ -1,0 +1,11 @@
+{
+  "frozen_at_utc": "2026-12-01T20:04:00Z",
+  "information_cutoff_utc": "2026-12-01T19:45:00Z",
+  "universe": ["NVDA", "SNDK", "TSLA"],
+  "control": "Identical original signed quantities and execution times within each comparison. Recent segment replays paper fills only. Historical archive uses the original issuer-capped 70/95 control, fixed $50,000 reference. No cash released by the addon feeds back into parent.",
+  "rule": "Use project support_resistance_features on completed regular-session five-minute bars. Parent side must be open at the close crossing resistance (support for shorts) and continuously through the retest. In slots 1 to 6 after that crossing, the low (short: high) must be within 10 bps of the retained level and the close must clear the level in trade direction by at least 5 bps. Once per continuous position, buy/sell floor(25% of confirmed parent shares) at next observed grid open. Flat or reversal ends the episode, including within-bar flips. Exit at next grid open following parent flat or reversal; force flat at scheduled final five-minute open. Cancel pending entry across a gap or session boundary. Half-days follow XNYS. An open addon on partial Dec 1 is valued at the latest observed completed bar close; reserve an exit fee.",
+  "cost_bps_each_side": [5, 15],
+  "periods": "Use the last 15 XNYS sessions through the fixed cutoff for paper fills. Use the existing 78-session archive evaluation split, with the preceding session for warm-up. Evaluate once, no parameter selection or fit. The archive had been used for other hypotheses and partially overlaps the paper window; neither segment is prospective.",
+  "metrics": ["parent and candidate paired P&L", "paired delta", "entry count", "worst day", "five-minute peak-to-trough drawdown", "incremental winners/losers"],
+  "capital": "Marginal overlay uses original shares. No buying power, borrow, or competing order simulation; upper bound on implementability."
+}
