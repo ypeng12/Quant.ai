@@ -1,0 +1,157 @@
+{
+  "observed_at_utc": "2026-12-01T15:47:01.267128+00:00",
+  "delayed_data_through_utc": "2026-12-01T15:31:00+00:00",
+  "frozen_at": "2026-12-01T15:37:17.522806+00:00",
+  "observer_snapshot_sha256": "dbd642bd4ce701f1ebd3d0d35cc539d0c42ae9034d61758297d7d013adb1a940",
+  "method": "First five complete clock minutes starting at or after issuer event classification. Raw consolidated SIP open to final close, in basis points. All five distinct valid trade bars are required per instrument.",
+  "interpretation": "Industry proxies selected retrospectively by the business affected by the contract; no holdings claim. Windows overlap for multiple stocks and news items. Per-stock differences versus ETF and SPY describe co-movement; they do not identify a causal effect or a realizable trade.",
+  "references": {
+    "ITA": "https://www.ishares.com/us/products/239502/ishares-us-aerospace-defense-etf",
+    "SOXX": "https://www.ishares.com/us/products/239705/ishares-phlx-semiconductor-etf"
+  },
+  "market_data_sources": [
+    {
+      "source": "1Min_sip",
+      "received_at": "2026-12-01T15:47:01.264204+00:00",
+      "sha256": "265fb65b1563b50492ce1acd6542a72f4511944adb80999eda043c8bb8312ff2"
+    }
+  ],
+  "events": [
+    {
+      "symbol": "LDOS",
+      "industry_proxy": "ITA",
+      "event_count": 1,
+      "first_classified_utc": "2026-12-01T15:21:19.575872+00:00",
+      "event_identities": [
+        "ccb584c0988999af679d678cb44665708dde2e3d38e8dc6ec62a374183e7d88a"
+      ],
+      "all_events_timely_for_intraday": true,
+      "start_et": "2026-12-01T10:22:00-05:00",
+      "end_exclusive_et": "2026-12-01T10:27:00-05:00",
+      "due_at_et": "2026-12-01T10:43:00-05:00",
+      "valid_minutes": {
+        "LDOS": 3,
+        "SPY": 5,
+        "ITA": 5
+      },
+      "return_bps": {
+        "LDOS": null,
+        "SPY": 11.568,
+        "ITA": 9.809
+      },
+      "state": "incomplete",
+      "stock_minus_spy_bps": null,
+      "stock_minus_industry_bps": null,
+      "industry_minus_spy_bps": -1.759
+    },
+    {
+      "symbol": "LHX",
+      "industry_proxy": "ITA",
+      "event_count": 1,
+      "first_classified_utc": "2026-12-01T15:21:19.575872+00:00",
+      "event_identities": [
+        "550b6a4684c6af792357cab07012a65c38b55fc29d10811da3274150085aedcf"
+      ],
+      "all_events_timely_for_intraday": true,
+      "start_et": "2026-12-01T10:22:00-05:00",
+      "end_exclusive_et": "2026-12-01T10:27:00-05:00",
+      "due_at_et": "2026-12-01T10:43:00-05:00",
+      "valid_minutes": {
+        "LHX": 5,
+        "SPY": 5,
+        "ITA": 5
+      },
+      "return_bps": {
+        "LHX": 11.572,
+        "SPY": 11.568,
+        "ITA": 9.809
+      },
+      "state": "complete",
+      "stock_minus_spy_bps": 0.004,
+      "stock_minus_industry_bps": 1.763,
+      "industry_minus_spy_bps": -1.759
+    },
+    {
+      "symbol": "AEHR",
+      "industry_proxy": "SOXX",
+      "event_count": 1,
+      "first_classified_utc": "2026-12-01T15:25:32.175692+00:00",
+      "event_identities": [
+        "c754f3448b0d630b1f1aa0a05ee03a3711ec92714b19f1252b27933279183199"
+      ],
+      "all_events_timely_for_intraday": false,
+      "start_et": "2026-12-01T10:26:00-05:00",
+      "end_exclusive_et": "2026-12-01T10:31:00-05:00",
+      "due_at_et": "2026-12-01T10:47:00-05:00",
+      "valid_minutes": {
+        "AEHR": 5,
+        "SPY": 5,
+        "SOXX": 5
+      },
+      "return_bps": {
+        "AEHR": -10.478,
+        "SPY": 2.856,
+        "SOXX": 17.095
+      },
+      "state": "complete",
+      "stock_minus_spy_bps": -13.334,
+      "stock_minus_industry_bps": -27.573,
+      "industry_minus_spy_bps": 14.239
+    },
+    {
+      "symbol": "AMTM",
+      "industry_proxy": "ITA",
+      "event_count": 1,
+      "first_classified_utc": "2026-12-01T15:25:32.175692+00:00",
+      "event_identities": [
+        "88c3061c6e6e4f6f8150a683464a936b900d9e59efb79af33120a459f04bc2ac"
+      ],
+      "all_events_timely_for_intraday": false,
+      "start_et": "2026-12-01T10:26:00-05:00",
+      "end_exclusive_et": "2026-12-01T10:31:00-05:00",
+      "due_at_et": "2026-12-01T10:47:00-05:00",
+      "valid_minutes": {
+        "AMTM": 5,
+        "SPY": 5,
+        "ITA": 5
+      },
+      "return_bps": {
+        "AMTM": -20.807,
+        "SPY": 2.856,
+        "ITA": 5.598
+      },
+      "state": "complete",
+      "stock_minus_spy_bps": -23.663,
+      "stock_minus_industry_bps": -26.405,
+      "industry_minus_spy_bps": 2.742
+    },
+    {
+      "symbol": "LMT",
+      "industry_proxy": "ITA",
+      "event_count": 2,
+      "first_classified_utc": "2026-12-01T15:25:32.175692+00:00",
+      "event_identities": [
+        "6c6d9919d0dc35eb4a05f41520064c3b21dc8676c7474e42ec8ecacf1cbcafda",
+        "c2cb653bd1832ff327a029729bab285c91ceaf32a40c3111c7d56b44fcc90b81"
+      ],
+      "all_events_timely_for_intraday": false,
+      "start_et": "2026-12-01T10:26:00-05:00",
+      "end_exclusive_et": "2026-12-01T10:31:00-05:00",
+      "due_at_et": "2026-12-01T10:47:00-05:00",
+      "valid_minutes": {
+        "LMT": 5,
+        "SPY": 5,
+        "ITA": 5
+      },
+      "return_bps": {
+        "LMT": 16.495,
+        "SPY": 2.856,
+        "ITA": 5.598
+      },
+      "state": "complete",
+      "stock_minus_spy_bps": 13.639,
+      "stock_minus_industry_bps": 10.898,
+      "industry_minus_spy_bps": 2.742
+    }
+  ]
+}

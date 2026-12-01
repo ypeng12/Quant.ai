@@ -1,0 +1,112 @@
+{
+  "observed_at_utc": "2026-12-01T15:46:52.080340+00:00",
+  "symbols": {
+    "LDOS": {
+      "mid_change_bps": 37.5235,
+      "boundary_quotes": [
+        {
+          "state": "available",
+          "boundary_utc": "2026-12-01T15:22:00Z",
+          "quote_time_utc": "2026-12-01T15:21:59.993702673Z",
+          "seconds_before_boundary": 0.006297327,
+          "spread_bps": 19.1446
+        },
+        {
+          "state": "available",
+          "boundary_utc": "2026-12-01T15:27:00Z",
+          "quote_time_utc": "2026-12-01T15:26:59.993945854Z",
+          "seconds_before_boundary": 0.006054146,
+          "spread_bps": 28.2281
+        }
+      ]
+    },
+    "SPY": {
+      "mid_change_bps": 11.364,
+      "boundary_quotes": [
+        {
+          "state": "available",
+          "boundary_utc": "2026-12-01T15:22:00Z",
+          "quote_time_utc": "2026-12-01T15:21:59.999947838Z",
+          "seconds_before_boundary": 5.2162e-05,
+          "spread_bps": 0.4083
+        },
+        {
+          "state": "available",
+          "boundary_utc": "2026-12-01T15:27:00Z",
+          "quote_time_utc": "2026-12-01T15:26:59.996415326Z",
+          "seconds_before_boundary": 0.003584674,
+          "spread_bps": 0.5438
+        }
+      ]
+    },
+    "ITA": {
+      "mid_change_bps": 10.5027,
+      "boundary_quotes": [
+        {
+          "state": "available",
+          "boundary_utc": "2026-12-01T15:22:00Z",
+          "quote_time_utc": "2026-12-01T15:21:59.994748575Z",
+          "seconds_before_boundary": 0.005251425,
+          "spread_bps": 8.4022
+        },
+        {
+          "state": "available",
+          "boundary_utc": "2026-12-01T15:27:00Z",
+          "quote_time_utc": "2026-12-01T15:26:59.994854366Z",
+          "seconds_before_boundary": 0.005145634,
+          "spread_bps": 9.7923
+        }
+      ]
+    }
+  },
+  "condition_code": {
+    "A": "Regular Market Maker Open",
+    "B": "Regular Market Maker Open"
+  },
+  "interpretation": "Sensitivity for the original incomplete LDOS trade-bar window. Last regular, positive-size, unlocked two-sided SIP quote strictly before each boundary, with a 60-second search limit. Midpoints are indications, not transactions.",
+  "lookback_seconds": 60,
+  "quote_feed": "sip",
+  "sources": [
+    {
+      "source": "sip_quote_condition_codes",
+      "received_at": "2026-12-01T15:46:51.477177+00:00",
+      "sha256": "895d0ef2ae946a25d1f4298da6bc4139bbe6cb8472815f43e1f2c6967859608f"
+    },
+    {
+      "source": "sip_quote_condition_codes",
+      "received_at": "2026-12-01T15:46:51.489869+00:00",
+      "sha256": "895d0ef2ae946a25d1f4298da6bc4139bbe6cb8472815f43e1f2c6967859608f"
+    },
+    {
+      "source": "sip_quote_sensitivity",
+      "received_at": "2026-12-01T15:46:51.692989+00:00",
+      "sha256": "8be2f18b3be96229bb90042dd12ab626acc5a82d294388fe569b1105d4bf54fa"
+    },
+    {
+      "source": "sip_quote_sensitivity",
+      "received_at": "2026-12-01T15:46:51.925795+00:00",
+      "sha256": "1642a066a6cf3eeb22fc3b10be4708b20cbfd34631b64d2b49e8d8ad2a28a835"
+    },
+    {
+      "source": "sip_quote_sensitivity",
+      "received_at": "2026-12-01T15:46:51.962709+00:00",
+      "sha256": "b3d95e0300c425ddbc4852ff2117784f19f73bb6af5c0c795d0e68007a72c462"
+    },
+    {
+      "source": "sip_quote_sensitivity",
+      "received_at": "2026-12-01T15:46:52.039315+00:00",
+      "sha256": "e2b4fefc2ee5b43f3bd69329ad9ba483ee993cb5d0e52817f07a4204ed9b2ad7"
+    },
+    {
+      "source": "sip_quote_sensitivity",
+      "received_at": "2026-12-01T15:46:52.064365+00:00",
+      "sha256": "b82cedf374842598369e6c1caa50d08636e3916197c05a7c5d48600bc616daf7"
+    },
+    {
+      "source": "sip_quote_sensitivity",
+      "received_at": "2026-12-01T15:46:52.079918+00:00",
+      "sha256": "61bc9cdc837cde2f2a8e9e74c7c2f221a6ea4bc7b86bfd0f3699357d70bb3af7"
+    }
+  ],
+  "reference": "https://docs.alpaca.markets/reference/stockquotesingle-1"
+}
