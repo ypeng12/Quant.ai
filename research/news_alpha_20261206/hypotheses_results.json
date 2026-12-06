@@ -1,0 +1,72 @@
+{
+ "H1_short_term_reversal": {
+  "days": 186,
+  "net_bps_per_day": -15.0,
+  "t_stat": -0.77,
+  "win_days": 0.452,
+  "usd_per_day_45k_4x": -135.0,
+  "names_per_side": 211
+ },
+ "H2_reversal_no_news": {
+  "days": 152,
+  "net_bps_per_day": -13.4,
+  "t_stat": -0.58,
+  "win_days": 0.461,
+  "usd_per_day_45k_4x": -120.0,
+  "names_per_side": 174
+ },
+ "H2_momentum_with_news": {
+  "days": 151,
+  "net_bps_per_day": -20.9,
+  "t_stat": -0.87,
+  "win_days": 0.477,
+  "usd_per_day_45k_4x": -188.0,
+  "names_per_side": 40
+ },
+ "H3_gap_intraday_reversal_all": {
+  "days": 187,
+  "net_bps_per_day": -18.1,
+  "t_stat": -1.2,
+  "win_days": 0.481,
+  "usd_per_day_45k_4x": -163.0,
+  "names_per_side": 211
+ },
+ "H3_gap_reversal_no_news": {
+  "days": 153,
+  "net_bps_per_day": -26.3,
+  "t_stat": -1.51,
+  "win_days": 0.49,
+  "usd_per_day_45k_4x": -237.0,
+  "names_per_side": 174
+ },
+ "H3_gap_reversal_with_news": {
+  "days": 152,
+  "net_bps_per_day": -23.9,
+  "t_stat": -1.54,
+  "win_days": 0.461,
+  "usd_per_day_45k_4x": -215.0,
+  "names_per_side": 40
+ },
+ "H4_high_volume_premium": {
+  "days": 182,
+  "net_bps_per_day": 9.7,
+  "t_stat": 1.36,
+  "win_days": 0.588,
+  "usd_per_day_45k_4x": 87.0,
+  "names_per_side": 211
+ },
+ "H6_post_news_drift": {
+  "days": 147,
+  "net_bps_per_day": -18.5,
+  "t_stat": -0.96,
+  "win_days": 0.476,
+  "usd_per_day_45k_4x": -166.0,
+  "names_per_side": 41
+ },
+ "_sample": {
+  "first_date": "2026-03-11",
+  "last_date": "2026-12-04",
+  "news_from": "2026-04-29",
+  "liquid_names_per_day": 2107
+ }
+}

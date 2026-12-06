@@ -1,0 +1,87 @@
+{
+ "s_both": {
+  "days": 110,
+  "trades": 991,
+  "per_day": -304.9,
+  "median_day": -468.2,
+  "total": -33538.0,
+  "t_stat": -4.36,
+  "sharpe": -6.6,
+  "win_days": 0.182,
+  "days_over_1k": 3,
+  "days_over_2k": 1,
+  "days_below_minus_1k": 1,
+  "best_day": 5629.0,
+  "worst_day": -1017.0,
+  "max_drawdown": 33811.0,
+  "trade_win_rate": 0.074,
+  "avg_R": -0.576,
+  "stopped_share": 0.921,
+  "monthly": {
+   "2026-07": -8501.0,
+   "2026-08": -3505.0,
+   "2026-09": -10623.0,
+   "2026-10": -6955.0,
+   "2026-11": -4059.0,
+   "2026-12": 105.0
+  }
+ },
+ "s_price": {
+  "days": 110,
+  "trades": 1044,
+  "per_day": -287.3,
+  "median_day": -380.2,
+  "total": -31603.0,
+  "t_stat": -3.52,
+  "sharpe": -5.33,
+  "win_days": 0.173,
+  "days_over_1k": 3,
+  "days_over_2k": 1,
+  "days_below_minus_1k": 0,
+  "best_day": 7496.0,
+  "worst_day": -987.0,
+  "max_drawdown": 31325.0,
+  "trade_win_rate": 0.079,
+  "avg_R": -0.608,
+  "stopped_share": 0.905,
+  "monthly": {
+   "2026-07": -6736.0,
+   "2026-08": -1641.0,
+   "2026-09": -8566.0,
+   "2026-10": -4416.0,
+   "2026-11": -8013.0,
+   "2026-12": -2230.0
+  }
+ },
+ "s_random": {
+  "days": 110,
+  "trades": 1028,
+  "per_day": -310.4,
+  "median_day": -391.6,
+  "total": -34149.0,
+  "t_stat": -8.09,
+  "sharpe": -12.25,
+  "win_days": 0.2,
+  "days_over_1k": 1,
+  "days_over_2k": 0,
+  "days_below_minus_1k": 0,
+  "best_day": 1076.0,
+  "worst_day": -919.0,
+  "max_drawdown": 34442.0,
+  "trade_win_rate": 0.107,
+  "avg_R": -0.561,
+  "stopped_share": 0.878,
+  "monthly": {
+   "2026-07": -6567.0,
+   "2026-08": -8811.0,
+   "2026-09": -4979.0,
+   "2026-10": -7944.0,
+   "2026-11": -4312.0,
+   "2026-12": -1536.0
+  }
+ },
+ "semantic_minus_price_per_day": {
+  "mean": -17.6,
+  "t_stat": -0.31
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "magnitude_price": {
+  "mean_ic": 0.3489,
+  "t_stat": 50.08,
+  "days": 110
+ },
+ "magnitude_text": {
+  "mean_ic": 0.1982,
+  "t_stat": 28.81,
+  "days": 110
+ },
+ "magnitude_price+text": {
+  "mean_ic": 0.3348,
+  "t_stat": 44.69,
+  "days": 110
+ },
+ "magnitude_naive_vol20": {
+  "mean_ic": 0.3688,
+  "t_stat": 50.1,
+  "days": 112
+ },
+ "gap_vs_open_to_close": {
+  "mean_ic": -0.0322,
+  "t_stat": -1.95,
+  "days": 112
+ },
+ "gap_z_bucket_-99_-2": {
+  "n": 784,
+  "mean_y_bps": 26.2,
+  "t": 1.13
+ },
+ "gap_z_bucket_-2_-0.5": {
+  "n": 6069,
+  "mean_y_bps": 15.9,
+  "t": 4.03
+ },
+ "gap_z_bucket_-0.5_0.5": {
+  "n": 28025,
+  "mean_y_bps": -1.4,
+  "t": -0.84
+ },
+ "gap_z_bucket_0.5_2": {
+  "n": 8059,
+  "mean_y_bps": 4.6,
+  "t": 1.44
+ },
+ "gap_z_bucket_2_99": {
+  "n": 950,
+  "mean_y_bps": -31.7,
+  "t": -1.71
+ },
+ "text_predicts_gap_continuation": {
+  "mean_ic": 0.0066,
+  "t_stat": 1.24,
+  "days": 110
+ },
+ "next_day_open_to_close": {
+  "mean_ic": 0.0129,
+  "t_stat": 1.21,
+  "days": 109
+ },
+ "abnormal_magnitude_price": {
+  "mean_ic": 0.1515,
+  "t_stat": 18.9,
+  "days": 110
+ },
+ "abnormal_magnitude_text": {
+  "mean_ic": 0.0976,
+  "t_stat": 10.89,
+  "days": 110
+ },
+ "abnormal_magnitude_price+text": {
+  "mean_ic": 0.1612,
+  "t_stat": 17.44,
+  "days": 110
+ },
+ "top20_by_pp": {
+  "mean_abs_oc_pct": 2.37,
+  "mean_abn_mag": 0.99
+ },
+ "top20_by_pb": {
+  "mean_abs_oc_pct": 2.8,
+  "mean_abn_mag": 1.23
+ },
+ "all_news_stocks": {
+  "mean_abs_oc_pct": 1.99,
+  "mean_abn_mag": 0.75
+ }
+}
