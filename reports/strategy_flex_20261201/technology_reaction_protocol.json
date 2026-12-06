@@ -1,0 +1,22 @@
+{
+  "frozen_at_utc": "2026-12-01T15:59:31.366165+00:00",
+  "period": [
+    "2024-01-01",
+    "2026-11-30"
+  ],
+  "issuers": {
+    "AMD": "https://ir.amd.com/news-events/press-releases",
+    "NVDA": "https://nvidianews.nvidia.com/news"
+  },
+  "title_regex": {
+    "exclude": "\\b(?:quarterly|financial results|earnings|dividend|executive|stock split|annual meeting|board of directors|fiscal [0-9]|completes? acquisition|to acquire|acquires?)\\b",
+    "technology": "\\b(?:ai|artificial intelligence|chip(?:s|let)?|semiconductor|processor[s]?|compute|computing|supercomput(?:er|ing)|data center|datacenter|platform[s]?|model[s]?|robot[s]?|robotics|automation|software|gpu[s]?|accelerator[s]?|networking|quantum|server[s]?|digital twin[s]?|simulation|silicon|genomics|autonomous|inference|graphics|cloud|neural|infrastructure|laptop[s]?|workstation[s]?)\\b",
+    "commercial": "\\b(?:now available|generally available|general availability|commercial availability|begins? shipping|starts? shipping|now shipping|in production|enters? production|goes? live|is live|opens? to (?:scientific |commercial )?users|places? (?:an? )?orders?|orders? [0-9]|delivers? (?:first|its first)|has deployed|deploys?|adopts?|selects?|purchases?)\\b",
+    "future": "\\b(?:will|plans? to|to deploy|to adopt|to select|expected to|aims? to|to deliver|to purchase|to go live)\\b"
+  },
+  "cohorts": "Issuer-owned archive headline contains a technology term and no exclusion. Attested commercial action and no future marker = commercial; other technology = general. A narrow headline proxy. No effect labels trained on returns. Marketing, financial materiality and announcement novelty are not proven.",
+  "time": "First NYSE open strictly after the official archive publication calendar date; common conservative rule for both issuers including pre-open articles. The original article timestamp or contemporary local receipt cannot be assumed for date-only archives. Archived titles may have been revised.",
+  "aggregation": "Deduplicate identical issuer URL; one issuer/entry day. Same-day commercial+general clusters excluded from comparisons and reported separately. Exclude clusters coinciding with any explicitly named earnings release in archive on the same entry day. Each event has equal weight; windows may overlap and are not account P&L.",
+  "returns": "Alpaca SIP all-adjusted open-to-close for first/third trading session; comparison against SPY gross return and fee-adjusted net stock long returns at 5/15bp each side. Paired horizons require all bars visible by November 30. No leverage, no short, no alpha search. Report all, 2024-25 and 2026 separately, sector-proxy SOXX if already in identical date coverage else omit.",
+  "validation": "Strict contemporaneous path: newly introduced classifier only becomes known at actual execution in Dec 2026, thus the specified earlier entries cannot produce realized contemporaneous performance. Public-time reconstruction only. Two handpicked issuers, descriptive results, no consensus or guaranteed causal impact."
+}

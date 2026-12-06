@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 from app.broker.credentials import resolve_trading_credentials  # noqa: E402
 from app.research.opening_press import DEFAULT_EXIT_MODE, run_opening_press_day  # noqa: E402
+from app.research.session_clock import scheduled_exit_reason, session_bounds  # noqa: E402
 from app.research.universe import LIQUID_US_IEX_30  # noqa: E402
 
 SOURCE = ROOT / ".local_backups/quant-active-system-20261120/stocks_in_play"
@@ -118,7 +119,7 @@ def opening_value(bars):
 
 
 def press_observation(
-    bars, ratios, original, terminal, at, equity, bps, mode, exit_mode
+    bars, ratios, original, terminal, at, equity, bps, mode, exit_mode, *, session_exit_slot=77
 ):
     """Run the strategy at the same cutoff, opening equity and prices as its control."""
     if original["state"] != "observed":
@@ -132,6 +133,7 @@ def press_observation(
         equity=equity,
         cost_bps=bps,
         as_of_slot=terminal,
+        session_exit_slot=session_exit_slot,
         press_mode=mode,
         exit_mode=exit_mode,
     )
@@ -147,7 +149,7 @@ def press_observation(
     }
 
 
-def selected_observation(symbol, ratio, bars, terminal, at, equity, bps):
+def selected_observation(symbol, ratio, bars, terminal, at, equity, bps, *, session_exit_slot=77):
     lower = min(bars[i][2] for i in range(3))
     upper = max(bars[i][1] for i in range(3))
     delta = bars[2][3] - bars[0][0]
@@ -165,7 +167,7 @@ def selected_observation(symbol, ratio, bars, terminal, at, equity, bps):
     if missing:
         return {**row, "state": "unavailable", "missing_bar_starts": missing}
     result = rule.opportunity(
-        symbol, ratio, bars, terminal_slot=terminal, mark_partial=True
+        symbol, ratio, bars, terminal_slot=terminal, mark_partial=True, session_exit_slot=session_exit_slot
     )
 
     def bar_event(slot, price):
@@ -219,16 +221,16 @@ def selected_observation(symbol, ratio, bars, terminal, at, equity, bps):
             realized_net=shares * (result.exit - result.entry)
             - entry_fee
             - abs(shares) * result.exit * bps / 10000,
-            exit_reason="scheduled_1555" if result.exit_slot == 77 else "midpoint",
+            exit_reason=scheduled_exit_reason(session_exit_slot) if result.exit_slot == session_exit_slot else "midpoint",
         )
-        if result.exit_slot < 77:
+        if result.exit_slot < session_exit_slot:
             row["exit_signal"] = bar_event(
                 result.exit_slot, bars[result.exit_slot - 1][3]
             )
     return row
 
 
-def universe_observation(symbols, ratios, unknown, bars, terminal, at, equity, bps):
+def universe_observation(symbols, ratios, unknown, bars, terminal, at, equity, bps, *, session_exit_slot=77):
     unresolved = sorted(set(symbols).intersection(unknown))
     ranked = sorted(
         ((s, ratios[s]) for s in symbols if s in ratios and ratios[s] >= 1),
@@ -250,7 +252,7 @@ def universe_observation(symbols, ratios, unknown, bars, terminal, at, equity, b
         return result
     result["selected"] = [s for s, _ in ranked[:2]]
     rows = [
-        selected_observation(s, ratio, bars[s], terminal, at, equity, bps)
+        selected_observation(s, ratio, bars[s], terminal, at, equity, bps, session_exit_slot=session_exit_slot)
         for s, ratio in ranked[:2]
     ]
     result["observations"] = rows
@@ -263,10 +265,10 @@ def universe_observation(symbols, ratios, unknown, bars, terminal, at, equity, b
     return result
 
 
-def checkpoint_observations(bars, terminal, at, ratios, unknown, equity, bps):
+def checkpoint_observations(bars, terminal, at, ratios, unknown, equity, bps, *, session_exit_slot=77):
     """Report frozen checkpoints without assuming any afternoon order was filled."""
     rows = []
-    for boundary, (clock, _) in CHECKPOINT.items():
+    for boundary, (clock, planned_exit) in CHECKPOINT.items():
         pending = terminal < boundary - 1
         row = dict(
             clock=clock,
@@ -282,6 +284,9 @@ def checkpoint_observations(bars, terminal, at, ratios, unknown, equity, bps):
             median_30m=None,
         )
         rows.append(row)
+        if planned_exit > session_exit_slot:
+            row.update(state="outside_session", reason="checkpoint_window_exceeds_scheduled_exit")
+            continue
         if pending or bars is None:
             continue
         prefix = {
@@ -311,7 +316,8 @@ def checkpoint_observations(bars, terminal, at, ratios, unknown, equity, bps):
             required=16,
         )
         opening = universe_observation(
-            rule.COMMON, ratios, unknown, prefix, boundary - 1, at, equity, bps
+            rule.COMMON, ratios, unknown, prefix, boundary - 1, at, equity, bps,
+            session_exit_slot=session_exit_slot,
         )
         if opening["state"] == "observed":
             row["morning_replay_positions"] = {
@@ -348,6 +354,7 @@ def catalyst_observation(
     compare_concentration=False,
     participation_history=None,
     sentiment_scores=None,
+    session_exit_slot=77,
 ):
     try:
         from observed_catalysts import observed_catalyst_day
@@ -367,11 +374,15 @@ def catalyst_observation(
             equity,
             bps,
             compare_concentration=compare_concentration,
+            session_exit_slot=session_exit_slot,
         )
     except (ImportError, KeyError, TypeError, ValueError, OSError) as exc:
         return {"state": "unavailable", "reason": str(exc)}
     if participation_history is not None:
-        from app.research.relative_strength_sizing import run_concentrated_day
+        from app.research.catalyst_reentry import run_catalyst_reentry_day
+        from app.research.relative_strength_sizing import (
+            compare_issuer_capped_fills, range_budgeted_strength_entries, run_concentrated_day,
+        )
         from participation_news import build_observed_participation_news
 
         name = "participation_concentration"
@@ -386,11 +397,29 @@ def catalyst_observation(
                 candidate = run_concentrated_day(
                     {s: bars[s] for s in rule.COMMON}, ratios, spy,
                     result["eligible_news_versions"], equity=equity, cost_bps=bps,
-                    as_of_slot=terminal, mode="participation", activity_medians=medians,
+                    as_of_slot=terminal, session_exit_slot=session_exit_slot,
+                    mode="participation", activity_medians=medians,
                     headline_evidence=evidence,
                 )
                 result[name] = {**candidate, "activity_history": history_receipt,
                                 "headline_sources": news_receipt}
+                # Hold the market and receipt snapshots fixed for the cost stress.
+                for cost, field in ((bps, "issuer_capped_comparison"), (15, "issuer_capped_15bps")):
+                    parent = result if cost == bps else run_catalyst_reentry_day(
+                        {s: bars[s] for s in rule.COMMON}, ratios, spy, result["eligible_news_versions"],
+                        equity=equity, cost_bps=cost, as_of_slot=terminal, session_exit_slot=session_exit_slot,
+                    )
+                    comparison = compare_issuer_capped_fills(
+                        parent["events"], bars, spy, equity=equity, cost_bps=cost,
+                        as_of_slot=terminal, session_exit_slot=session_exit_slot,
+                        activity_medians=medians, headline_evidence=evidence,
+                    )
+                    result[name][field] = {arm: dict(state=parent["state"], **book)
+                                           for arm, book in comparison.items()}
+                    result[name][field + "_range_budget"] = range_budgeted_strength_entries(
+                        parent["events"], bars, spy, equity=equity, cost_bps=cost,
+                        as_of_slot=terminal, session_exit_slot=session_exit_slot,
+                    )
             except (KeyError, TypeError, ValueError, OSError) as exc:
                 result[name] = {"state": "unavailable", "net_pnl": None, "reason": str(exc)}
     return result
@@ -422,26 +451,26 @@ def observe(
         if calendar.session_close(stamp) - calendar.session_open(stamp)
         == timedelta(hours=6, minutes=30)
     ]
-    if day not in full:
-        raise ValueError("Rule only evaluates full NYSE trading sessions")
+    opening, closing, session_exit_slot = session_bounds(day)
     prior = [d.isoformat() for d in full if d < day][-14:]
     if len(prior) != 14:
         raise ValueError("Fourteen preceding full sessions are required")
     if cutoff > datetime.now(timezone.utc):
         raise ValueError("Requested cutoff has not occurred")
-    opening = datetime.combine(day, time(9, 30), rule.NY)
-    terminal = min(77, (cutoff - opening) // FIVE - 1)
+    terminal = min(session_exit_slot, (cutoff - opening) // FIVE - 1)
 
     def at(slot):
         return (opening + slot * FIVE).isoformat()
 
     report.update(
+        session_schedule=dict(exchange="XNYS", open_at=opening.isoformat(), close_at=closing.isoformat(),
+                              scheduled_exit_at=at(session_exit_slot), session_exit_slot=session_exit_slot),
         prior_sessions=prior,
         requested_last_completed_bar_start=at(terminal) if terminal >= 0 else None,
     )
     # Always emit the pending/unavailable records even if a subsequent market-data read fails.
     report["all_session"] = checkpoint_observations(
-        None, terminal, at, {}, {}, equity, bps
+        None, terminal, at, {}, {}, equity, bps, session_exit_slot=session_exit_slot
     )
     if catalyst_archive is not None:
         report["catalyst_intraday"] = {
@@ -513,6 +542,7 @@ def observe(
                     equity,
                     bps,
                     compare_concentration=compare_concentration,
+                    session_exit_slot=session_exit_slot,
                     participation_history=activity_history,
                     sentiment_scores=sentiment_scores,
                 )
@@ -595,10 +625,11 @@ def observe(
         else:
             ratios[s] = v / median(past[s])
     report["all_session"] = checkpoint_observations(
-        bars, terminal, at, ratios, unknown, equity, bps
+        bars, terminal, at, ratios, unknown, equity, bps, session_exit_slot=session_exit_slot
     )
     scenarios = {
-        label: universe_observation(s, ratios, unknown, bars, terminal, at, equity, bps)
+        label: universe_observation(s, ratios, unknown, bars, terminal, at, equity, bps,
+                                    session_exit_slot=session_exit_slot)
         for label, s in [("original3", rule.COMMON), ("wide24", SYMBOLS)]
     }
     if catalyst_archive is not None and spy is not None:
@@ -612,6 +643,7 @@ def observe(
             equity,
             bps,
             compare_concentration=compare_concentration,
+            session_exit_slot=session_exit_slot,
             participation_history=activity_history,
             sentiment_scores=sentiment_scores,
         )
@@ -625,6 +657,7 @@ def observe(
         bps,
         press_mode,
         exit_mode,
+        session_exit_slot=session_exit_slot,
     )
     if sentiment_scores is not None and scenarios["original3"]["state"] == "observed":
         try:
@@ -640,6 +673,7 @@ def observe(
                 bps,
                 press_mode,
                 exit_mode,
+                session_exit_slot=session_exit_slot,
             )
         except (ImportError, KeyError, TypeError, ValueError, OSError) as exc:
             report["financial_sentiment"] = {"state": "unavailable", "reason": str(exc)}

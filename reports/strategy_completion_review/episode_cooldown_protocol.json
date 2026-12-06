@@ -1,0 +1,13 @@
+{
+  "registered_at_et": "2026-12-01T15:06:51.684749-05:00",
+  "rule": "For each symbol separately, an executed full position from flat to flat counts as a round trip. After two consecutive strictly negative completed positions in the NY session, pause new position admissions for 30 clock minutes and reset streak. A non-loss breaks streak. Skipped round trips are shadowed to flat and never feed streak. New day resets counter; a prior-day open holding remains intact; its P&L becomes observable only on exit.",
+  "decision": "As of order submission, ignore any close from the same order or timestamp. A pause blocks a whole new flat-to-flat campaign admitted during it; later rebalances and exits that refer to that campaign cannot open a new position. Never force-close an existing position. If a pre-existing order reverses the position, use only information available before that order was submitted for opening the residual. Skip decisions apply only to existing intent with unchanged order size; no replacement stocks or redistribution.",
+  "trigger_fee_assumption": "Estimated $20.60 per million of sell notional plus $0.0001 per fill, split by size at reversals. Main counterfactual credits zero saved fees and uses actual Paper execution prices with zero incremental slippage. Report sensitivity to extra 5bp per side on retained turnover separately. No threshold or cooldown search.",
+  "coverage": "Evaluate auditable flat anchors only, preserving overnight carry; unclosed episodes can be reported separately and excluded symmetrically from closed-episode differences; no full-account attribution if inventories cannot be reconciled.",
+  "labels": "already-inspected historical diagnostic; not a holdout or a broker order.",
+  "forward_registered_at_et": "2026-12-01T15:10:30.283467-05:00",
+  "first_forward_session": "2026-12-02",
+  "minimum_completed_sessions_for_review": 20,
+  "minimum_skipped_completed_episodes_for_review": 50,
+  "observation": "After each session collect actual Paper order-submission times and fills via GET; compute the registered rule in shadow using only finishes strictly before original submission. Keep matched original sizes, prices and cash unused. All unclosed and overnight positions reported; report realized differences by completed episode. No automatic trading or deployment."
+}

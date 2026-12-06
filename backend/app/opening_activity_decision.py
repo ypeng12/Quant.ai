@@ -1,6 +1,6 @@
 """Stateless decision evaluation for one regular US trading session."""
 
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Request
@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .research.session_clock import FIVE_MINUTES, session_bounds, validate_session_cutoff
 from .research.opening_press import (
     COMMON,
     DEFAULT_EXIT_MODE,
@@ -107,6 +108,10 @@ class SessionPricesRequest(BaseModel):
 
 
 class OpeningActivityRequest(SessionPricesRequest):
+    session: str | None = Field(
+        default=None, pattern=r"^\d{4}-\d{2}-\d{2}$",
+        description="XNYS trading date. If omitted, use the original regular-session schedule.",
+    )
     mode: Literal["first_eligible", "fixed", "confirmed"] = "first_eligible"
     exit_mode: Literal["midpoint", "trail_add", "confirm_midpoint", "both"] | None = (
         None
@@ -144,7 +149,7 @@ class CatalystDecisionRequest(SessionPricesRequest):
     )
     session: str = Field(
         pattern=r"^\d{4}-\d{2}-\d{2}$",
-        description="Full XNYS trading date in America/New_York.",
+        description="XNYS trading date in America/New_York, including scheduled early closes.",
     )
     benchmark_bars: Annotated[list[ClosedBar], Field(max_length=78)]
     versions: list[CatalystVersion] = Field(
@@ -166,6 +171,14 @@ class CatalystDecisionRequest(SessionPricesRequest):
         if any(v.assessments and not v.classified_at for v in self.versions):
             raise ValueError("A classified assessment requires its completion time.")
         return self
+
+
+def dated_exit_slot(session, as_of_slot):
+    opening, _, slot = session_bounds(session)
+    validate_session_cutoff(as_of_slot, slot)
+    if opening + FIVE_MINUTES * (as_of_slot + 1) > datetime.now(timezone.utc):
+        raise ValueError("The requested session boundary has not occurred")
+    return slot
 
 
 def share_targets(result):
@@ -196,12 +209,17 @@ def opening_activity_decision(payload: OpeningActivityRequest):
         for symbol, series in payload.bars_by_symbol.items()
     }
     try:
+        session_exit_slot = (
+            dated_exit_slot(date.fromisoformat(payload.session), payload.as_of_slot)
+            if payload.session is not None else 77
+        )
         result = run_opening_press_day(
             bars,
             payload.opening_ratios or {},
             equity=payload.equity,
             cost_bps=payload.cost_bps,
             as_of_slot=payload.as_of_slot,
+            session_exit_slot=session_exit_slot,
             enable_press=payload.mode != "fixed",
             press_mode="confirmed" if payload.mode == "confirmed" else "first_eligible",
             exit_mode=exit_mode,
@@ -244,21 +262,11 @@ def opening_activity_decision(payload: OpeningActivityRequest):
     summary="Evaluate issuer disclosures and price reaction on completed bars",
 )
 def catalyst_decision(payload: CatalystDecisionRequest):
-    import exchange_calendars as xcals
-    from .research.catalyst_clock import FIVE_MINUTES, evaluate_observed_session
+    from .research.catalyst_clock import evaluate_observed_session
 
     try:
         session = date.fromisoformat(payload.session)
-        calendar = xcals.get_calendar("XNYS")
-        if not calendar.is_session(payload.session) or calendar.session_close(
-            payload.session
-        ) - calendar.session_open(payload.session) != timedelta(hours=6, minutes=30):
-            raise ValueError("Full XNYS session required")
-        last_close = calendar.session_open(payload.session) + FIVE_MINUTES * (
-            payload.as_of_slot + 1
-        )
-        if last_close > datetime.now(timezone.utc):
-            raise ValueError("The requested session boundary has not occurred")
+        session_exit_slot = dated_exit_slot(session, payload.as_of_slot)
 
         def series(bars):
             return {b.slot: (b.open, b.high, b.low, b.close, b.volume) for b in bars}
@@ -273,6 +281,7 @@ def catalyst_decision(payload: CatalystDecisionRequest):
             cost_bps=payload.cost_bps,
             as_of_slot=payload.as_of_slot,
             compare_concentration=payload.compare_concentration,
+            session_exit_slot=session_exit_slot,
         )
     except (ValueError, ArithmeticError) as exc:
         raise HTTPException(

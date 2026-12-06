@@ -1,0 +1,103 @@
+{
+  "protocol_sha256": "001c9c4d408159373a80c815d111e83e2b5eaaf242ec38a9a32099baea43cd21",
+  "cutoff": "2026-12-01T19:45:00+00:00",
+  "costs_bps_each_side": [
+    5,
+    15
+  ],
+  "results": {
+    "paper_fill_replay": {
+      "5": {
+        "start": "2026-11-10",
+        "end": "2026-12-01",
+        "sessions": 15,
+        "incremental_pnl": -3.21,
+        "entries": 24,
+        "triggered_days": 8,
+        "incremental_winning_days": 3,
+        "incremental_losing_days": 5,
+        "incremental_drawdown": 234.64,
+        "worst_incremental_day": -54.04,
+        "incremental_cost": 85.92,
+        "change_in_portfolio_drawdown": 83.69
+      },
+      "15": {
+        "start": "2026-11-10",
+        "end": "2026-12-01",
+        "sessions": 15,
+        "incremental_pnl": -175.04,
+        "entries": 24,
+        "triggered_days": 8,
+        "incremental_winning_days": 3,
+        "incremental_losing_days": 5,
+        "incremental_drawdown": 310.61,
+        "worst_incremental_day": -76.12,
+        "incremental_cost": 257.75,
+        "change_in_portfolio_drawdown": 174.42
+      }
+    },
+    "historical_replay": {
+      "5": {
+        "start": "2026-08-03",
+        "end": "2026-11-19",
+        "sessions": 78,
+        "control_pnl": 7514.71,
+        "candidate_pnl": 7915.79,
+        "incremental_pnl": 401.08,
+        "entries": 24,
+        "triggered_days": 23,
+        "incremental_winning_days": 15,
+        "incremental_losing_days": 8,
+        "control_drawdown": 2926.32,
+        "candidate_drawdown": 3111.71,
+        "incremental_drawdown": 494.79,
+        "worst_control_day": -850.57,
+        "worst_candidate_day": -850.57,
+        "worst_incremental_day": -164.63,
+        "incremental_cost": 187.39
+      },
+      "15": {
+        "start": "2026-08-03",
+        "end": "2026-11-19",
+        "sessions": 78,
+        "control_pnl": 5557.6,
+        "candidate_pnl": 5591.49,
+        "incremental_pnl": 33.89,
+        "entries": 24,
+        "triggered_days": 23,
+        "incremental_winning_days": 13,
+        "incremental_losing_days": 10,
+        "control_drawdown": 3748.16,
+        "candidate_drawdown": 4021.38,
+        "incremental_drawdown": 655.59,
+        "worst_control_day": -882.91,
+        "worst_candidate_day": -882.91,
+        "worst_incremental_day": -174.53,
+        "incremental_cost": 561.07
+      }
+    }
+  },
+  "paper_coverage": {
+    "fills": 2659,
+    "five_minute_marks": 1119,
+    "first_session": "2026-11-10",
+    "final_session": "2026-12-01",
+    "final_session_partial": true,
+    "last_bar_closed_at": "2026-12-01T19:45:00+00:00"
+  },
+  "historical_input_sha256": {
+    "news.jsonl.gz": "c4694f6b40edececc0bcc9c7fd627b784a31181871336fa7fdf34f004f8e838d",
+    "spy.json.gz": "80bff70119a0dc48758e1f9de931b31fc7edd20b85be92a4438b3eb33d5739fc",
+    "spy_closes.json.gz": "c8904d864dcda7a4ad46d9cef722691baa7f7d0a4829280470ba68ce23add974",
+    "211008_sip_full.json": "5ff71074b02df89648a97c7365852b715f9c20953ec600445de2ce91056e8b7a",
+    "final_protocol.json": "31e03a62218217813ecf1ae65744993493d807f5d597a634d7eaca935b526dc9",
+    "stock_archive_receipts": "061de93fd6e7b087b914e3a848792da19de90c125c87ecfe7601ba9fa91cd905",
+    "older_spy": "c1c0c0c8ddf083862b6b7058efe50e1637a1f31718ff0fb6e7b9b2a7588d1c89",
+    "semantic_projection": "aa032ad12e454a6b877b3a1ce238bb60791397c019c42fbf9087f9b588689400"
+  },
+  "private_result_sha256": "0a7477117b9dd74764620320ed45ab774f89692f7dcf1309558bb29459c332de",
+  "paper_input_sha256": "f2443e3a94c441d60ca7c8028c930a4d041ec1f9ba13e1995a3d193b06b6586d",
+  "historical_comparison": "Published original 70/95 control, 78 sessions at both costs; each daily net reconciled.",
+  "paper_comparison": "Replay of actual paper fills with hypothetical equal parent and overlay friction. Full SIP regular sessions, half day Nov 27, partial Dec 1. Account cash movements and other tickers excluded. Not official equity.",
+  "exposure_assumptions": "Overlay assumes borrow and incremental buying power at next bar open. Could exceed baseline issuer/gross limits. Intrabar market path and real fill queue are not modelled."
+}

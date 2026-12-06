@@ -1,0 +1,2371 @@
+{
+  "schema_version": 1,
+  "captured_at_utc": "2026-12-01T15:27:52.286297+00:00",
+  "sec_api_documentation": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+  "company_count": 24,
+  "available_company_count": 23,
+  "coverage_policy": "Latest report end and latest acceptance for that period in returned periodic filings; 10-Q quarterly, 10-K/20-F annual. Financial context may lag newer earnings releases or 6-Ks.",
+  "comparison_policy": "Same filing, taxonomy, concept, unit and like-length period one year earlier. YoY percentage is null for a missing or nonpositive prior value.",
+  "consensus_policy": "No timestamped analyst consensus or validated earnings surprise supplied.",
+  "companies": [
+    {
+      "symbol": "AAPL",
+      "issuer": "Apple Inc.",
+      "cik": "0000320193",
+      "filing": {
+        "form": "10-K",
+        "accession": "0000320193-26-000026",
+        "report_end": "2026-09-26",
+        "accepted_at_utc": "2026-11-03T13:05:15+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "annual_duration",
+          "value": 478834000000,
+          "start": "2025-09-28",
+          "end": "2026-09-26",
+          "source_row_index": 119,
+          "prior_year_value": 416161000000,
+          "prior_start": "2024-09-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 113,
+          "yoy_change": 62673000000,
+          "yoy_pct": 15.0598
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "annual_duration",
+          "value": 158063000000,
+          "start": "2025-09-28",
+          "end": "2026-09-26",
+          "source_row_index": 236,
+          "prior_year_value": 133050000000,
+          "prior_start": "2024-09-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 230,
+          "yoy_change": 25013000000,
+          "yoy_pct": 18.7997
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "annual_duration",
+          "value": 132175000000,
+          "start": "2025-09-28",
+          "end": "2026-09-26",
+          "source_row_index": 340,
+          "prior_year_value": 112010000000,
+          "prior_start": "2024-09-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 334,
+          "yoy_change": 20165000000,
+          "yoy_pct": 18.0029
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "1daac6bc653bbe00a322a6da273a287ac961539c209477265f72a8b7d5add708",
+      "first_received_at_utc": "2026-12-01T15:25:19.114027+00:00",
+      "available_at_utc": "2026-12-01T15:25:19.399625+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+          "received_at_utc": "2026-12-01T15:27:28.937848+00:00",
+          "sha256": "a599a55f39ee0b4162c5635a9910e3a8926f6d5da1e11f509345a43911b741c3"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "received_at_utc": "2026-12-01T15:27:29.370163+00:00",
+          "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+        }
+      }
+    },
+    {
+      "symbol": "AMD",
+      "issuer": "ADVANCED MICRO DEVICES INC",
+      "cik": "0000002488",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0000002488-26-000191",
+        "report_end": "2026-09-26",
+        "accepted_at_utc": "2026-11-03T23:00:17+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000191/amd-20260926.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 13377000000,
+          "start": "2026-06-28",
+          "end": "2026-09-26",
+          "source_row_index": 135,
+          "prior_year_value": 9246000000,
+          "prior_start": "2025-06-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 129,
+          "yoy_change": 4131000000,
+          "yoy_pct": 44.6788
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 2832000000,
+          "start": "2026-06-28",
+          "end": "2026-09-26",
+          "source_row_index": 295,
+          "prior_year_value": 1270000000,
+          "prior_start": "2025-06-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 289,
+          "yoy_change": 1562000000,
+          "yoy_pct": 122.9921
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 2428000000,
+          "start": "2026-06-28",
+          "end": "2026-09-26",
+          "source_row_index": 245,
+          "prior_year_value": 1243000000,
+          "prior_start": "2025-06-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 239,
+          "yoy_change": 1185000000,
+          "yoy_pct": 95.3339
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "5f27719ec41f85475a20002808334751319da4a9b2f0a3fe1c8b225790570e58",
+      "first_received_at_utc": "2026-12-01T15:25:20.328468+00:00",
+      "available_at_utc": "2026-12-01T15:25:20.442737+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0000002488.json",
+          "received_at_utc": "2026-12-01T15:27:29.796139+00:00",
+          "sha256": "cc6d9d458727b9f0d2a4927bf0fe5ed577593cb7c2694a4c03551b91963df5e4"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+          "received_at_utc": "2026-12-01T15:27:30.198661+00:00",
+          "sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8"
+        }
+      }
+    },
+    {
+      "symbol": "AMZN",
+      "issuer": "AMAZON COM INC",
+      "cik": "0001018724",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001018724-26-000040",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-29T22:20:46+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 201944000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 131,
+          "prior_year_value": 180169000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 125,
+          "yoy_change": 21775000000,
+          "yoy_pct": 12.0859
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 28076000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 292,
+          "prior_year_value": 17422000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 286,
+          "yoy_change": 10654000000,
+          "yoy_pct": 61.1526
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 20685000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 427,
+          "prior_year_value": 21187000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 417,
+          "yoy_change": -502000000,
+          "yoy_pct": -2.3694
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "b52fb334f2349e12d1cc966f390fcc6c62e81f9293bfb337954f01377c09e03b",
+      "first_received_at_utc": "2026-12-01T15:25:21.282621+00:00",
+      "available_at_utc": "2026-12-01T15:25:21.415586+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001018724.json",
+          "received_at_utc": "2026-12-01T15:27:30.598694+00:00",
+          "sha256": "4a8fbddc2ba1e16e8b198eceaae63778156b13739d1490d9060190c54d62889a"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+          "received_at_utc": "2026-12-01T15:27:31.061706+00:00",
+          "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+        }
+      }
+    },
+    {
+      "symbol": "AVGO",
+      "issuer": "Broadcom Inc.",
+      "cik": "0001730168",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001730168-26-000080",
+        "report_end": "2026-08-02",
+        "accepted_at_utc": "2026-09-09T21:56:42+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000080/avgo-20260802.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 29591000000,
+          "start": "2026-05-04",
+          "end": "2026-08-02",
+          "source_row_index": 127,
+          "prior_year_value": 15952000000,
+          "prior_start": "2025-05-05",
+          "prior_end": "2025-08-03",
+          "prior_source_row_index": 121,
+          "yoy_change": 13639000000,
+          "yoy_pct": 85.5003
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 15955000000,
+          "start": "2026-05-04",
+          "end": "2026-08-02",
+          "source_row_index": 146,
+          "prior_year_value": 5887000000,
+          "prior_start": "2025-05-05",
+          "prior_end": "2025-08-03",
+          "prior_source_row_index": 140,
+          "yoy_change": 10068000000,
+          "yoy_pct": 171.0209
+        }
+      },
+      "missing_metrics": [
+        "net_income"
+      ],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "414adac11014c9242dc330dc48d51879c4c339dfb06f5eb1b6c0e6c04b4c914c",
+      "first_received_at_utc": "2026-12-01T15:25:22.247008+00:00",
+      "available_at_utc": "2026-12-01T15:25:22.335216+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001730168.json",
+          "received_at_utc": "2026-12-01T15:27:31.489989+00:00",
+          "sha256": "41ec85346d2b5ffbd8358ab2d3ef9400598660be94281edacf784da984097866"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
+          "received_at_utc": "2026-12-01T15:27:31.877994+00:00",
+          "sha256": "3bdb6644c12addf1e63c4dc861008d7804fbf3d3f5aa6eb9b97f72c0e89a7adf"
+        }
+      }
+    },
+    {
+      "symbol": "BAC",
+      "issuer": "BANK OF AMERICA CORP /DE/",
+      "cik": "0000070858",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0000070858-26-000548",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-30T21:04:27+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 29958000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 241,
+          "prior_year_value": 29040000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 235,
+          "yoy_change": 918000000,
+          "yoy_pct": 3.1612
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 6933000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 241,
+          "prior_year_value": 8332000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 235,
+          "yoy_change": -1399000000,
+          "yoy_pct": -16.7907
+        }
+      },
+      "missing_metrics": [
+        "operating_income"
+      ],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "49188801a69044e007b42e8a977d750447c7b23019a8d9cb97fd19e5fbd3244e",
+      "first_received_at_utc": "2026-12-01T15:25:23.850624+00:00",
+      "available_at_utc": "2026-12-01T15:25:24.089749+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0000070858.json",
+          "received_at_utc": "2026-12-01T15:27:32.326855+00:00",
+          "sha256": "e851c3f89b729d9aceb51b69a1b836e9b41dd6638790f3621f10940c1b398a3e"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000070858.json",
+          "received_at_utc": "2026-12-01T15:27:33.022445+00:00",
+          "sha256": "5d72e70388a18479896f5a1908ce1f7d2847de01e077dd4b73ec46ff2403f745"
+        }
+      }
+    },
+    {
+      "symbol": "COIN",
+      "issuer": "Coinbase Global, Inc.",
+      "cik": "0001679788",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001679788-26-000122",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-29T20:12:37+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000122/coin-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 1215582000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 74,
+          "prior_year_value": 1868693000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 68,
+          "yoy_change": -653111000,
+          "yoy_pct": -34.9501
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 61669000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 74,
+          "prior_year_value": 480532000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 68,
+          "yoy_change": -418863000,
+          "yoy_pct": -87.1665
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 718697000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 79,
+          "prior_year_value": 432552000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 72,
+          "yoy_change": 286145000,
+          "yoy_pct": 66.1527
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "854725e34409c17d991f4456bc234d0ac3d42f2a1eac48b3f54defcc2b2ce4a2",
+      "first_received_at_utc": "2026-12-01T15:25:24.845100+00:00",
+      "available_at_utc": "2026-12-01T15:25:24.887374+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001679788.json",
+          "received_at_utc": "2026-12-01T15:27:33.550477+00:00",
+          "sha256": "e2644176d6925df60657d108b0aaf90b222a63bc76ebb7d3bed31103cc68e5b0"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001679788.json",
+          "received_at_utc": "2026-12-01T15:27:33.994408+00:00",
+          "sha256": "0206e8a8e19418d06a025c32266b284709920daf85bfece27f6e83734856a182"
+        }
+      }
+    },
+    {
+      "symbol": "CRM",
+      "issuer": "Salesforce, Inc.",
+      "cik": "0001108524",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001108524-26-000190",
+        "report_end": "2026-07-31",
+        "accepted_at_utc": "2026-08-26T22:54:46+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/crm-20260731.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 11345000000,
+          "start": "2026-05-01",
+          "end": "2026-07-31",
+          "source_row_index": 128,
+          "prior_year_value": 10236000000,
+          "prior_start": "2025-05-01",
+          "prior_end": "2025-07-31",
+          "prior_source_row_index": 122,
+          "yoy_change": 1109000000,
+          "yoy_pct": 10.8343
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 2331000000,
+          "start": "2026-05-01",
+          "end": "2026-07-31",
+          "source_row_index": 318,
+          "prior_year_value": 2332000000,
+          "prior_start": "2025-05-01",
+          "prior_end": "2025-07-31",
+          "prior_source_row_index": 312,
+          "yoy_change": -1000000,
+          "yoy_pct": -0.0429
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 3526000000,
+          "start": "2026-05-01",
+          "end": "2026-07-31",
+          "source_row_index": 366,
+          "prior_year_value": 1887000000,
+          "prior_start": "2025-05-01",
+          "prior_end": "2025-07-31",
+          "prior_source_row_index": 358,
+          "yoy_change": 1639000000,
+          "yoy_pct": 86.8574
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "7489114a98a35ebcb27c260e97122726b6f11e630369af9190dc9177e4727ad2",
+      "first_received_at_utc": "2026-12-01T15:25:25.729260+00:00",
+      "available_at_utc": "2026-12-01T15:25:25.874370+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001108524.json",
+          "received_at_utc": "2026-12-01T15:27:34.388806+00:00",
+          "sha256": "b032e26585d9b1d73dac80450c49108bcecdd028ee67e51f23ed9ce4515b14ed"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001108524.json",
+          "received_at_utc": "2026-12-01T15:27:34.854372+00:00",
+          "sha256": "a89be8715e056f1cadffdcd9616676ec1949107233b11f430a8183f88ca4ae15"
+        }
+      }
+    },
+    {
+      "symbol": "GOOGL",
+      "issuer": "Alphabet Inc.",
+      "cik": "0001652044",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001652044-26-000084",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-29T00:29:06+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 127577000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 80,
+          "prior_year_value": 102346000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 74,
+          "yoy_change": 25231000000,
+          "yoy_pct": 24.6526
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 40576000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 149,
+          "prior_year_value": 31228000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 143,
+          "yoy_change": 9348000000,
+          "yoy_pct": 29.9347
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 26468000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 155,
+          "prior_year_value": 34979000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 148,
+          "yoy_change": -8511000000,
+          "yoy_pct": -24.3317
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "231df1906d8b02702190dec86e9089b32ab5dffd8995e3ad992a2956f60b2b15",
+      "first_received_at_utc": "2026-12-01T15:25:26.695104+00:00",
+      "available_at_utc": "2026-12-01T15:25:26.781888+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001652044.json",
+          "received_at_utc": "2026-12-01T15:27:35.279350+00:00",
+          "sha256": "5d1dd16e73ac0548c6237980a71cbe1f115ecc63ce745d76888584ecaa8f8a52"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "received_at_utc": "2026-12-01T15:27:35.827505+00:00",
+          "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6"
+        }
+      }
+    },
+    {
+      "symbol": "HOOD",
+      "issuer": "Robinhood Markets, Inc.",
+      "cik": "0001783879",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001783879-26-000167",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-27T21:33:28+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000167/hood-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 1424000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 75,
+          "prior_year_value": 1274000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 68,
+          "yoy_change": 150000000,
+          "yoy_pct": 11.7739
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 468000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 80,
+          "prior_year_value": 556000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 72,
+          "yoy_change": -88000000,
+          "yoy_pct": -15.8273
+        }
+      },
+      "missing_metrics": [
+        "operating_income"
+      ],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "1bc78896889ccd9b9e0435a14dc46c7de4f7e9b1793f4f9fad9d275ddf6bbe85",
+      "first_received_at_utc": "2026-12-01T15:25:27.775586+00:00",
+      "available_at_utc": "2026-12-01T15:25:27.814089+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001783879.json",
+          "received_at_utc": "2026-12-01T15:27:36.214513+00:00",
+          "sha256": "f0d70440050f238b6705cf0c52cd7b83c4885e8c7600caedfd3dc4c44cb78c63"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001783879.json",
+          "received_at_utc": "2026-12-01T15:27:36.599635+00:00",
+          "sha256": "d28568285c96306f186e381906b682ee8bd3304c76e637762af6d89046eb270e"
+        }
+      }
+    },
+    {
+      "symbol": "INTC",
+      "issuer": "INTEL CORP",
+      "cik": "0000050863",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0000050863-26-000191",
+        "report_end": "2026-09-26",
+        "accepted_at_utc": "2026-10-29T22:50:31+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000191/intc-20260926.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 16513000000,
+          "start": "2026-06-28",
+          "end": "2026-09-26",
+          "source_row_index": 108,
+          "prior_year_value": 13653000000,
+          "prior_start": "2025-06-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 102,
+          "yoy_change": 2860000000,
+          "yoy_pct": 20.9478
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 2522000000,
+          "start": "2026-06-28",
+          "end": "2026-09-26",
+          "source_row_index": 232,
+          "prior_year_value": 683000000,
+          "prior_start": "2025-06-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 226,
+          "yoy_change": 1839000000,
+          "yoy_pct": 269.2533
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 3320000000,
+          "start": "2026-06-28",
+          "end": "2026-09-26",
+          "source_row_index": 231,
+          "prior_year_value": 4063000000,
+          "prior_start": "2025-06-29",
+          "prior_end": "2025-09-27",
+          "prior_source_row_index": 225,
+          "yoy_change": -743000000,
+          "yoy_pct": -18.287
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "23fc33ae27bbdadf00fd1e4533ff02934620739b503f1f540b377fba5d943229",
+      "first_received_at_utc": "2026-12-01T15:25:28.610341+00:00",
+      "available_at_utc": "2026-12-01T15:25:28.779608+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0000050863.json",
+          "received_at_utc": "2026-12-01T15:27:36.937075+00:00",
+          "sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+          "received_at_utc": "2026-12-01T15:27:37.459639+00:00",
+          "sha256": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d"
+        }
+      }
+    },
+    {
+      "symbol": "JPM",
+      "issuer": "JPMORGAN CHASE & CO",
+      "cik": "0000019617",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001628280-26-069523",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-11-03T21:17:12+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/jpm-20260930.htm"
+      },
+      "metrics": {
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 15305000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 244,
+          "prior_year_value": 14393000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 237,
+          "yoy_change": 912000000,
+          "yoy_pct": 6.3364
+        }
+      },
+      "missing_metrics": [
+        "revenue",
+        "operating_income"
+      ],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "3a7a8b8bd72b18245b30f44d06ff92d7f56866081ae744181f77dfd425912227",
+      "first_received_at_utc": "2026-12-01T15:25:30.298568+00:00",
+      "available_at_utc": "2026-12-01T15:25:30.586912+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0000019617.json",
+          "received_at_utc": "2026-12-01T15:27:38.050532+00:00",
+          "sha256": "9a8e943353bae1eb2e26060ab78665a311d2893782eedc0390d51e31197388e9"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+          "received_at_utc": "2026-12-01T15:27:38.829184+00:00",
+          "sha256": "15b03ba26cc20b0003077fc965714166bc225631871c51213142f504565368d0"
+        }
+      }
+    },
+    {
+      "symbol": "MARA",
+      "issuer": "MARA Holdings, Inc.",
+      "cik": "0001507605",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001507605-26-000028",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-11-09T21:14:56+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 164233000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 108,
+          "prior_year_value": 252410000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 102,
+          "yoy_change": -88177000,
+          "yoy_pct": -34.934
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 176545000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 213,
+          "prior_year_value": 47591000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 207,
+          "yoy_change": 128954000,
+          "yoy_pct": 270.963
+        }
+      },
+      "missing_metrics": [
+        "net_income"
+      ],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "7cfb5baacc76d8aab864e9749128992490589c1e99cca410fc12603cbe439e88",
+      "first_received_at_utc": "2026-12-01T15:27:39.875641+00:00",
+      "available_at_utc": "2026-12-01T15:27:39.969932+00:00",
+      "observation_kind": "revised",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001507605.json",
+          "received_at_utc": "2026-12-01T15:27:39.403996+00:00",
+          "sha256": "f68160a1dd8aaa89d62d0e343714e43237a3d3dd43b6325d8f0f9421c7505fd7"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001507605.json",
+          "received_at_utc": "2026-12-01T15:27:39.875641+00:00",
+          "sha256": "af6a5cbc6c7bfbed95c7667f31c7e7f95cab367c55b985b2480e6869832ccd7b"
+        }
+      }
+    },
+    {
+      "symbol": "META",
+      "issuer": "Meta Platforms, Inc.",
+      "cik": "0001326801",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001628280-26-066773",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-22T00:00:08+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 64601000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 113,
+          "prior_year_value": 51242000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 107,
+          "yoy_change": 13359000000,
+          "yoy_pct": 26.0704
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 12988000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 189,
+          "prior_year_value": 20535000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 183,
+          "yoy_change": -7547000000,
+          "yoy_pct": -36.7519
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 9860000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 207,
+          "prior_year_value": 2709000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 198,
+          "yoy_change": 7151000000,
+          "yoy_pct": 263.9719
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "8469985dd0cbcd75f2bb277a1cdabe183b58fbe8ac8c308ac6cc5dc187a561d9",
+      "first_received_at_utc": "2026-12-01T15:25:32.564340+00:00",
+      "available_at_utc": "2026-12-01T15:25:32.662499+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001326801.json",
+          "received_at_utc": "2026-12-01T15:27:40.279090+00:00",
+          "sha256": "fc685a5e4a48b8a838580a41a4b3b2429d00a3906215be2f4694c91ff4927505"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+          "received_at_utc": "2026-12-01T15:27:40.680449+00:00",
+          "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7"
+        }
+      }
+    },
+    {
+      "symbol": "MSFT",
+      "issuer": "MICROSOFT CORP",
+      "cik": "0000789019",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001193125-26-436133",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-28T20:07:39+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 92279000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 135,
+          "prior_year_value": 77673000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 129,
+          "yoy_change": 14606000000,
+          "yoy_pct": 18.8045
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 45915000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 279,
+          "prior_year_value": 37961000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 273,
+          "yoy_change": 7954000000,
+          "yoy_pct": 20.9531
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 36629000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 346,
+          "prior_year_value": 27747000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 339,
+          "yoy_change": 8882000000,
+          "yoy_pct": 32.0107
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "6627f9dd199ca2229bcadcbebe094cb537122192c0299194e1cb2b498863d772",
+      "first_received_at_utc": "2026-12-01T15:25:33.560258+00:00",
+      "available_at_utc": "2026-12-01T15:25:33.697808+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0000789019.json",
+          "received_at_utc": "2026-12-01T15:27:41.058222+00:00",
+          "sha256": "562abb0a5e834bd4c5510e4cc2e130c5d9cf8b1c076328804f7588c6a03f2963"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "received_at_utc": "2026-12-01T15:27:41.793982+00:00",
+          "sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea"
+        }
+      }
+    },
+    {
+      "symbol": "MU",
+      "issuer": "MICRON TECHNOLOGY INC",
+      "cik": "0000723125",
+      "filing": {
+        "form": "10-K",
+        "accession": "0000723125-26-000023",
+        "report_end": "2026-09-03",
+        "accepted_at_utc": "2026-10-09T12:21:00+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "annual_duration",
+          "value": 133188000000,
+          "start": "2025-08-29",
+          "end": "2026-09-03",
+          "source_row_index": 119,
+          "prior_year_value": 37378000000,
+          "prior_start": "2024-08-30",
+          "prior_end": "2025-08-28",
+          "prior_source_row_index": 113,
+          "yoy_change": 95810000000,
+          "yoy_pct": 256.3273
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "annual_duration",
+          "value": 99340000000,
+          "start": "2025-08-29",
+          "end": "2026-09-03",
+          "source_row_index": 311,
+          "prior_year_value": 9770000000,
+          "prior_start": "2024-08-30",
+          "prior_end": "2025-08-28",
+          "prior_source_row_index": 305,
+          "yoy_change": 89570000000,
+          "yoy_pct": 916.7861
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "annual_duration",
+          "value": 84969000000,
+          "start": "2025-08-29",
+          "end": "2026-09-03",
+          "source_row_index": 342,
+          "prior_year_value": 8539000000,
+          "prior_start": "2024-08-30",
+          "prior_end": "2025-08-28",
+          "prior_source_row_index": 335,
+          "yoy_change": 76430000000,
+          "yoy_pct": 895.0697
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "ed801b48ecda3151815fe9c1fdf4671710048827f3d5e332edf1c8b9fe742253",
+      "first_received_at_utc": "2026-12-01T15:25:34.585970+00:00",
+      "available_at_utc": "2026-12-01T15:25:34.713495+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0000723125.json",
+          "received_at_utc": "2026-12-01T15:27:42.242045+00:00",
+          "sha256": "1f6f9cb8d5690ab5ccd56bd2cb9fc5d519bafd8f08c6f09c7136ab0e40ab6323"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000723125.json",
+          "received_at_utc": "2026-12-01T15:27:42.727585+00:00",
+          "sha256": "56d14301d93e62b0bef324765be8c70ac7519413b0ba005836886532ceb2aa5f"
+        }
+      }
+    },
+    {
+      "symbol": "NFLX",
+      "issuer": "NETFLIX INC",
+      "cik": "0001065280",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001065280-26-000291",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-21T20:01:46+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000291/nflx-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 12874176000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 328,
+          "prior_year_value": 11510307000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 322,
+          "yoy_change": 1363869000,
+          "yoy_pct": 11.8491
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 4458600000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 249,
+          "prior_year_value": 3248247000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 243,
+          "yoy_change": 1210353000,
+          "yoy_pct": 37.2617
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 3663927000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 329,
+          "prior_year_value": 2546916000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 322,
+          "yoy_change": 1117011000,
+          "yoy_pct": 43.8574
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "11f61a8d0f275290fc0eef00c37d272df753a451990f1672be8414ef04214cfc",
+      "first_received_at_utc": "2026-12-01T15:25:35.451525+00:00",
+      "available_at_utc": "2026-12-01T15:25:35.558685+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001065280.json",
+          "received_at_utc": "2026-12-01T15:27:43.271660+00:00",
+          "sha256": "153d817eec1a67ea1a8fa9bdda6fc5dbf75a49bce17194ce71f6a2015a40dd17"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+          "received_at_utc": "2026-12-01T15:27:43.890084+00:00",
+          "sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61"
+        }
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "issuer": "NVIDIA CORP",
+      "cik": "0001045810",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001045810-26-000075",
+        "report_end": "2026-07-26",
+        "accepted_at_utc": "2026-08-26T20:36:00+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 96221000000,
+          "start": "2026-04-27",
+          "end": "2026-07-26",
+          "source_row_index": 279,
+          "prior_year_value": 46743000000,
+          "prior_start": "2025-04-28",
+          "prior_end": "2025-07-27",
+          "prior_source_row_index": 273,
+          "yoy_change": 49478000000,
+          "yoy_pct": 105.8511
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 63734000000,
+          "start": "2026-04-27",
+          "end": "2026-07-26",
+          "source_row_index": 224,
+          "prior_year_value": 28440000000,
+          "prior_start": "2025-04-28",
+          "prior_end": "2025-07-27",
+          "prior_source_row_index": 218,
+          "yoy_change": 35294000000,
+          "yoy_pct": 124.0999
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 59688000000,
+          "start": "2026-04-27",
+          "end": "2026-07-26",
+          "source_row_index": 313,
+          "prior_year_value": 26422000000,
+          "prior_start": "2025-04-28",
+          "prior_end": "2025-07-27",
+          "prior_source_row_index": 306,
+          "yoy_change": 33266000000,
+          "yoy_pct": 125.9027
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "8bdbe2a755adc62fcf738d5ad456015d5d5d0c22cb57cd9fb85d9c2ad8d001a2",
+      "first_received_at_utc": "2026-12-01T15:25:36.305824+00:00",
+      "available_at_utc": "2026-12-01T15:25:36.432664+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001045810.json",
+          "received_at_utc": "2026-12-01T15:27:44.296541+00:00",
+          "sha256": "7c07b0a81346ce337884f26d353cd752ad7db6b380e980f73f7c60297a51ad63"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
+          "received_at_utc": "2026-12-01T15:27:44.804813+00:00",
+          "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff"
+        }
+      }
+    },
+    {
+      "symbol": "ORCL",
+      "issuer": "ORACLE CORP",
+      "cik": "0001341439",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001193125-26-389274",
+        "report_end": "2026-08-31",
+        "accepted_at_utc": "2026-09-11T20:10:12+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 19345000000,
+          "start": "2026-06-01",
+          "end": "2026-08-31",
+          "source_row_index": 105,
+          "prior_year_value": 14926000000,
+          "prior_start": "2025-06-01",
+          "prior_end": "2025-08-31",
+          "prior_source_row_index": 99,
+          "yoy_change": 4419000000,
+          "yoy_pct": 29.6061
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 6728000000,
+          "start": "2026-06-01",
+          "end": "2026-08-31",
+          "source_row_index": 222,
+          "prior_year_value": 4277000000,
+          "prior_start": "2025-06-01",
+          "prior_end": "2025-08-31",
+          "prior_source_row_index": 216,
+          "yoy_change": 2451000000,
+          "yoy_pct": 57.3065
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 4760000000,
+          "start": "2026-06-01",
+          "end": "2026-08-31",
+          "source_row_index": 194,
+          "prior_year_value": 2927000000,
+          "prior_start": "2025-06-01",
+          "prior_end": "2025-08-31",
+          "prior_source_row_index": 187,
+          "yoy_change": 1833000000,
+          "yoy_pct": 62.6238
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "54f841581c3c65bcb2111ba0ffcdf8203bf9e04a287e3cf9cf1397128c739652",
+      "first_received_at_utc": "2026-12-01T15:25:37.623771+00:00",
+      "available_at_utc": "2026-12-01T15:25:37.743260+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001341439.json",
+          "received_at_utc": "2026-12-01T15:27:45.222551+00:00",
+          "sha256": "5f2cdc44ce03c0bca19017f3c666a638a8ae5a00e412207165eed04d01df7bce"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
+          "received_at_utc": "2026-12-01T15:27:45.712095+00:00",
+          "sha256": "fe93b258bc0ba8f3076ddebb5d8bb91c46deaa1f7b06d2ff2e3eaed85fee8a63"
+        }
+      }
+    },
+    {
+      "symbol": "PLTR",
+      "issuer": "Palantir Technologies Inc.",
+      "cik": "0001321655",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001321655-26-000048",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-11-02T23:00:39+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000048/pltr-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 2313411000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 77,
+          "prior_year_value": 1181092000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 71,
+          "yoy_change": 1132319000,
+          "yoy_pct": 95.8705
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 1084845000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 81,
+          "prior_year_value": 393256000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 75,
+          "yoy_change": 691589000,
+          "yoy_pct": 175.8623
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 1128012000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 86,
+          "prior_year_value": 475599000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 79,
+          "yoy_change": 652413000,
+          "yoy_pct": 137.1771
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "3e434cd3df572c558895ea17f3ce681da4b72af718a847143495576d0e4689ea",
+      "first_received_at_utc": "2026-12-01T15:25:38.479220+00:00",
+      "available_at_utc": "2026-12-01T15:25:38.526479+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001321655.json",
+          "received_at_utc": "2026-12-01T15:27:46.175396+00:00",
+          "sha256": "d630402d4337f55bd5529e0d0509441d4b0235655a635c51fb5ca2b09f038eb8"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001321655.json",
+          "received_at_utc": "2026-12-01T15:27:46.581731+00:00",
+          "sha256": "2065b0809667e777bd4d328054beef84f271da4ec2f29481765a63009f19f7f8"
+        }
+      }
+    },
+    {
+      "symbol": "SMCI",
+      "issuer": "Super Micro Computer, Inc.",
+      "cik": "0001375365",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001375365-26-000027",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-11-06T00:25:23+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000027/smci-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 19945832000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 121,
+          "prior_year_value": 5017790000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 115,
+          "yoy_change": 14928042000,
+          "yoy_pct": 297.5023
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 2064493000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 196,
+          "prior_year_value": 182256000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 190,
+          "yoy_change": 1882237000,
+          "yoy_pct": 1032.7435
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 1594205000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 252,
+          "prior_year_value": 168285000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 246,
+          "yoy_change": 1425920000,
+          "yoy_pct": 847.3245
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "42aab22e75236d3e19e5808f15b4ccefb37d291f91c39cf11ddb7ea237fa6393",
+      "first_received_at_utc": "2026-12-01T15:25:40.346833+00:00",
+      "available_at_utc": "2026-12-01T15:25:40.452553+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001375365.json",
+          "received_at_utc": "2026-12-01T15:27:47.003225+00:00",
+          "sha256": "5577ffab00f1327cec28b890e9072593e2e1d95e01d1ffc0bc5606ce8eba904f"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001375365.json",
+          "received_at_utc": "2026-12-01T15:27:47.520258+00:00",
+          "sha256": "604122b3f2f7cf4e7d1d0e1a8f0721d2127220622ac965226354af16ac593c7a"
+        }
+      }
+    },
+    {
+      "symbol": "SNDK",
+      "issuer": "Sandisk Corp",
+      "cik": "0002023554",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001628280-26-068601",
+        "report_end": "2026-10-02",
+        "accepted_at_utc": "2026-10-30T20:42:14+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 11031000000,
+          "start": "2026-07-04",
+          "end": "2026-10-02",
+          "source_row_index": 29,
+          "prior_year_value": 2308000000,
+          "prior_start": "2025-06-28",
+          "prior_end": "2025-10-03",
+          "prior_source_row_index": 23,
+          "yoy_change": 8723000000,
+          "yoy_pct": 377.9463
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 8780000000,
+          "start": "2026-07-04",
+          "end": "2026-10-02",
+          "source_row_index": 29,
+          "prior_year_value": 176000000,
+          "prior_start": "2025-06-28",
+          "prior_end": "2025-10-03",
+          "prior_source_row_index": 23,
+          "yoy_change": 8604000000,
+          "yoy_pct": 4888.6364
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 8101000000,
+          "start": "2026-07-04",
+          "end": "2026-10-02",
+          "source_row_index": 45,
+          "prior_year_value": 112000000,
+          "prior_start": "2025-06-28",
+          "prior_end": "2025-10-03",
+          "prior_source_row_index": 37,
+          "yoy_change": 7989000000,
+          "yoy_pct": 7133.0357
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "704f62c71df30af71e8da7b85cd07159a40708d80c975241dc9c78ccf31fa945",
+      "first_received_at_utc": "2026-12-01T15:25:41.061066+00:00",
+      "available_at_utc": "2026-12-01T15:25:41.082942+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0002023554.json",
+          "received_at_utc": "2026-12-01T15:27:47.921048+00:00",
+          "sha256": "3c01257b9d2791f0659114df67b65db09521a620e630903e1fb7dcbf6032c9e7"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002023554.json",
+          "received_at_utc": "2026-12-01T15:27:48.482075+00:00",
+          "sha256": "33374cf440b069e7563af577070e9cc66a43923f3e9b9fcf0dab800308435768"
+        }
+      }
+    },
+    {
+      "symbol": "TSLA",
+      "issuer": "Tesla, Inc.",
+      "cik": "0001318605",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001628280-26-066775",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-10-22T00:12:41+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066775/tsla-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 28046000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 285,
+          "prior_year_value": 28095000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 279,
+          "yoy_change": -49000000,
+          "yoy_pct": -0.1744
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 718000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 205,
+          "prior_year_value": 1624000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 199,
+          "yoy_change": -906000000,
+          "yoy_pct": -55.7882
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 787000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 293,
+          "prior_year_value": 1373000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 286,
+          "yoy_change": -586000000,
+          "yoy_pct": -42.6803
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "ae613749c3cff87faf9e7dfa67ae677753ad4a780f9ce8ea4fb5646a24f72601",
+      "first_received_at_utc": "2026-12-01T15:27:49.663144+00:00",
+      "available_at_utc": "2026-12-01T15:27:49.788129+00:00",
+      "observation_kind": "revised",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001318605.json",
+          "received_at_utc": "2026-12-01T15:27:48.877169+00:00",
+          "sha256": "53460bc0cd14afb1280e43073cab03dbfdc8612759ed8c646351aac53eb41656"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json",
+          "received_at_utc": "2026-12-01T15:27:49.663144+00:00",
+          "sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1"
+        }
+      }
+    },
+    {
+      "symbol": "TSM",
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "cik": "0001046179",
+      "filing": {
+        "form": "20-F",
+        "accession": "0001628280-26-025362",
+        "report_end": "2025-12-31",
+        "accepted_at_utc": "2026-04-16T10:05:49+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
+      },
+      "metrics": {},
+      "missing_metrics": [
+        "revenue",
+        "operating_income",
+        "net_income"
+      ],
+      "status": "no_matching_facts",
+      "consensus_surprise": null,
+      "version": "3bdf8848541c9e0823c89c6de57f9719d8c480e724f39877b7dd8e6567b08b62",
+      "first_received_at_utc": "2026-12-01T15:25:42.680531+00:00",
+      "available_at_utc": "2026-12-01T15:25:42.707844+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001046179.json",
+          "received_at_utc": "2026-12-01T15:27:50.125924+00:00",
+          "sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json",
+          "received_at_utc": "2026-12-01T15:27:50.674226+00:00",
+          "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a"
+        }
+      }
+    },
+    {
+      "symbol": "UBER",
+      "issuer": "Uber Technologies, Inc",
+      "cik": "0001543151",
+      "filing": {
+        "form": "10-Q",
+        "accession": "0001543151-26-000041",
+        "report_end": "2026-09-30",
+        "accepted_at_utc": "2026-11-04T21:07:19+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000041/uber-20260930.htm"
+      },
+      "metrics": {
+        "revenue": {
+          "tag": "Revenues",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 14766000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 112,
+          "prior_year_value": 13467000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 106,
+          "yoy_change": 1299000000,
+          "yoy_pct": 9.6458
+        },
+        "operating_income": {
+          "tag": "OperatingIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 1447000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 111,
+          "prior_year_value": 1113000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 105,
+          "yoy_change": 334000000,
+          "yoy_pct": 30.009
+        },
+        "net_income": {
+          "tag": "NetIncomeLoss",
+          "taxonomy": "us-gaap",
+          "unit": "USD",
+          "period_type": "quarter_length_duration",
+          "value": 512000000,
+          "start": "2026-07-01",
+          "end": "2026-09-30",
+          "source_row_index": 114,
+          "prior_year_value": 6626000000,
+          "prior_start": "2025-07-01",
+          "prior_end": "2025-09-30",
+          "prior_source_row_index": 107,
+          "yoy_change": -6114000000,
+          "yoy_pct": -92.2729
+        }
+      },
+      "missing_metrics": [],
+      "status": "available",
+      "consensus_surprise": null,
+      "version": "c4e5c275fd810fd60a487c1a37d4dae6f608869cdcd58dff39b11c5f32bd11c8",
+      "first_received_at_utc": "2026-12-01T15:25:43.449380+00:00",
+      "available_at_utc": "2026-12-01T15:25:43.517333+00:00",
+      "observation_kind": "initial_inventory",
+      "sources": {
+        "submissions": {
+          "url": "https://data.sec.gov/submissions/CIK0001543151.json",
+          "received_at_utc": "2026-12-01T15:27:51.021655+00:00",
+          "sha256": "d8eb2e1f46f09e7bec22b4a3f9b1430e3dff972438b207afc8a3e80ef6d872cf"
+        },
+        "companyfacts": {
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001543151.json",
+          "received_at_utc": "2026-12-01T15:27:51.479367+00:00",
+          "sha256": "0bab135a40ee6e9c564e1eab82b9951bce782bdaa4cb13eacdc091f251ed8529"
+        }
+      }
+    }
+  ],
+  "issuer_feeds": [
+    {
+      "symbol": "NVDA",
+      "status": "available",
+      "url": "https://nvidianews.nvidia.com/cats/press_release.xml",
+      "received_at_utc": "2026-12-01T15:27:51.938624+00:00",
+      "sha256": "9b1d46a74e1d494e495bb08c0bf4e4dee44f8e29194e799096da7b43d5ca71e5",
+      "count": 20
+    },
+    {
+      "symbol": "AMD",
+      "status": "available",
+      "url": "https://ir.amd.com/news-events/press-releases/rss",
+      "received_at_utc": "2026-12-01T15:27:52.043859+00:00",
+      "sha256": "99fb0b4feb026c5d1e83e019b8658d16ce8abe59b70e825926bbf07de8ce214f",
+      "count": 10
+    }
+  ],
+  "issuer_news": [
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-us-technology-leaders-make-agents-faster-and-safer",
+      "published_at_utc": "2026-12-01T10:00:00+00:00",
+      "version": "3c34c8c737151ffe1deaa7eda097f06fefd392e5301c5a774c900be86c3e3294",
+      "publisher_updated_at_utc": "2026-12-01T10:48:40+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.970689+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-expand-us-manufacturing-create-jobs-and-invest-in-american-workers",
+      "published_at_utc": "2026-12-01T10:00:00+00:00",
+      "version": "d42998432cb9beaf31c2766082daf6eef9b72f02f54bc09a5f9672bbb2b30836",
+      "publisher_updated_at_utc": "2026-12-01T10:23:28+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971235+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex",
+      "published_at_utc": "2026-12-01T10:00:00+00:00",
+      "version": "800936d391755449f2d66b015c0249a3f5f3dba187a93aeb1212d2eafb66abf5",
+      "publisher_updated_at_utc": "2026-12-01T10:08:47+00:00",
+      "event_type": "product_release",
+      "direction": 0,
+      "reason": "reported_issuer_action",
+      "classifier_eligible": true,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971267+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+      "published_at_utc": "2026-12-01T10:00:00+00:00",
+      "version": "72bb9c3a07a1e06a1fb3dfca965d1e7689aa13080666cbdbed57e09382412c4d",
+      "publisher_updated_at_utc": "2026-12-01T11:49:35+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971289+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-accelerates-us-leadership-with-infrastructure-across-energy-robotics-healthcare-and-quantum-research",
+      "published_at_utc": "2026-12-01T10:00:00+00:00",
+      "version": "8336dd2aab7548c52d9aa54d4f5e0dbbca47aaf2f1159dd55989649e12c0016f",
+      "publisher_updated_at_utc": "2026-12-01T15:11:20+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971669+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference",
+      "published_at_utc": "2026-12-01T10:00:00+00:00",
+      "version": "ab7eea1e3928c4119d682478b1caf3949f35b2672a4522fd4ad35d530a6fedac",
+      "publisher_updated_at_utc": "2026-12-01T10:04:34+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "ambiguous_or_external_subject",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971710+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+      "published_at_utc": "2026-11-30T17:00:00+00:00",
+      "version": "0a7c400972e7ac750e8a601fad8b87ec73f025da13e46b5860ac2a4f6b9080bc",
+      "publisher_updated_at_utc": "2026-11-30T18:27:51+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971735+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs",
+      "published_at_utc": "2026-11-30T14:00:00+00:00",
+      "version": "4b9a26b4331aac6aef76f690cf9b288d1d2fd7fbbfc5086d8e55b150c5fa9e4d",
+      "publisher_updated_at_utc": "2026-11-30T18:53:02+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971761+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+      "published_at_utc": "2026-11-23T13:55:00+00:00",
+      "version": "dcb17869433de538f82d4b2638df47806f6d9bf4ff076c40746bbf714f99e71b",
+      "publisher_updated_at_utc": "2026-11-23T14:09:03+00:00",
+      "event_type": "ceo_reinstatement",
+      "direction": 0,
+      "reason": "reported_issuer_action",
+      "classifier_eligible": true,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971783+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-upcoming-event-for-financial-community-6929322",
+      "published_at_utc": "2026-11-19T22:00:00+00:00",
+      "version": "873220c913ac5f632adb4d5d2afdab6e1f484f8646ec9e6663dbd6958a12773b",
+      "publisher_updated_at_utc": "2026-11-19T22:04:10+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971803+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout",
+      "published_at_utc": "2026-11-17T22:18:00+00:00",
+      "version": "cd7acc67ddf5fb64417272b8f75d84a64080ca5af6225f66fb35c1c03d3f5758",
+      "publisher_updated_at_utc": "2026-11-17T22:25:46+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971822+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "published_at_utc": "2026-11-17T21:20:00+00:00",
+      "version": "1302b86cdf5e02d744d5bca09ceb02156de23b818e5e89c88b60f359b4a5ad30",
+      "publisher_updated_at_utc": "2026-11-17T21:24:52+00:00",
+      "event_type": "financial_disclosure",
+      "direction": 0,
+      "reason": "no_verified_comparison",
+      "classifier_eligible": true,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.971840+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee",
+      "published_at_utc": "2026-11-17T10:00:00+00:00",
+      "version": "910371b99b9e89d5534f78a56477f58deeca55d5943bccfd80248e7a3dd4154a",
+      "publisher_updated_at_utc": "2026-11-17T18:53:20+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972172+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-introduces-nemotron-for-science-to-accelerate-discoveries-with-agents",
+      "published_at_utc": "2026-11-16T16:00:00+00:00",
+      "version": "532a1b591c83302cc40b415569a46c39674ffaa4418c76f71214bc7b40f3dfc1",
+      "publisher_updated_at_utc": "2026-12-01T06:11:27+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972213+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-expands-vera-cpu-platform-to-accelerate-scientific-discovery",
+      "published_at_utc": "2026-11-16T16:00:00+00:00",
+      "version": "72ced6c9d16272f7340c6e1a7c2897c49841ab17759893ff9c0c68910a469b55",
+      "publisher_updated_at_utc": "2026-12-01T06:24:03+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972236+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-collaboration-with-ibm-and-fermi-national-accelerator-laboratory-to-launch-quantum-classical-codesign-platform-plus-error-correction-breakthrough-to-advance-practical-quantum-computing",
+      "published_at_utc": "2026-11-16T16:00:00+00:00",
+      "version": "01e7fba58fc92af751dda19f0c33664a6f02de99afb237d13df2fa986cd6138c",
+      "publisher_updated_at_utc": "2026-11-16T16:15:21+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972255+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "published_at_utc": "2026-11-12T13:48:00+00:00",
+      "version": "2551f3d0d47d7ff612dcb0c195a9d1d2d441f5930ee03c74c4abb7700512c018",
+      "publisher_updated_at_utc": "2026-11-12T13:57:42+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972292+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/statement-from-the-independent-members-of-the-nvidia-board",
+      "published_at_utc": "2026-11-10T19:07:00+00:00",
+      "version": "2242c8de405556669c0f1721a60c91e92575dfe4d5f41d8a729d2742d1fed0ca",
+      "publisher_updated_at_utc": "2026-11-12T13:29:58+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "ambiguous_or_external_subject",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972312+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-rebellions-and-sk-telecom-announce-collaboration-to-advance-sovereign-ai-infrastructure-with-nvidia-nvlink-fusion",
+      "published_at_utc": "2026-11-09T05:00:00+00:00",
+      "version": "c6a8db1213634afd9f8d81a762d308e601614c7aa295ee40e2750b3b461c1842",
+      "publisher_updated_at_utc": "2026-11-09T05:08:13+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972330+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "NVDA",
+      "url": "https://nvidianews.nvidia.com/news/a-message-to-our-company",
+      "published_at_utc": "2026-11-08T21:02:00+00:00",
+      "version": "56150cac225f9628d21b8500b67c07a79ad321386f8b3106ba6aff790e483574",
+      "publisher_updated_at_utc": "2026-11-08T21:38:45+00:00",
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "issuer_not_in_headline",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.124605+00:00",
+      "available_at_utc": "2026-12-01T15:27:51.972348+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission",
+      "published_at_utc": "2026-11-16T19:00:00+00:00",
+      "version": "7e3f8713d8c6d1cffd7ae4c11b22b22e0fe21f88f3bb1e751ff3b887d670cf6f",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.048747+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1306/amd-completes-acquisition-of-world-labs",
+      "published_at_utc": "2026-11-16T14:05:00+00:00",
+      "version": "6fab6fc837ef29a1db97b71e7d6801b98774071684d8f9aff34ec59341381f8f",
+      "publisher_updated_at_utc": null,
+      "event_type": "completed_transaction",
+      "direction": 0,
+      "reason": "reported_issuer_action",
+      "classifier_eligible": true,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049151+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1305/amd-showcases-6th-gen-amd-epyc-processors-to-lead-next-era-of-ai-and-enterprise-computing",
+      "published_at_utc": "2026-11-10T17:00:00+00:00",
+      "version": "cef17182bb78f5cbf045eaf3981f4feaa9a6d25b84cbd0fee81567c980d23f36",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049180+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1304/amd-epyc-expands-its-leadership-at-the-foundation-of-ai",
+      "published_at_utc": "2026-11-09T13:00:00+00:00",
+      "version": "98b081c4baaacca53c2c145a6c08d2727b58c42489241dc72e51ab2f4ac661a7",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049200+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results",
+      "published_at_utc": "2026-11-03T21:15:00+00:00",
+      "version": "774d662248b6a999e56b860a3b51bce8638d1238eae0d4428e785b106ae5404b",
+      "publisher_updated_at_utc": null,
+      "event_type": "financial_disclosure",
+      "direction": 0,
+      "reason": "no_verified_comparison",
+      "classifier_eligible": true,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049285+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1302/amd-and-meta-advance-strategic-partnership-to-power-metas-superintelligence-infrastructure",
+      "published_at_utc": "2026-10-27T13:20:00+00:00",
+      "version": "3874778cc35c74aad598c424c0dc0ed198404e66491e401c6350d6c98bc75581",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "ambiguous_or_external_subject",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049307+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale",
+      "published_at_utc": "2026-10-12T13:00:00+00:00",
+      "version": "c6a2def25bed64655966d006aa529992a355e90191c633c032d6770b63182f23",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "ambiguous_or_external_subject",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049327+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1300/amd-to-report-fiscal-third-quarter-2026-financial-results",
+      "published_at_utc": "2026-10-06T20:15:00+00:00",
+      "version": "2926168bedecded0b472dfe038a8abb918e3acf3065121f0bcb61c83c6ce5bda",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049346+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1299/amd-to-acquire-world-labs-to-advance-the-future-of-ai-compute",
+      "published_at_utc": "2026-09-28T20:05:00+00:00",
+      "version": "7f98f2d6692e03c07405afd2abdc94ce627900522d6088917503889a8daa3696",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049364+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    },
+    {
+      "symbol": "AMD",
+      "url": "https://ir.amd.com/news-events/press-releases/detail/1298/amd-cisco-and-humain-expand-saudi-arabias-ai-infrastructure-as-amd-instinct-systems-go-live",
+      "published_at_utc": "2026-08-31T11:15:00+00:00",
+      "version": "c7b85ab6cbd932aa24f74216ef4a9068e9ebd42aae7e1edd8a3d558856111141",
+      "publisher_updated_at_utc": null,
+      "event_type": "unclassified",
+      "direction": 0,
+      "reason": "no_confirmed_issuer_action",
+      "classifier_eligible": false,
+      "consensus_surprise": null,
+      "first_received_at_utc": "2026-12-01T15:21:16.208539+00:00",
+      "available_at_utc": "2026-12-01T15:27:52.049382+00:00",
+      "observation_kind": "initial_inventory",
+      "classifier_version": "26228fef108bf3e77c244d17882fca78a344025fed041edd258102d20115deb7"
+    }
+  ],
+  "issuer_earnings": [
+    {
+      "symbol": "NVDA",
+      "status": "available",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "published_at_utc": "2026-11-17T21:20:00+00:00",
+      "source": {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+        "received_at_utc": "2026-12-01T15:27:52.158891+00:00",
+        "sha256": "7b6d449e2d8b9f772907a631e180cb1e12f3b963b039514b6b92c852691bbc10"
+      },
+      "version": "aad20c8f0ca2695a5ec1a9a1552995e7b98c7db7e037f33053e5ad2991fa1934",
+      "first_received_at_utc": "2026-12-01T15:25:44.087396+00:00",
+      "available_at_utc": "2026-12-01T15:25:44.230304+00:00",
+      "observation_kind": "initial_inventory",
+      "report_end": "2026-10-25",
+      "fiscal_quarter": "Q3 FY27",
+      "comparison_quarter": "Q3 FY26",
+      "accounting_basis": "GAAP",
+      "metrics": {
+        "revenue": {
+          "unit": "USD billions",
+          "value": 115.8,
+          "prior_year_value": 57.0,
+          "yoy_pct": 103.0,
+          "yoy_basis": "issuer_reported_from_unrounded_amounts"
+        },
+        "operating_income": {
+          "unit": "USD billions",
+          "value": 77.5,
+          "prior_year_value": 36.0,
+          "yoy_pct": 115.0,
+          "yoy_basis": "issuer_reported_from_unrounded_amounts"
+        },
+        "net_income": {
+          "unit": "USD billions",
+          "value": 65.3,
+          "prior_year_value": 31.9,
+          "yoy_pct": 105.0,
+          "yoy_basis": "issuer_reported_from_unrounded_amounts"
+        }
+      },
+      "consensus_surprise": null
+    }
+  ]
+}

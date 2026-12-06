@@ -1,0 +1,1809 @@
+{
+  "captured_at_utc": "2026-12-01T16:02:49.922429+00:00",
+  "coverage": {
+    "AAPL": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:28.937848+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:28.937848+00:00"
+    },
+    "AMD": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:29.796139+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:29.796139+00:00"
+    },
+    "AMZN": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:30.598694+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:30.598694+00:00"
+    },
+    "AVGO": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:31.489989+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:31.489989+00:00"
+    },
+    "BAC": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:32.326855+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:32.326855+00:00"
+    },
+    "COIN": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:33.550477+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:33.550477+00:00"
+    },
+    "CRM": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:34.388806+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:34.388806+00:00"
+    },
+    "GOOGL": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:35.279350+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:35.279350+00:00"
+    },
+    "HOOD": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:36.214513+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:36.214513+00:00"
+    },
+    "INTC": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:36.937075+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:36.937075+00:00"
+    },
+    "JPM": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:38.050532+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:38.050532+00:00"
+    },
+    "MARA": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:39.403996+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:39.403996+00:00"
+    },
+    "META": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:40.279090+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:40.279090+00:00"
+    },
+    "MSFT": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:41.058222+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:41.058222+00:00"
+    },
+    "MU": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:42.242045+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:42.242045+00:00"
+    },
+    "NFLX": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:43.271660+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:43.271660+00:00"
+    },
+    "NVDA": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:44.296541+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:44.296541+00:00"
+    },
+    "ORCL": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:45.222551+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:45.222551+00:00"
+    },
+    "PLTR": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:46.175396+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:46.175396+00:00"
+    },
+    "SMCI": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:47.003225+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:47.003225+00:00"
+    },
+    "SNDK": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:47.921048+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:47.921048+00:00"
+    },
+    "TSLA": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:48.877169+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:48.877169+00:00"
+    },
+    "TSM": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:50.125924+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:50.125924+00:00"
+    },
+    "UBER": {
+      "status": "available",
+      "last_poll_utc": "2026-12-01T15:27:51.021655+00:00",
+      "last_http_status": 200,
+      "last_verified_poll_utc": "2026-12-01T15:27:51.021655+00:00"
+    }
+  },
+  "lookback_days": 45,
+  "status": "available",
+  "policy": "sec_current_report_item_metadata_v1",
+  "events": [
+    {
+      "accession": "0001679788-26-000125",
+      "available_at_utc": "2026-12-01T16:01:04.830069+00:00",
+      "cik": "0001679788",
+      "direction": 0,
+      "event_type": "leadership_or_compensation",
+      "event_types": [
+        "leadership_or_compensation"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:24.385654+00:00",
+      "form": "8-K",
+      "headline": "COIN SEC 8-K: leadership or compensation",
+      "is_amendment": false,
+      "issuer": "Coinbase Global, Inc.",
+      "item_codes": [
+        "5.02"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-30T21:46:33+00:00",
+      "report_date": "2026-11-30",
+      "source_sha256": "e2644176d6925df60657d108b0aaf90b222a63bc76ebb7d3bed31103cc68e5b0",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001679788.json",
+      "symbol": "COIN",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000125/coin-20261130.htm",
+      "version": "533ae233caab9def21b5d120b50b5de3b680962ddaac6e66eb63a757ebf379fb"
+    },
+    {
+      "accession": "0000950142-26-003169",
+      "available_at_utc": "2026-12-01T16:01:04.923250+00:00",
+      "cik": "0001507605",
+      "direction": 0,
+      "event_type": "material_definitive_agreement",
+      "event_types": [
+        "material_definitive_agreement",
+        "asset_acquisition_or_disposition_completed",
+        "financial_obligation",
+        "regulation_fd_disclosure",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:30.958680+00:00",
+      "form": "8-K",
+      "headline": "MARA SEC 8-K: material definitive agreement, asset acquisition or disposition completed, financial obligation, regulation fd disclosure, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "MARA Holdings, Inc.",
+      "item_codes": [
+        "1.01",
+        "2.01",
+        "2.03",
+        "7.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-30T13:05:39+00:00",
+      "report_date": "2026-11-27",
+      "source_sha256": "f68160a1dd8aaa89d62d0e343714e43237a3d3dd43b6325d8f0f9421c7505fd7",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001507605.json",
+      "symbol": "MARA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_8k.htm",
+      "version": "d3436126bf185999414068ad277ae9a97afcb0de833eb2e2c148c82470a0a4fe"
+    },
+    {
+      "accession": "0001046179-26-000807",
+      "available_at_utc": "2026-12-01T16:01:05.018171+00:00",
+      "cik": "0001046179",
+      "direction": 0,
+      "event_type": "foreign_issuer_current_report",
+      "event_types": [
+        "foreign_issuer_current_report"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:42.331860+00:00",
+      "form": "6-K",
+      "headline": "TSM SEC 6-K: foreign issuer current report",
+      "is_amendment": false,
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "item_codes": [],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-25T11:11:07+00:00",
+      "report_date": "2026-11-25",
+      "source_sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "symbol": "TSM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000807/tsm-dividendadjustmentx202.htm",
+      "version": "8a59ed288b604904ae52605229ed885f280de4fdee537c782e8ed63133cd84ea"
+    },
+    {
+      "accession": "0001046179-26-000805",
+      "available_at_utc": "2026-12-01T16:01:05.018239+00:00",
+      "cik": "0001046179",
+      "direction": 0,
+      "event_type": "foreign_issuer_current_report",
+      "event_types": [
+        "foreign_issuer_current_report"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:42.331860+00:00",
+      "form": "6-K",
+      "headline": "TSM SEC 6-K: foreign issuer current report",
+      "is_amendment": false,
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "item_codes": [],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-25T11:02:34+00:00",
+      "report_date": "2026-10-31",
+      "source_sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "symbol": "TSM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000805/tsm-monthend6kx20261125.htm",
+      "version": "1984973a79e7824ddeb6116fe9396412f4fb3396a443080601750e9c13eb7a34"
+    },
+    {
+      "accession": "0001193125-26-475973",
+      "available_at_utc": "2026-12-01T16:01:04.840486+00:00",
+      "cik": "0001652044",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:26.247355+00:00",
+      "form": "8-K",
+      "headline": "GOOGL SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Alphabet Inc.",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-24T21:49:44+00:00",
+      "report_date": "2026-11-24",
+      "source_sha256": "5d1dd16e73ac0548c6237980a71cbe1f115ecc63ce745d76888584ecaa8f8a52",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "symbol": "GOOGL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm",
+      "version": "a093826b115911212db5be5d85b7b2ecbeb572142df1aba71f8087d000497fa2"
+    },
+    {
+      "accession": "0001628280-26-075541",
+      "available_at_utc": "2026-12-01T16:01:04.938640+00:00",
+      "cik": "0001326801",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:32.097641+00:00",
+      "form": "8-K",
+      "headline": "META SEC 8-K: other material event",
+      "is_amendment": false,
+      "issuer": "Meta Platforms, Inc.",
+      "item_codes": [
+        "8.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-23T21:54:12+00:00",
+      "report_date": "2026-11-18",
+      "source_sha256": "fc685a5e4a48b8a838580a41a4b3b2429d00a3906215be2f4694c91ff4927505",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "symbol": "META",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm",
+      "version": "cb988a78d3183ab2845bc0da247e2e13ff25b05c476fad5174f5b88d1e6cc14a"
+    },
+    {
+      "accession": "0001045810-26-000090",
+      "available_at_utc": "2026-12-01T16:01:04.965279+00:00",
+      "cik": "0001045810",
+      "direction": 0,
+      "event_type": "leadership_or_compensation",
+      "event_types": [
+        "leadership_or_compensation",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:35.849000+00:00",
+      "form": "8-K",
+      "headline": "NVDA SEC 8-K: leadership or compensation, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "NVIDIA CORP",
+      "item_codes": [
+        "5.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-23T13:57:54+00:00",
+      "report_date": "2026-11-22",
+      "source_sha256": "7c07b0a81346ce337884f26d353cd752ad7db6b380e980f73f7c60297a51ad63",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "symbol": "NVDA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+      "version": "f5e04843caa381d8144f53014f896d9333e2b18da16547b5aa912671551d3069"
+    },
+    {
+      "accession": "0000070858-26-000608",
+      "available_at_utc": "2026-12-01T16:01:04.825758+00:00",
+      "cik": "0000070858",
+      "direction": 0,
+      "event_type": "governance_or_fiscal_year_change",
+      "event_types": [
+        "governance_or_fiscal_year_change",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:22.794368+00:00",
+      "form": "8-K",
+      "headline": "BAC SEC 8-K: governance or fiscal year change, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "BANK OF AMERICA CORP /DE/",
+      "item_codes": [
+        "5.03",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-20T21:45:43+00:00",
+      "report_date": "2026-11-19",
+      "source_sha256": "e851c3f89b729d9aceb51b69a1b836e9b41dd6638790f3621f10940c1b398a3e",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000070858.json",
+      "symbol": "BAC",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000608/bac-20261119.htm",
+      "version": "978ab3d96562ed498f8374bdcc1e75f629619a3ab81eae4d845df1a8b4beb220"
+    },
+    {
+      "accession": "0001193125-26-470351",
+      "available_at_utc": "2026-12-01T16:01:04.972289+00:00",
+      "cik": "0001341439",
+      "direction": 0,
+      "event_type": "shareholder_vote",
+      "event_types": [
+        "shareholder_vote"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:36.934009+00:00",
+      "form": "8-K",
+      "headline": "ORCL SEC 8-K: shareholder vote",
+      "is_amendment": false,
+      "issuer": "ORACLE CORP",
+      "item_codes": [
+        "5.07"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-20T21:30:15+00:00",
+      "report_date": "2026-11-18",
+      "source_sha256": "5f2cdc44ce03c0bca19017f3c666a638a8ae5a00e412207165eed04d01df7bce",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001341439.json",
+      "symbol": "ORCL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526470351/orcl-20261118.htm",
+      "version": "6658d38623f82a05235fd6e1cbf52c1ac970d2b7b1c99fb61ffb7b7531063fbb"
+    },
+    {
+      "accession": "0000002488-26-000218",
+      "available_at_utc": "2026-12-01T16:01:04.774230+00:00",
+      "cik": "0000002488",
+      "direction": 0,
+      "event_type": "governance_or_fiscal_year_change",
+      "event_types": [
+        "governance_or_fiscal_year_change",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:19.692627+00:00",
+      "form": "8-K",
+      "headline": "AMD SEC 8-K: governance or fiscal year change, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "ADVANCED MICRO DEVICES INC",
+      "item_codes": [
+        "5.03",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-20T21:19:32+00:00",
+      "report_date": "2026-11-18",
+      "source_sha256": "cc6d9d458727b9f0d2a4927bf0fe5ed577593cb7c2694a4c03551b91963df5e4",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000002488.json",
+      "symbol": "AMD",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-20261118.htm",
+      "version": "8869b2d3d00afaa571aa9f33fcce5a5188a87c74c7eb2a6d6c3df5e5d96c4c83"
+    },
+    {
+      "accession": "0001628280-26-075127",
+      "available_at_utc": "2026-12-01T16:01:04.998448+00:00",
+      "cik": "0002023554",
+      "direction": 0,
+      "event_type": "governance_or_fiscal_year_change",
+      "event_types": [
+        "governance_or_fiscal_year_change",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:40.738128+00:00",
+      "form": "8-K",
+      "headline": "SNDK SEC 8-K: governance or fiscal year change, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Sandisk Corp",
+      "item_codes": [
+        "5.03",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-19T22:10:51+00:00",
+      "report_date": "2026-11-19",
+      "source_sha256": "3c01257b9d2791f0659114df67b65db09521a620e630903e1fb7dcbf6032c9e7",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0002023554.json",
+      "symbol": "SNDK",
+      "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026075127/sndk-20261119.htm",
+      "version": "1ff8e756f3ff78f7ca73a74f98b76da1ce6e769ee50038eddc09528083b37b3c"
+    },
+    {
+      "accession": "0001628280-26-074848",
+      "available_at_utc": "2026-12-01T16:01:04.998546+00:00",
+      "cik": "0002023554",
+      "direction": 0,
+      "event_type": "shareholder_vote",
+      "event_types": [
+        "shareholder_vote"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:40.738128+00:00",
+      "form": "8-K",
+      "headline": "SNDK SEC 8-K: shareholder vote",
+      "is_amendment": false,
+      "issuer": "Sandisk Corp",
+      "item_codes": [
+        "5.07"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-18T21:39:32+00:00",
+      "report_date": "2026-11-17",
+      "source_sha256": "3c01257b9d2791f0659114df67b65db09521a620e630903e1fb7dcbf6032c9e7",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0002023554.json",
+      "symbol": "SNDK",
+      "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026074848/sndk-20261117.htm",
+      "version": "46920adab54f97eafb835f6284327cd04afa26f3a63559ffa6bbff12acd1f35a"
+    },
+    {
+      "accession": "0000950142-26-003100",
+      "available_at_utc": "2026-12-01T16:01:04.923336+00:00",
+      "cik": "0001507605",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:30.958680+00:00",
+      "form": "8-K",
+      "headline": "MARA SEC 8-K: other material event",
+      "is_amendment": false,
+      "issuer": "MARA Holdings, Inc.",
+      "item_codes": [
+        "8.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-17T21:21:32+00:00",
+      "report_date": "2026-11-17",
+      "source_sha256": "f68160a1dd8aaa89d62d0e343714e43237a3d3dd43b6325d8f0f9421c7505fd7",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001507605.json",
+      "symbol": "MARA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003100/eh260856708_8k.htm",
+      "version": "5fa3c1361742cf73c4e0eacdea8cb5744d9f54df1655b8eb16df04be164a617e"
+    },
+    {
+      "accession": "0001045810-26-000088",
+      "available_at_utc": "2026-12-01T16:01:04.965341+00:00",
+      "cik": "0001045810",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:35.849000+00:00",
+      "form": "8-K",
+      "headline": "NVDA SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "NVIDIA CORP",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-17T21:20:51+00:00",
+      "report_date": "2026-11-17",
+      "source_sha256": "7c07b0a81346ce337884f26d353cd752ad7db6b380e980f73f7c60297a51ad63",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "symbol": "NVDA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm",
+      "version": "4122e03a752dbf6f6b4f046200f11af039b490ad5e997ff735991b87bc98d05a"
+    },
+    {
+      "accession": "0000019617-26-000407",
+      "available_at_utc": "2026-12-01T16:01:04.915740+00:00",
+      "cik": "0000019617",
+      "direction": 0,
+      "event_type": "leadership_or_compensation",
+      "event_types": [
+        "leadership_or_compensation"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:29.409944+00:00",
+      "form": "8-K",
+      "headline": "JPM SEC 8-K: leadership or compensation",
+      "is_amendment": false,
+      "issuer": "JPMORGAN CHASE & CO",
+      "item_codes": [
+        "5.02"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-17T13:00:28+00:00",
+      "report_date": "2026-11-17",
+      "source_sha256": "9a8e943353bae1eb2e26060ab78665a311d2893782eedc0390d51e31197388e9",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000019617.json",
+      "symbol": "JPM",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm",
+      "version": "6e9b04e2b588b1d0f2d2a097284dd311f9a3d1ff8a39944caf8364d10e210dbd"
+    },
+    {
+      "accession": "0001193125-26-462340",
+      "available_at_utc": "2026-12-01T16:01:04.774290+00:00",
+      "cik": "0000002488",
+      "direction": 0,
+      "event_type": "unregistered_equity_sale",
+      "event_types": [
+        "unregistered_equity_sale"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:19.692627+00:00",
+      "form": "8-K/A",
+      "headline": "AMD SEC 8-K/A: unregistered equity sale",
+      "is_amendment": true,
+      "issuer": "ADVANCED MICRO DEVICES INC",
+      "item_codes": [
+        "3.02"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-16T14:12:55+00:00",
+      "report_date": "2026-09-26",
+      "source_sha256": "cc6d9d458727b9f0d2a4927bf0fe5ed577593cb7c2694a4c03551b91963df5e4",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000002488.json",
+      "symbol": "AMD",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526462340/d105780d8ka.htm",
+      "version": "a29a584c6f544f7174038ad0f39df7098d447528bf655ae1c4e6016ebce87957"
+    },
+    {
+      "accession": "0000950142-26-003046",
+      "available_at_utc": "2026-12-01T16:01:04.923392+00:00",
+      "cik": "0001507605",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:30.958680+00:00",
+      "form": "8-K",
+      "headline": "MARA SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "MARA Holdings, Inc.",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-16T12:43:07+00:00",
+      "report_date": "2026-11-16",
+      "source_sha256": "f68160a1dd8aaa89d62d0e343714e43237a3d3dd43b6325d8f0f9421c7505fd7",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001507605.json",
+      "symbol": "MARA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1507605/000095014226003046/eh260855638_8k.htm",
+      "version": "741cef94c33aedbf4c9d34d671738ed4d1356b1895b909b617a12a5cc5f018e8"
+    },
+    {
+      "accession": "0001046179-26-000801",
+      "available_at_utc": "2026-12-01T16:01:05.018285+00:00",
+      "cik": "0001046179",
+      "direction": 0,
+      "event_type": "foreign_issuer_current_report",
+      "event_types": [
+        "foreign_issuer_current_report"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:42.331860+00:00",
+      "form": "6-K",
+      "headline": "TSM SEC 6-K: foreign issuer current report",
+      "is_amendment": false,
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "item_codes": [],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-13T11:02:30+00:00",
+      "report_date": "2026-09-30",
+      "source_sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "symbol": "TSM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000801/tsm-fsx20261113x6k.htm",
+      "version": "378600bec7a2618dba78f3aa7f4272b4fde27ba00028743e7134d53044584bbe"
+    },
+    {
+      "accession": "0001193125-26-458525",
+      "available_at_utc": "2026-12-01T16:01:04.938703+00:00",
+      "cik": "0001326801",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:32.097641+00:00",
+      "form": "8-K",
+      "headline": "META SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Meta Platforms, Inc.",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-12T21:27:49+00:00",
+      "report_date": "2026-11-12",
+      "source_sha256": "fc685a5e4a48b8a838580a41a4b3b2429d00a3906215be2f4694c91ff4927505",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "symbol": "META",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526458525/d177728d8k.htm",
+      "version": "6bbe86925490d2519063ac7de5966df94f452c334e2af6b117406d3460cd1c54"
+    },
+    {
+      "accession": "0001045810-26-000082",
+      "available_at_utc": "2026-12-01T16:01:04.965393+00:00",
+      "cik": "0001045810",
+      "direction": 0,
+      "event_type": "leadership_or_compensation",
+      "event_types": [
+        "leadership_or_compensation",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:35.849000+00:00",
+      "form": "8-K",
+      "headline": "NVDA SEC 8-K: leadership or compensation, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "NVIDIA CORP",
+      "item_codes": [
+        "5.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-12T13:52:41+00:00",
+      "report_date": "2026-11-11",
+      "source_sha256": "7c07b0a81346ce337884f26d353cd752ad7db6b380e980f73f7c60297a51ad63",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001045810.json",
+      "symbol": "NVDA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+      "version": "4d5e415e0e7b2a98429df500284389e820eadf9bee44b44370a79ea047c43d21"
+    },
+    {
+      "accession": "0001046179-26-000800",
+      "available_at_utc": "2026-12-01T16:01:05.018373+00:00",
+      "cik": "0001046179",
+      "direction": 0,
+      "event_type": "foreign_issuer_current_report",
+      "event_types": [
+        "foreign_issuer_current_report"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:42.331860+00:00",
+      "form": "6-K",
+      "headline": "TSM SEC 6-K: foreign issuer current report",
+      "is_amendment": false,
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "item_codes": [],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-12T13:03:05+00:00",
+      "report_date": "2026-11-12",
+      "source_sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "symbol": "TSM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000800/a20261112statementregardin.htm",
+      "version": "34358b938ab6905d365990f99fe9e98e4b93a2ff861ab8049e4aac8df36fe92d"
+    },
+    {
+      "accession": "0001046179-26-000797",
+      "available_at_utc": "2026-12-01T16:01:05.018417+00:00",
+      "cik": "0001046179",
+      "direction": 0,
+      "event_type": "foreign_issuer_current_report",
+      "event_types": [
+        "foreign_issuer_current_report"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:42.331860+00:00",
+      "form": "6-K",
+      "headline": "TSM SEC 6-K: foreign issuer current report",
+      "is_amendment": false,
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "item_codes": [],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-10T13:41:38+00:00",
+      "report_date": "2026-11-10",
+      "source_sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "symbol": "TSM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000797/tsm-boardx202611xx.htm",
+      "version": "bbf71c624e967c4b69ae4c618f689044d47af50b66c4716b3ae9d67e2e29426a"
+    },
+    {
+      "accession": "0001046179-26-000796",
+      "available_at_utc": "2026-12-01T16:01:05.018457+00:00",
+      "cik": "0001046179",
+      "direction": 0,
+      "event_type": "foreign_issuer_current_report",
+      "event_types": [
+        "foreign_issuer_current_report"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:42.331860+00:00",
+      "form": "6-K",
+      "headline": "TSM SEC 6-K: foreign issuer current report",
+      "is_amendment": false,
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "item_codes": [],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-10T12:01:33+00:00",
+      "report_date": "2026-10-31",
+      "source_sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "symbol": "TSM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000796/tsm-revenue20261110.htm",
+      "version": "6fff3d6e77bf9890427f6998b74bb325c4b787c7e5081ffb7e7e00217644391f"
+    },
+    {
+      "accession": "0001140361-26-042798",
+      "available_at_utc": "2026-12-01T16:01:04.764923+00:00",
+      "cik": "0000320193",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:18.628535+00:00",
+      "form": "8-K",
+      "headline": "AAPL SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Apple Inc.",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-09T21:30:40+00:00",
+      "report_date": "2026-11-05",
+      "source_sha256": "a599a55f39ee0b4162c5635a9910e3a8926f6d5da1e11f509345a43911b741c3",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "symbol": "AAPL",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/ef20085077_8k.htm",
+      "version": "61b76512f3a6951b524bcb3dd79c290fc6581431d83f3e80b3e49d6efb97a550"
+    },
+    {
+      "accession": "0001507605-26-000026",
+      "available_at_utc": "2026-12-01T16:01:04.923439+00:00",
+      "cik": "0001507605",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:30.958680+00:00",
+      "form": "8-K",
+      "headline": "MARA SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "MARA Holdings, Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-09T21:05:10+00:00",
+      "report_date": "2026-11-09",
+      "source_sha256": "f68160a1dd8aaa89d62d0e343714e43237a3d3dd43b6325d8f0f9421c7505fd7",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001507605.json",
+      "symbol": "MARA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1507605/000150760526000026/mara-20261109.htm",
+      "version": "075e6254864d7ccd2d2940ca87df5508c86cabbb6a4e7cc61dec980744815b22"
+    },
+    {
+      "accession": "0001193125-26-450074",
+      "available_at_utc": "2026-12-01T16:01:04.938755+00:00",
+      "cik": "0001326801",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:32.097641+00:00",
+      "form": "8-K",
+      "headline": "META SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Meta Platforms, Inc.",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-05T21:58:46+00:00",
+      "report_date": "2026-11-03",
+      "source_sha256": "fc685a5e4a48b8a838580a41a4b3b2429d00a3906215be2f4694c91ff4927505",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "symbol": "META",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526450074/d166273d8k.htm",
+      "version": "018ea4819c960a676fb747bc6ee9c6efafdd21610e4bca4fa29aa668107c3ab0"
+    },
+    {
+      "accession": "0001104659-26-123389",
+      "available_at_utc": "2026-12-01T16:01:04.950425+00:00",
+      "cik": "0000723125",
+      "direction": 0,
+      "event_type": "leadership_or_compensation",
+      "event_types": [
+        "leadership_or_compensation",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:33.987781+00:00",
+      "form": "8-K",
+      "headline": "MU SEC 8-K: leadership or compensation, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "MICRON TECHNOLOGY INC",
+      "item_codes": [
+        "5.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-05T21:33:48+00:00",
+      "report_date": "2026-11-02",
+      "source_sha256": "1f6f9cb8d5690ab5ccd56bd2cb9fc5d519bafd8f08c6f09c7136ab0e40ab6323",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000723125.json",
+      "symbol": "MU",
+      "url": "https://www.sec.gov/Archives/edgar/data/723125/000110465926123389/tm2629062d1_8k.htm",
+      "version": "468424a7fadb5aab510d66c4dae41d766e3b908c4c645afa58bbaf1e7607c3c7"
+    },
+    {
+      "accession": "0001193125-26-449835",
+      "available_at_utc": "2026-12-01T16:01:04.840555+00:00",
+      "cik": "0001652044",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:26.247355+00:00",
+      "form": "8-K",
+      "headline": "GOOGL SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Alphabet Inc.",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-05T21:10:44+00:00",
+      "report_date": "2026-11-05",
+      "source_sha256": "5d1dd16e73ac0548c6237980a71cbe1f115ecc63ce745d76888584ecaa8f8a52",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "symbol": "GOOGL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526449835/d174184d8k.htm",
+      "version": "068bba0a3b110573b4d6ed927d91cc42601423fab756f63930e7df96bc8bed05"
+    },
+    {
+      "accession": "0001193125-26-448357",
+      "available_at_utc": "2026-12-01T16:01:04.943120+00:00",
+      "cik": "0000789019",
+      "direction": 0,
+      "event_type": "leadership_or_compensation",
+      "event_types": [
+        "leadership_or_compensation"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:33.051414+00:00",
+      "form": "8-K",
+      "headline": "MSFT SEC 8-K: leadership or compensation",
+      "is_amendment": false,
+      "issuer": "MICROSOFT CORP",
+      "item_codes": [
+        "5.02"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-05T11:01:52+00:00",
+      "report_date": "2026-11-04",
+      "source_sha256": "562abb0a5e834bd4c5510e4cc2e130c5d9cf8b1c076328804f7588c6a03f2963",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "symbol": "MSFT",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/d177209d8k.htm",
+      "version": "fc2487e53f986416766779b9fb6ddcdb1236fda25aa1913dcd766cb05491ee6a"
+    },
+    {
+      "accession": "0001193125-26-447507",
+      "available_at_utc": "2026-12-01T16:01:04.972351+00:00",
+      "cik": "0001341439",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:36.934009+00:00",
+      "form": "8-K",
+      "headline": "ORCL SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "ORACLE CORP",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-04T21:49:48+00:00",
+      "report_date": "2026-11-02",
+      "source_sha256": "5f2cdc44ce03c0bca19017f3c666a638a8ae5a00e412207165eed04d01df7bce",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001341439.json",
+      "symbol": "ORCL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526447507/d131790d8k.htm",
+      "version": "cfa31488e4e37e30b821664e4075c13fce569e0750dd01e51a6ff4bd605a211e"
+    },
+    {
+      "accession": "0001193125-26-447173",
+      "available_at_utc": "2026-12-01T16:01:04.943210+00:00",
+      "cik": "0000789019",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:33.051414+00:00",
+      "form": "8-K",
+      "headline": "MSFT SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "MICROSOFT CORP",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-04T21:01:27+00:00",
+      "report_date": "2026-10-29",
+      "source_sha256": "562abb0a5e834bd4c5510e4cc2e130c5d9cf8b1c076328804f7588c6a03f2963",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "symbol": "MSFT",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/d178557d8k.htm",
+      "version": "9555a4e5c75352b2f1fb9a2b6805795ff4fd91daac044a88606105508e2b6303"
+    },
+    {
+      "accession": "0001543151-26-000039",
+      "available_at_utc": "2026-12-01T16:01:05.055480+00:00",
+      "cik": "0001543151",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "leadership_or_compensation",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:43.072030+00:00",
+      "form": "8-K",
+      "headline": "UBER SEC 8-K: earnings or financial condition, leadership or compensation, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Uber Technologies, Inc",
+      "item_codes": [
+        "2.02",
+        "5.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-04T11:55:39+00:00",
+      "report_date": "2026-11-04",
+      "source_sha256": "d8eb2e1f46f09e7bec22b4a3f9b1430e3dff972438b207afc8a3e80ef6d872cf",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001543151.json",
+      "symbol": "UBER",
+      "url": "https://www.sec.gov/Archives/edgar/data/1543151/000154315126000039/uber-20261104.htm",
+      "version": "6f192c5e6f61b27404692a15f889c2034aba7b6a24cb245c0734ed3f556a2f2b"
+    },
+    {
+      "accession": "0001375365-26-000026",
+      "available_at_utc": "2026-12-01T16:01:04.987960+00:00",
+      "cik": "0001375365",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:38.838491+00:00",
+      "form": "8-K",
+      "headline": "SMCI SEC 8-K: earnings or financial condition, other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Super Micro Computer, Inc.",
+      "item_codes": [
+        "2.02",
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-03T21:31:04+00:00",
+      "report_date": "2026-11-03",
+      "source_sha256": "5577ffab00f1327cec28b890e9072593e2e1d95e01d1ffc0bc5606ce8eba904f",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001375365.json",
+      "symbol": "SMCI",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/smci-20261103.htm",
+      "version": "4dd0ee36730e1cac3722ff187215a0d9af07d94626fd084eee0061857011a5f7"
+    },
+    {
+      "accession": "0000002488-26-000188",
+      "available_at_utc": "2026-12-01T16:01:04.774340+00:00",
+      "cik": "0000002488",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "regulation_fd_disclosure",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:19.692627+00:00",
+      "form": "8-K",
+      "headline": "AMD SEC 8-K: earnings or financial condition, regulation fd disclosure, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "ADVANCED MICRO DEVICES INC",
+      "item_codes": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-03T21:16:27+00:00",
+      "report_date": "2026-11-03",
+      "source_sha256": "cc6d9d458727b9f0d2a4927bf0fe5ed577593cb7c2694a4c03551b91963df5e4",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000002488.json",
+      "symbol": "AMD",
+      "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/amd-20261103.htm",
+      "version": "51628f72b649f7cbd3871c250972a01807733a8b5b48098f30a42133aedc0301"
+    },
+    {
+      "accession": "0000320193-26-000024",
+      "available_at_utc": "2026-12-01T16:01:04.765296+00:00",
+      "cik": "0000320193",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:18.628535+00:00",
+      "form": "8-K",
+      "headline": "AAPL SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Apple Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-02T21:30:23+00:00",
+      "report_date": "2026-11-02",
+      "source_sha256": "a599a55f39ee0b4162c5635a9910e3a8926f6d5da1e11f509345a43911b741c3",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "symbol": "AAPL",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/aapl-20261102.htm",
+      "version": "3f329ec24a4cdb9341c7105f39a3faf26ac6e24365d16430669672505bce5996"
+    },
+    {
+      "accession": "0001321655-26-000045",
+      "available_at_utc": "2026-12-01T16:01:04.981349+00:00",
+      "cik": "0001321655",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "regulation_fd_disclosure",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:38.084794+00:00",
+      "form": "8-K",
+      "headline": "PLTR SEC 8-K: earnings or financial condition, regulation fd disclosure, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Palantir Technologies Inc.",
+      "item_codes": [
+        "2.02",
+        "7.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-11-02T21:06:48+00:00",
+      "report_date": "2026-11-02",
+      "source_sha256": "d630402d4337f55bd5529e0d0509441d4b0235655a635c51fb5ca2b09f038eb8",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001321655.json",
+      "symbol": "PLTR",
+      "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000045/pltr-20261102.htm",
+      "version": "29c17e15994380644ddb00cd91f20a5b84e59c45f97c5e9a37971d2ea6fe0b36"
+    },
+    {
+      "accession": "0001193125-26-438017",
+      "available_at_utc": "2026-12-01T16:01:04.938802+00:00",
+      "cik": "0001326801",
+      "direction": 0,
+      "event_type": "material_definitive_agreement",
+      "event_types": [
+        "material_definitive_agreement",
+        "security_holder_rights_change",
+        "governance_or_fiscal_year_change",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:32.097641+00:00",
+      "form": "8-K",
+      "headline": "META SEC 8-K: material definitive agreement, security holder rights change, governance or fiscal year change, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Meta Platforms, Inc.",
+      "item_codes": [
+        "1.01",
+        "3.03",
+        "5.03",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-29T21:08:00+00:00",
+      "report_date": "2026-10-26",
+      "source_sha256": "fc685a5e4a48b8a838580a41a4b3b2429d00a3906215be2f4694c91ff4927505",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "symbol": "META",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000119312526438017/d183592d8k.htm",
+      "version": "1e7f148ed9cfe176488348b4561c8f032ed7ecfe872b88a452e7df0f3e3cf8cb"
+    },
+    {
+      "accession": "0001628280-26-068243",
+      "available_at_utc": "2026-12-01T16:01:04.998596+00:00",
+      "cik": "0002023554",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:40.738128+00:00",
+      "form": "8-K",
+      "headline": "SNDK SEC 8-K: earnings or financial condition, other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Sandisk Corp",
+      "item_codes": [
+        "2.02",
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-29T20:13:53+00:00",
+      "report_date": "2026-10-29",
+      "source_sha256": "3c01257b9d2791f0659114df67b65db09521a620e630903e1fb7dcbf6032c9e7",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0002023554.json",
+      "symbol": "SNDK",
+      "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndk-20261029.htm",
+      "version": "b2486fdd1bd63c1515744391c315f20408de9753139b3431f2ee439ebd611a48"
+    },
+    {
+      "accession": "0001679788-26-000121",
+      "available_at_utc": "2026-12-01T16:01:04.830130+00:00",
+      "cik": "0001679788",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:24.385654+00:00",
+      "form": "8-K",
+      "headline": "COIN SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Coinbase Global, Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-29T20:09:03+00:00",
+      "report_date": "2026-10-29",
+      "source_sha256": "e2644176d6925df60657d108b0aaf90b222a63bc76ebb7d3bed31103cc68e5b0",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001679788.json",
+      "symbol": "COIN",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000121/coin-20261029.htm",
+      "version": "6700ee180a28ff754a8422ccd65db9b225121e04ee99d904184ef1111a62a25d"
+    },
+    {
+      "accession": "0000050863-26-000188",
+      "available_at_utc": "2026-12-01T16:01:04.851898+00:00",
+      "cik": "0000050863",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:28.174937+00:00",
+      "form": "8-K",
+      "headline": "INTC SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "INTEL CORP",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-29T20:08:53+00:00",
+      "report_date": "2026-10-29",
+      "source_sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000050863.json",
+      "symbol": "INTC",
+      "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000188/intc-20261029.htm",
+      "version": "a99c5938c0211dc7d96d2d742f0c68df2d28ad6e5100dd9a1025e29610cb3bfa"
+    },
+    {
+      "accession": "0001018724-26-000038",
+      "available_at_utc": "2026-12-01T16:01:04.783468+00:00",
+      "cik": "0001018724",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:20.752895+00:00",
+      "form": "8-K",
+      "headline": "AMZN SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "AMAZON COM INC",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-29T20:05:27+00:00",
+      "report_date": "2026-10-29",
+      "source_sha256": "4a8fbddc2ba1e16e8b198eceaae63778156b13739d1490d9060190c54d62889a",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001018724.json",
+      "symbol": "AMZN",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20261029.htm",
+      "version": "6357f34713ed6ccb879ad73bec9e55d2b01fd1f7ea6d5106742ba67dc96fdf63"
+    },
+    {
+      "accession": "0001193125-26-436149",
+      "available_at_utc": "2026-12-01T16:01:04.943262+00:00",
+      "cik": "0000789019",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:33.051414+00:00",
+      "form": "8-K",
+      "headline": "MSFT SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "MICROSOFT CORP",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-28T20:11:03+00:00",
+      "report_date": "2026-10-28",
+      "source_sha256": "562abb0a5e834bd4c5510e4cc2e130c5d9cf8b1c076328804f7588c6a03f2963",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "symbol": "MSFT",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/msft-20261028.htm",
+      "version": "0ad697af4f903b1c7122c3282a26049a3b3f9053e559a5b4d68017b79c34203a"
+    },
+    {
+      "accession": "0001193125-26-436122",
+      "available_at_utc": "2026-12-01T16:01:04.943305+00:00",
+      "cik": "0000789019",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:33.051414+00:00",
+      "form": "8-K",
+      "headline": "MSFT SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "MICROSOFT CORP",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-28T20:04:44+00:00",
+      "report_date": "2026-10-28",
+      "source_sha256": "562abb0a5e834bd4c5510e4cc2e130c5d9cf8b1c076328804f7588c6a03f2963",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000789019.json",
+      "symbol": "MSFT",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm",
+      "version": "9a1bc57784d895e936bccbe62fa8d1d0f48116365ceb6224d7cbf266d97fb47a"
+    },
+    {
+      "accession": "0001652044-26-000080",
+      "available_at_utc": "2026-12-01T16:01:04.840604+00:00",
+      "cik": "0001652044",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:26.247355+00:00",
+      "form": "8-K",
+      "headline": "GOOGL SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Alphabet Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-28T20:01:33+00:00",
+      "report_date": "2026-10-28",
+      "source_sha256": "5d1dd16e73ac0548c6237980a71cbe1f115ecc63ce745d76888584ecaa8f8a52",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001652044.json",
+      "symbol": "GOOGL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/goog-20261028.htm",
+      "version": "0bd10ef2b0d2919b2cd284b371d103a619aaf304c049a53c55ad968d71fe3563"
+    },
+    {
+      "accession": "0001193125-26-435853",
+      "available_at_utc": "2026-12-01T16:01:04.972434+00:00",
+      "cik": "0001341439",
+      "direction": 0,
+      "event_type": "regulation_fd_disclosure",
+      "event_types": [
+        "regulation_fd_disclosure",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:36.934009+00:00",
+      "form": "8-K",
+      "headline": "ORCL SEC 8-K: regulation fd disclosure, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "ORACLE CORP",
+      "item_codes": [
+        "7.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-28T18:24:44+00:00",
+      "report_date": "2026-10-28",
+      "source_sha256": "5f2cdc44ce03c0bca19017f3c666a638a8ae5a00e412207165eed04d01df7bce",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001341439.json",
+      "symbol": "ORCL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526435853/d75538d8k.htm",
+      "version": "c0c28430222a3eee774cfbbc3051b5d3a18f0920145e45905e0eaef7c1f1e6fd"
+    },
+    {
+      "accession": "0001783879-26-000170",
+      "available_at_utc": "2026-12-01T16:01:04.845583+00:00",
+      "cik": "0001783879",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:27.247175+00:00",
+      "form": "8-K/A",
+      "headline": "HOOD SEC 8-K/A: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": true,
+      "issuer": "Robinhood Markets, Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-28T00:46:28+00:00",
+      "report_date": "2026-10-27",
+      "source_sha256": "f0d70440050f238b6705cf0c52cd7b83c4885e8c7600caedfd3dc4c44cb78c63",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001783879.json",
+      "symbol": "HOOD",
+      "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000170/hood-20261027.htm",
+      "version": "7ddaffbe6c68cacfd26123c8c6e164b5e95a3b0037596e028b31a202fa79e9d2"
+    },
+    {
+      "accession": "0001193125-26-434271",
+      "available_at_utc": "2026-12-01T16:01:04.793133+00:00",
+      "cik": "0001730168",
+      "direction": 0,
+      "event_type": "financial_obligation",
+      "event_types": [
+        "financial_obligation"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:21.831117+00:00",
+      "form": "8-K",
+      "headline": "AVGO SEC 8-K: financial obligation",
+      "is_amendment": false,
+      "issuer": "Broadcom Inc.",
+      "item_codes": [
+        "2.03"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-27T20:23:36+00:00",
+      "report_date": "2026-10-26",
+      "source_sha256": "41ec85346d2b5ffbd8358ab2d3ef9400598660be94281edacf784da984097866",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001730168.json",
+      "symbol": "AVGO",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm",
+      "version": "5bd2ebbe9697d6154159cfddb5aecec07264dd221dbc4b0446f0832c45b8eafa"
+    },
+    {
+      "accession": "0001783879-26-000164",
+      "available_at_utc": "2026-12-01T16:01:04.845642+00:00",
+      "cik": "0001783879",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:27.247175+00:00",
+      "form": "8-K",
+      "headline": "HOOD SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Robinhood Markets, Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-27T20:06:05+00:00",
+      "report_date": "2026-10-27",
+      "source_sha256": "f0d70440050f238b6705cf0c52cd7b83c4885e8c7600caedfd3dc4c44cb78c63",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001783879.json",
+      "symbol": "HOOD",
+      "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000164/hood-20261027.htm",
+      "version": "ee55bbde4ff6e6e2f4f0bb7d2852fdbc21242f99a595006c432306dfc8b64229"
+    },
+    {
+      "accession": "0001193125-26-430566",
+      "available_at_utc": "2026-12-01T16:01:04.825841+00:00",
+      "cik": "0000070858",
+      "direction": 0,
+      "event_type": "security_holder_rights_change",
+      "event_types": [
+        "security_holder_rights_change",
+        "governance_or_fiscal_year_change",
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:22.794368+00:00",
+      "form": "8-K",
+      "headline": "BAC SEC 8-K: security holder rights change, governance or fiscal year change, other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "BANK OF AMERICA CORP /DE/",
+      "item_codes": [
+        "3.03",
+        "5.03",
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-23T20:41:47+00:00",
+      "report_date": "2026-10-23",
+      "source_sha256": "e851c3f89b729d9aceb51b69a1b836e9b41dd6638790f3621f10940c1b398a3e",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000070858.json",
+      "symbol": "BAC",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000119312526430566/d176604d8k.htm",
+      "version": "2d6328770a50fd3ed8163744cda6f403dd83c9b550471ab14ce7e990f79e5b39"
+    },
+    {
+      "accession": "0001046179-26-000728",
+      "available_at_utc": "2026-12-01T16:01:05.018524+00:00",
+      "cik": "0001046179",
+      "direction": 0,
+      "event_type": "foreign_issuer_current_report",
+      "event_types": [
+        "foreign_issuer_current_report"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:42.331860+00:00",
+      "form": "6-K",
+      "headline": "TSM SEC 6-K: foreign issuer current report",
+      "is_amendment": false,
+      "issuer": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+      "item_codes": [],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-22T10:02:14+00:00",
+      "report_date": "2026-09-30",
+      "source_sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001046179.json",
+      "symbol": "TSM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000728/tsm-monthend6kx20261022.htm",
+      "version": "365e0e5997628245653bcd8c48218cdef2d2a168b48ed2b5102c8ecde36b3754"
+    },
+    {
+      "accession": "0000070858-26-000494",
+      "available_at_utc": "2026-12-01T16:01:04.825891+00:00",
+      "cik": "0000070858",
+      "direction": 0,
+      "event_type": "leadership_or_compensation",
+      "event_types": [
+        "leadership_or_compensation",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:22.794368+00:00",
+      "form": "8-K",
+      "headline": "BAC SEC 8-K: leadership or compensation, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "BANK OF AMERICA CORP /DE/",
+      "item_codes": [
+        "5.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-21T21:07:03+00:00",
+      "report_date": "2026-10-21",
+      "source_sha256": "e851c3f89b729d9aceb51b69a1b836e9b41dd6638790f3621f10940c1b398a3e",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000070858.json",
+      "symbol": "BAC",
+      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000494/bac-20261021.htm",
+      "version": "46c8da3c4e9315efb2be355b67b67765e361a791b2645e926a69a248b2a61ddf"
+    },
+    {
+      "accession": "0001628280-26-066738",
+      "available_at_utc": "2026-12-01T16:01:05.003508+00:00",
+      "cik": "0001318605",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:41.485377+00:00",
+      "form": "8-K",
+      "headline": "TSLA SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Tesla, Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-21T20:41:42+00:00",
+      "report_date": "2026-10-21",
+      "source_sha256": "53460bc0cd14afb1280e43073cab03dbfdc8612759ed8c646351aac53eb41656",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001318605.json",
+      "symbol": "TSLA",
+      "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/tsla-20261021.htm",
+      "version": "08d5aa8ca1e1bf0897aa7bc8571e76f0b0ce01dcef4742cd0c318f76ea147dd6"
+    },
+    {
+      "accession": "0001628280-26-066700",
+      "available_at_utc": "2026-12-01T16:01:04.938849+00:00",
+      "cik": "0001326801",
+      "direction": 0,
+      "event_type": "material_definitive_agreement",
+      "event_types": [
+        "material_definitive_agreement",
+        "earnings_or_financial_condition",
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:32.097641+00:00",
+      "form": "8-K",
+      "headline": "META SEC 8-K: material definitive agreement, earnings or financial condition, other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Meta Platforms, Inc.",
+      "item_codes": [
+        "1.01",
+        "2.02",
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-21T20:03:35+00:00",
+      "report_date": "2026-10-19",
+      "source_sha256": "fc685a5e4a48b8a838580a41a4b3b2429d00a3906215be2f4694c91ff4927505",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001326801.json",
+      "symbol": "META",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-20261019.htm",
+      "version": "198db27af5c2db1d231fa6990a6a05568366bd3230c576d9bd49f177e9fed676"
+    },
+    {
+      "accession": "0001375365-26-000025",
+      "available_at_utc": "2026-12-01T16:01:04.988057+00:00",
+      "cik": "0001375365",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:38.838491+00:00",
+      "form": "8-K",
+      "headline": "SMCI SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Super Micro Computer, Inc.",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-20T20:44:26+00:00",
+      "report_date": "2026-10-20",
+      "source_sha256": "5577ffab00f1327cec28b890e9072593e2e1d95e01d1ffc0bc5606ce8eba904f",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001375365.json",
+      "symbol": "SMCI",
+      "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000025/smci-20261020.htm",
+      "version": "d9b8401cd7230ac784f6bc27b4b4d7355d68829cc05e7b8498712fb21d4cf6e2"
+    },
+    {
+      "accession": "0001193125-26-426704",
+      "available_at_utc": "2026-12-01T16:01:04.915835+00:00",
+      "cik": "0000019617",
+      "direction": 0,
+      "event_type": "other_material_event",
+      "event_types": [
+        "other_material_event",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:29.409944+00:00",
+      "form": "8-K",
+      "headline": "JPM SEC 8-K: other material event, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "JPMORGAN CHASE & CO",
+      "item_codes": [
+        "8.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-20T20:15:28+00:00",
+      "report_date": "2026-10-20",
+      "source_sha256": "9a8e943353bae1eb2e26060ab78665a311d2893782eedc0390d51e31197388e9",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0000019617.json",
+      "symbol": "JPM",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526426704/d351999d8k.htm",
+      "version": "ba7407fb88078e3efd229c6b4c9ca2648608b05433b2148ebbaf3aec17ae66e0"
+    },
+    {
+      "accession": "0001065280-26-000290",
+      "available_at_utc": "2026-12-01T16:01:04.960222+00:00",
+      "cik": "0001065280",
+      "direction": 0,
+      "event_type": "earnings_or_financial_condition",
+      "event_types": [
+        "earnings_or_financial_condition",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:35.015985+00:00",
+      "form": "8-K",
+      "headline": "NFLX SEC 8-K: earnings or financial condition, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "NETFLIX INC",
+      "item_codes": [
+        "2.02",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-20T20:01:55+00:00",
+      "report_date": "2026-10-20",
+      "source_sha256": "153d817eec1a67ea1a8fa9bdda6fc5dbf75a49bce17194ce71f6a2015a40dd17",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001065280.json",
+      "symbol": "NFLX",
+      "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000290/nflx-20261020.htm",
+      "version": "509c310c48fdcb39a173a0c3f0f405989592c169ace5f4c98ebcf86fd4b5edba"
+    },
+    {
+      "accession": "0001193125-26-425881",
+      "available_at_utc": "2026-12-01T16:01:04.835345+00:00",
+      "cik": "0001108524",
+      "direction": 0,
+      "event_type": "regulation_fd_disclosure",
+      "event_types": [
+        "regulation_fd_disclosure",
+        "financial_statements_or_exhibits"
+      ],
+      "evidence_level": "structured_submission_metadata",
+      "first_received_at_utc": "2026-12-01T15:25:25.182282+00:00",
+      "form": "8-K",
+      "headline": "CRM SEC 8-K: regulation fd disclosure, financial statements or exhibits",
+      "is_amendment": false,
+      "issuer": "Salesforce, Inc.",
+      "item_codes": [
+        "7.01",
+        "9.01"
+      ],
+      "observation_kind": "initial_inventory",
+      "published_at_utc": "2026-10-20T13:16:53+00:00",
+      "report_date": "2026-10-20",
+      "source_sha256": "b032e26585d9b1d73dac80450c49108bcecdd028ee67e51f23ed9ce4515b14ed",
+      "submissions_url": "https://data.sec.gov/submissions/CIK0001108524.json",
+      "symbol": "CRM",
+      "url": "https://www.sec.gov/Archives/edgar/data/1108524/000119312526425881/d516983d8k.htm",
+      "version": "c7ce280bbc797dcd2a728edfdb5a06679cd105878605407e449b12bce4f5b378"
+    }
+  ],
+  "form_counts": {
+    "8-K": 48,
+    "6-K": 7,
+    "8-K/A": 2
+  },
+  "category_counts": {
+    "leadership_or_compensation": 8,
+    "material_definitive_agreement": 3,
+    "asset_acquisition_or_disposition_completed": 1,
+    "financial_obligation": 2,
+    "regulation_fd_disclosure": 5,
+    "financial_statements_or_exhibits": 41,
+    "foreign_issuer_current_report": 7,
+    "other_material_event": 16,
+    "governance_or_fiscal_year_change": 5,
+    "shareholder_vote": 2,
+    "earnings_or_financial_condition": 19,
+    "unregistered_equity_sale": 1,
+    "security_holder_rights_change": 2
+  }
+}

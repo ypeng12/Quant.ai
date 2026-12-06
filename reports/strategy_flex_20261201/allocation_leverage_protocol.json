@@ -1,0 +1,8 @@
+{
+  "frozen_at_utc": "2026-12-01T15:33:28Z",
+  "status": "Post-hoc follow-up requested after the 50%, 80%, 100% and range-adaptive study was known. No candidate selection or change to the earlier protocol.",
+  "variants": [1.25, 1.50, 2.00],
+  "execution": "Use the exact same parent 5-bp archived signal stream, fixed-target same-name and portfolio cap, 75% initial sleeve, 25% addition, same decision-close sizing, open-side reductions, whole shares, shared cash, next-open fills and lifecycle exits as fixed_100. Leveraged financing is assumed available at each intraday fill. Account equity compounds. Check the 100% control daily across charges against the frozen reference.",
+  "costs_bps_per_side": [5,15],
+  "evaluation": "Independent evaluation start on the later 78 previously studied sessions. Development comprises the preceding 338. Also show the full 416-session path. The 15-bp run adds ten basis points a side relative to base friction. Report $10k daily hits, best/worst day, 5-minute peak-to-trough drawdown, post-entry gross and post-drift gross. Neither actual buying power, margin calls, short availability, borrow fees, financing nor depth-dependent impact are modeled. The 100000 standard reference is public; any additional owner snapshot outcomes are private."
+}

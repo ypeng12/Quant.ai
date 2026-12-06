@@ -1,5 +1,13 @@
 # Financial Sentiment：Quant.ai 信息增强与交易改进主计划
 
+## 12/1 · 用账户收益和前瞻记录评估改动
+
+最近 15 个交易日的模拟账户图按前一个交易日权益起算，逐日扣除外部资金流，已入账费用随权益计入。尚未收盘的交易日保留时间和浮动估值。两个新闻选股策略分别记录普通新闻与公司一手披露的首次登记、入场分钟和后续收盘结果；当日无登记时仅记录覆盖情况。[账户取数](../scripts/report_paper_account_window.py) · [收盘复核](../scripts/paper_close_review.py)
+
+同股连续两次完整持仓净亏后暂停新开仓 30 分钟，在本次高频模拟成交的历史回放中减少了损失，最差一天的改善很小。固定原单的决策时间、方向、数量及成交价格，跳过的资金留在现金中，保留实际成本。12 月 2 日起把每个新交易日的对照结果单独存档，先观察这个效果能否在规则确定之后持续。旧的 78 日历史策略同股每日最多一个完整回合，无法检验连续两次亏损后的反应。[冻结规则](../reports/strategy_completion_review/episode_cooldown_protocol.json)
+
+另测突破阻力或跌破支撑后，经回踩确认再加仓 25%。旧策略 78 日回放在两档成本下均有小幅增益，组合最大回撤也有所扩大。近三周以原模拟持仓为基础测试，买卖两边分别计 5 或 15 个基点成本，加仓均减少净收益。本轮保留原模拟仓位。610 新闻与披露的选股收益另按真实事前登记验证。[回踩规则](../reports/strategy_flex_20261201/retest_addon_protocol.json) · [两档成本的结果](../reports/strategy_flex_20261201/retest_addon_summary.json)
+
 ## 11 月 30 日复核与优先级
 
 课程研究已经完成价格标签、冻结 FinBERT 和 Price-BERT 的实验。Price-BERT 训练 272 步，在 A、AMZN、MSFT 的 154 个留出公司日上进行了十日相对收益评价。与五分钟策略最相关的既有对照是 32 个交易日的同条件回放：单用量价净收益 +$32.61，加入文本后 −$51.46，差额 −$84.07。归因实验检测到 26 次大波动，仍缺独立人工复核的答案。[模型报告](../reports/financial_sentiment_price_bert.json) · [交易文本增量](../reports/financial_sentiment_strategy_comparison.json)

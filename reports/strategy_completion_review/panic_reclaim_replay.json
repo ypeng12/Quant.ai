@@ -1,0 +1,346 @@
+{
+  "protocol_sha256": "e5ae292d946c67b9bb7751974e3b3041a567e04fa8a18999a9c6fe853bb1b5b4",
+  "rule": "long_panic_reclaim",
+  "source_receipts": {
+    "news.jsonl.gz": "c4694f6b40edececc0bcc9c7fd627b784a31181871336fa7fdf34f004f8e838d",
+    "spy.json.gz": "80bff70119a0dc48758e1f9de931b31fc7edd20b85be92a4438b3eb33d5739fc",
+    "spy_closes.json.gz": "c8904d864dcda7a4ad46d9cef722691baa7f7d0a4829280470ba68ce23add974",
+    "211008_sip_full.json": "5ff71074b02df89648a97c7365852b715f9c20953ec600445de2ce91056e8b7a",
+    "final_protocol.json": "31e03a62218217813ecf1ae65744993493d807f5d597a634d7eaca935b526dc9",
+    "stock_archive_receipts": "061de93fd6e7b087b914e3a848792da19de90c125c87ecfe7601ba9fa91cd905",
+    "older_spy": "c1c0c0c8ddf083862b6b7058efe50e1637a1f31718ff0fb6e7b9b2a7588d1c89",
+    "semantic_projection": "aa032ad12e454a6b877b3a1ce238bb60791397c019c42fbf9087f9b588689400"
+  },
+  "full_spy_ohlcv_sha256": {
+    ".local_backups/quant-catalyst-intraday-20261120/older_price_check/spy.json.gz": "c1c0c0c8ddf083862b6b7058efe50e1637a1f31718ff0fb6e7b9b2a7588d1c89",
+    ".local_backups/quant-opportunity-20261120/universe/fetch/spy_later.json.gz": "6d174f3bc32cc9157bb79b2b21dceee1d61ee63b86df29675c34de95ad7f4a9b"
+  },
+  "frozen_baseline_sha256": "020fa8ddb91578aea3192ab01f117b343b35e21405947de47fa1a359b80cc669",
+  "daily_sha256": "050d7de65ca8a3592d92b179a00e959d794af131ad895f376157ca48c6f3232d",
+  "first_archived_complete_pinned_news_capture": "2026-11-20T22:13:36.065783+00:00",
+  "news_scope": "Pinned 610 issuer and actual receipt/scoring only. Query-coverage gaps remain unknown.",
+  "cash_baseline_daily_usd": 0,
+  "splits": {
+    "all": {
+      "first": "2025-03-24",
+      "last": "2026-11-19",
+      "systemic_panic_days": 60,
+      "signal_states": {
+        "no_signal": 359,
+        "signal": 57
+      },
+      "strict_news_signal_states": {
+        "unknown_coverage": 57
+      },
+      "news_days_with_a_same_day_capture": 0,
+      "comparison": {
+        "5": {
+          "base": {
+            "calendar_days": 416,
+            "covered_days": 416,
+            "trading_days": 260,
+            "wins": 121,
+            "losses": 139,
+            "flat": 156,
+            "total": 20602.94,
+            "mean": 49.53,
+            "median": 0.0,
+            "best": 4640.83,
+            "worst": -1951.65,
+            "close_drawdown": 10389.21,
+            "gain_days": {
+              "550": 49,
+              "2000": 10,
+              "3000": 1,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 8728.16
+          },
+          "panic": {
+            "calendar_days": 416,
+            "covered_days": 416,
+            "trading_days": 57,
+            "wins": 18,
+            "losses": 39,
+            "flat": 359,
+            "total": -653.33,
+            "mean": -1.57,
+            "median": 0.0,
+            "best": 1978.23,
+            "worst": -998.78,
+            "close_drawdown": 3603.83,
+            "gain_days": {
+              "550": 5,
+              "2000": 0,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 1984.96
+          }
+        },
+        "15": {
+          "base": {
+            "calendar_days": 416,
+            "covered_days": 416,
+            "trading_days": 260,
+            "wins": 109,
+            "losses": 151,
+            "flat": 156,
+            "total": 3115.0,
+            "mean": 7.49,
+            "median": 0.0,
+            "best": 4539.26,
+            "worst": -2021.96,
+            "close_drawdown": 16832.12,
+            "gain_days": {
+              "550": 47,
+              "2000": 10,
+              "3000": 1,
+              "10000": 0
+            },
+            "loss_2k": 1,
+            "fees": 26166.72
+          },
+          "panic": {
+            "calendar_days": 416,
+            "covered_days": 416,
+            "trading_days": 57,
+            "wins": 17,
+            "losses": 40,
+            "flat": 359,
+            "total": -4631.04,
+            "mean": -11.13,
+            "median": 0.0,
+            "best": 1902.75,
+            "worst": -1067.45,
+            "close_drawdown": 5171.05,
+            "gain_days": {
+              "550": 5,
+              "2000": 0,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 5949.54
+          }
+        }
+      }
+    },
+    "training": {
+      "first": "2025-03-24",
+      "last": "2026-07-31",
+      "systemic_panic_days": 51,
+      "signal_states": {
+        "no_signal": 290,
+        "signal": 48
+      },
+      "strict_news_signal_states": {
+        "unknown_coverage": 48
+      },
+      "news_days_with_a_same_day_capture": 0,
+      "comparison": {
+        "5": {
+          "base": {
+            "calendar_days": 338,
+            "covered_days": 338,
+            "trading_days": 211,
+            "wins": 95,
+            "losses": 116,
+            "flat": 127,
+            "total": 16948.29,
+            "mean": 50.14,
+            "median": 0.0,
+            "best": 4640.83,
+            "worst": -1951.65,
+            "close_drawdown": 10389.21,
+            "gain_days": {
+              "550": 42,
+              "2000": 9,
+              "3000": 1,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 7106.7
+          },
+          "panic": {
+            "calendar_days": 338,
+            "covered_days": 338,
+            "trading_days": 48,
+            "wins": 16,
+            "losses": 32,
+            "flat": 290,
+            "total": 388.94,
+            "mean": 1.15,
+            "median": 0.0,
+            "best": 1978.23,
+            "worst": -998.78,
+            "close_drawdown": 3603.83,
+            "gain_days": {
+              "550": 5,
+              "2000": 0,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 1673.75
+          }
+        },
+        "15": {
+          "base": {
+            "calendar_days": 338,
+            "covered_days": 338,
+            "trading_days": 211,
+            "wins": 88,
+            "losses": 123,
+            "flat": 127,
+            "total": 2740.09,
+            "mean": 8.11,
+            "median": 0.0,
+            "best": 4539.26,
+            "worst": -2021.96,
+            "close_drawdown": 16832.12,
+            "gain_days": {
+              "550": 40,
+              "2000": 9,
+              "3000": 1,
+              "10000": 0
+            },
+            "loss_2k": 1,
+            "fees": 21306.82
+          },
+          "panic": {
+            "calendar_days": 338,
+            "covered_days": 338,
+            "trading_days": 48,
+            "wins": 15,
+            "losses": 33,
+            "flat": 290,
+            "total": -2964.18,
+            "mean": -8.77,
+            "median": 0.0,
+            "best": 1902.75,
+            "worst": -1067.45,
+            "close_drawdown": 5171.05,
+            "gain_days": {
+              "550": 5,
+              "2000": 0,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 5016.54
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "first": "2026-08-03",
+      "last": "2026-11-19",
+      "systemic_panic_days": 9,
+      "signal_states": {
+        "no_signal": 69,
+        "signal": 9
+      },
+      "strict_news_signal_states": {
+        "unknown_coverage": 9
+      },
+      "news_days_with_a_same_day_capture": 0,
+      "comparison": {
+        "5": {
+          "base": {
+            "calendar_days": 78,
+            "covered_days": 78,
+            "trading_days": 49,
+            "wins": 26,
+            "losses": 23,
+            "flat": 29,
+            "total": 3654.65,
+            "mean": 46.85,
+            "median": 0.0,
+            "best": 2839.31,
+            "worst": -663.64,
+            "close_drawdown": 3447.2,
+            "gain_days": {
+              "550": 7,
+              "2000": 1,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 1621.45
+          },
+          "panic": {
+            "calendar_days": 78,
+            "covered_days": 78,
+            "trading_days": 9,
+            "wins": 2,
+            "losses": 7,
+            "flat": 69,
+            "total": -1042.27,
+            "mean": -13.36,
+            "median": 0.0,
+            "best": 449.19,
+            "worst": -697.76,
+            "close_drawdown": 1185.23,
+            "gain_days": {
+              "550": 0,
+              "2000": 0,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 311.2
+          }
+        },
+        "15": {
+          "base": {
+            "calendar_days": 78,
+            "covered_days": 78,
+            "trading_days": 49,
+            "wins": 21,
+            "losses": 28,
+            "flat": 29,
+            "total": 374.91,
+            "mean": 4.81,
+            "median": 0.0,
+            "best": 2744.95,
+            "worst": -732.21,
+            "close_drawdown": 4802.63,
+            "gain_days": {
+              "550": 7,
+              "2000": 1,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 4859.9
+          },
+          "panic": {
+            "calendar_days": 78,
+            "covered_days": 78,
+            "trading_days": 9,
+            "wins": 2,
+            "losses": 7,
+            "flat": 69,
+            "total": -1666.87,
+            "mean": -21.37,
+            "median": 0.0,
+            "best": 376.58,
+            "worst": -766.31,
+            "close_drawdown": 1666.87,
+            "gain_days": {
+              "550": 0,
+              "2000": 0,
+              "3000": 0,
+              "10000": 0
+            },
+            "loss_2k": 0,
+            "fees": 933.0
+          }
+        }
+      }
+    }
+  }
+}

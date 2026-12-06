@@ -61,9 +61,9 @@ def slots(rows, day):
     return bars
 
 
-def opportunity(symbol, ratio, bars, *, terminal_slot=77, mark_partial=False):
+def opportunity(symbol, ratio, bars, *, terminal_slot=77, mark_partial=False, session_exit_slot=77):
     """Replay up to the last supplied complete bar, including unfilled signals at the cutoff."""
-    if not 2 <= terminal_slot <= 77 or (terminal_slot != 77 and not mark_partial):
+    if not 2 <= terminal_slot <= session_exit_slot <= 77 or (terminal_slot != session_exit_slot and not mark_partial):
         raise ValueError("Partial sessions require an explicit mark-to-market request")
     if mark_partial and terminal_slot not in bars:
         raise ValueError("Missing the cutoff bar needed for an as-of mark")
@@ -87,16 +87,16 @@ def opportunity(symbol, ratio, bars, *, terminal_slot=77, mark_partial=False):
             if mark_partial and terminal_slot < 24:
                 return Opportunity(symbol, ratio, side, close, pending_action="entry")
             break
-        exit_slot = 77 if terminal_slot == 77 else None
-        pending = ""
-        for i in range(next_slot, min(terminal_slot + 1, 77)):
+        exit_slot = session_exit_slot if terminal_slot == session_exit_slot else None
+        pending = "exit" if terminal_slot + 1 == session_exit_slot else ""
+        for i in range(next_slot, min(terminal_slot + 1, session_exit_slot)):
             if i in bars and side * (bars[i][3] - midpoint) <= 0:
                 exit_slot = next(
                     (j for j in range(i + 1, terminal_slot + 1) if j in bars), None
                 )
                 pending = "" if exit_slot is not None else "exit"
                 break
-        if exit_slot is None and mark_partial and terminal_slot < 77:
+        if exit_slot is None and mark_partial and terminal_slot < session_exit_slot:
             return Opportunity(
                 symbol,
                 ratio,

@@ -8,6 +8,8 @@ ratios and can retain later rows in memory: the simulation reads only through
 from dataclasses import dataclass, field
 from math import floor, isfinite
 
+from .session_clock import scheduled_exit_reason, validate_session_cutoff
+
 COMMON = ("NVDA", "SNDK", "TSLA")
 SLEEVES = ("base", "press")
 DEFAULT_EXIT_MODE = "midpoint"
@@ -105,6 +107,7 @@ def run_opening_press_day(
     equity=50_000.0,
     cost_bps=2.0,
     as_of_slot=77,
+    session_exit_slot=77,
     enable_press=True,
     press_mode="first_eligible",
     exit_mode=DEFAULT_EXIT_MODE,
@@ -125,8 +128,7 @@ def run_opening_press_day(
     """
     if not isfinite(equity) or equity <= 0 or not isfinite(cost_bps) or cost_bps < 0:
         raise ValueError("Positive capital and non-negative finite costs required")
-    if not isinstance(as_of_slot, int) or not -1 <= as_of_slot <= 77:
-        raise ValueError("as_of_slot must identify the last completed session bar")
+    validate_session_cutoff(as_of_slot, session_exit_slot)
     if press_mode not in ("confirmed", "first_eligible"):
         raise ValueError("Unknown press mode")
     if exit_mode not in ("midpoint", "trail_add", "confirm_midpoint", "both"):
@@ -236,11 +238,11 @@ def run_opening_press_day(
         # Model baseline first, including every exit; a stock can never add at its exit.
         for s, x in stocks.items():
             if s not in current:
-                if slot == 77 and x.shares:
+                if slot == session_exit_slot and x.shares:
                     return _blocked("unavailable", "missing_closing_fill_price", audit)
                 continue
-            if x.shares and (x.exit_order or slot == 77):
-                signal = x.exit_order or dict(reason="scheduled_1555", signal_slot=76)
+            if x.shares and (x.exit_order or slot == session_exit_slot):
+                signal = x.exit_order or dict(reason=scheduled_exit_reason(session_exit_slot), signal_slot=slot - 1)
                 for sleeve, (qty, _) in list(x.lots.items()):
                     execute(s, sleeve, -qty, opens[s], slot, signal, False)
                 x.exit_order = x.add_order = x.press_exit_order = None
@@ -261,7 +263,7 @@ def run_opening_press_day(
                 continue
             p = x.add_order
             x.add_order = None
-            if s not in current or x.exit_order or "base" not in x.lots or slot == 77:
+            if s not in current or x.exit_order or "base" not in x.lots or slot == session_exit_slot:
                 continue
             base_entry = x.lots["base"][1]
             if x.side * (opens[s] - base_entry) <= 0:
@@ -311,8 +313,8 @@ def run_opening_press_day(
             if slot >= 24:
                 x.base_order = None
             if x.shares:
-                if slot == 76:
-                    x.exit_order = dict(reason="scheduled_1555", signal_slot=slot)
+                if slot == session_exit_slot - 1:
+                    x.exit_order = dict(reason=scheduled_exit_reason(session_exit_slot), signal_slot=slot)
                 elif x.midpoint_exit(close, slot, confirm_midpoint):
                     reason = "confirmed_midpoint" if confirm_midpoint else "midpoint"
                     x.exit_order = dict(reason=reason, signal_slot=slot)
@@ -401,10 +403,10 @@ def run_opening_press_day(
     total = {k: sum(row[k] for row in sleeves.values()) for k in sleeves["base"]}
     ending, values = _account(cash, stocks, prices)
     assert abs(ending - equity - total["net_pnl"]) < 1e-7
-    if as_of_slot == 77:
+    if as_of_slot == session_exit_slot:
         assert not values
     return dict(
-        state="complete" if as_of_slot == 77 else "as_of",
+        state="complete" if as_of_slot == session_exit_slot else "as_of",
         selected=ranked,
         events=events,
         pending=pending,

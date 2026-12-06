@@ -1,0 +1,1047 @@
+{
+  "status": "retrospective_official_publication_date_proxy",
+  "protocol_sha256": "d865bf016e4de88baacf54392ea3298c78acee8c52e01be7c14b79cd5b17c2fb",
+  "archive": {
+    "AMD": {
+      "pages": 16,
+      "oldest_guard_day": "2023-08-15",
+      "unique_stable_official_urls_in_period": 133,
+      "duplicate_index_mentions_all_pages": 0,
+      "archive_date_reversals_all_pages": 0,
+      "consecutive_pre_start_pages": 2,
+      "conflicting_same_url_date_or_title_all_pages": 0,
+      "excluded_external_urls_in_period": 0,
+      "official_destination_hosts": {
+        "ir.amd.com": 133
+      },
+      "page_sha256_digest": "52aa08974046bab6210b45dc80bc0e39d5874ed7dbb33bb45ed680ea3426ebdc"
+    },
+    "NVDA": {
+      "pages": 147,
+      "oldest_guard_day": "2023-12-07",
+      "unique_stable_official_urls_in_period": 1342,
+      "duplicate_index_mentions_all_pages": 91,
+      "archive_date_reversals_all_pages": 8,
+      "consecutive_pre_start_pages": 2,
+      "conflicting_same_url_date_or_title_all_pages": 1,
+      "excluded_external_urls_in_period": 0,
+      "official_destination_hosts": {
+        "nvidianews.nvidia.com": 277,
+        "blogs.nvidia.com": 1054,
+        "developer.nvidia.com": 11
+      },
+      "page_sha256_digest": "608000a1f59cfebc54767632b7e0dc52a4451eef4b4a52c6fbabaed8ad7cd428"
+    }
+  },
+  "source_urls": {
+    "AMD": "https://ir.amd.com/news-events/press-releases",
+    "NVDA": "https://nvidianews.nvidia.com/news"
+  },
+  "prices_sha256": "6915ea0d7344d20bb665b1f4a2b7fc8648d8d07750941c69a26a973b157aaf29",
+  "private_event_ledger_sha256": "20ab0b5a7b94ba156406f0c6b73cc114144beb927c01c0accb39dea715716de1",
+  "counts": {
+    "commercial": 33,
+    "other": 391,
+    "general": 1051,
+    "no_future_scheduled_open": 1
+  },
+  "dropped_entry_clusters": {
+    "issuer_earnings_same_entry": 17,
+    "mixed_technology_cluster": 16
+  },
+  "events": 464,
+  "strict_historical_classification_before_entry": 0,
+  "sector_return_available_in_adjusted_archive": false,
+  "results": {
+    "all": {
+      "pooled": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 11,
+              "mean_net_return": 0.0017293792991076786,
+              "median_net_return": 0.005134380524638438,
+              "mean_net_less_spy": 0.0025771227232087076,
+              "median_net_less_spy": 0.0004769310481944622,
+              "positive_sessions": 6,
+              "outperform_spy": 6,
+              "worst_net_return": -0.04283891998102951,
+              "best_net_return": 0.04475898591533123
+            },
+            "15": {
+              "n": 11,
+              "mean_net_return": -0.0002720795017839233,
+              "median_net_return": 0.0031261185193975916,
+              "mean_net_less_spy": 0.0005756639223171055,
+              "median_net_less_spy": -0.001531330957046384,
+              "positive_sessions": 6,
+              "outperform_spy": 5,
+              "worst_net_return": -0.04475133116419272,
+              "best_net_return": 0.04267155381003174
+            }
+          },
+          "3": {
+            "5": {
+              "n": 11,
+              "mean_net_return": -0.00661130952301833,
+              "median_net_return": 0.00018274886225522202,
+              "mean_net_less_spy": 0.0021388022580066265,
+              "median_net_less_spy": -0.0056271551554123445,
+              "positive_sessions": 6,
+              "outperform_spy": 5,
+              "worst_net_return": -0.07725521685665648,
+              "best_net_return": 0.079756797842359
+            },
+            "15": {
+              "n": 11,
+              "mean_net_return": -0.00859610359849247,
+              "median_net_return": -0.0018156197656178374,
+              "mean_net_less_spy": 0.00015400818253248754,
+              "median_net_less_spy": -0.007625523783285404,
+              "positive_sessions": 4,
+              "outperform_spy": 5,
+              "worst_net_return": -0.07909886415837708,
+              "best_net_return": 0.07759943998651186
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 453,
+              "mean_net_return": -0.0022537031547634205,
+              "median_net_return": -0.0009118301753028302,
+              "mean_net_less_spy": -0.001982049614468468,
+              "median_net_less_spy": -0.0013485660090252205,
+              "positive_sessions": 214,
+              "outperform_spy": 213,
+              "worst_net_return": -0.12622259800980207,
+              "best_net_return": 0.1152299251566331
+            },
+            "15": {
+              "n": 453,
+              "mean_net_return": -0.004247203742991219,
+              "median_net_return": -0.0029080118304334324,
+              "mean_net_less_spy": -0.0039755502026962665,
+              "median_net_less_spy": -0.003343270500938633,
+              "positive_sessions": 193,
+              "outperform_spy": 189,
+              "worst_net_return": -0.1279684083128373,
+              "best_net_return": 0.11300169186843312
+            }
+          },
+          "3": {
+            "5": {
+              "n": 453,
+              "mean_net_return": -0.0007266730841590012,
+              "median_net_return": -0.0008911605362049713,
+              "mean_net_less_spy": -0.001761849130094829,
+              "median_net_less_spy": -0.0023314233753845004,
+              "positive_sessions": 220,
+              "outperform_spy": 211,
+              "worst_net_return": -0.18440624161548858,
+              "best_net_return": 0.3058919875229744
+            },
+            "15": {
+              "n": 453,
+              "mean_net_return": -0.002723224683804853,
+              "median_net_return": -0.0028873834893468064,
+              "mean_net_less_spy": -0.003758400729740681,
+              "median_net_less_spy": -0.004318407998674778,
+              "positive_sessions": 212,
+              "outperform_spy": 201,
+              "worst_net_return": -0.18603580079524729,
+              "best_net_return": 0.3032828107678007
+            }
+          }
+        }
+      },
+      "AMD": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 1,
+              "mean_net_return": -0.017990233579609383,
+              "median_net_return": -0.017990233579609383,
+              "mean_net_less_spy": -0.009932161287189434,
+              "median_net_less_spy": -0.009932161287189434,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.017990233579609383,
+              "best_net_return": -0.017990233579609383
+            },
+            "15": {
+              "n": 1,
+              "mean_net_return": -0.019952292525049042,
+              "median_net_return": -0.019952292525049042,
+              "mean_net_less_spy": -0.011894220232629094,
+              "median_net_less_spy": -0.011894220232629094,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.019952292525049042,
+              "best_net_return": -0.019952292525049042
+            }
+          },
+          "3": {
+            "5": {
+              "n": 1,
+              "mean_net_return": -0.04572941015237897,
+              "median_net_return": -0.04572941015237897,
+              "mean_net_less_spy": -0.01523062224896754,
+              "median_net_less_spy": -0.01523062224896754,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.04572941015237897,
+              "best_net_return": -0.04572941015237897
+            },
+            "15": {
+              "n": 1,
+              "mean_net_return": -0.047636046126077636,
+              "median_net_return": -0.047636046126077636,
+              "mean_net_less_spy": -0.017137258222666207,
+              "median_net_less_spy": -0.017137258222666207,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.047636046126077636,
+              "best_net_return": -0.047636046126077636
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 59,
+              "mean_net_return": 0.00019569243643291303,
+              "median_net_return": 0.00043322536906265086,
+              "mean_net_less_spy": 0.0002455546956276581,
+              "median_net_less_spy": -0.000364860712956272,
+              "positive_sessions": 30,
+              "outperform_spy": 29,
+              "worst_net_return": -0.05513727969431481,
+              "best_net_return": 0.07030160634193106
+            },
+            "15": {
+              "n": 59,
+              "mean_net_return": -0.00180270205274674,
+              "median_net_return": -0.0015656437117467226,
+              "mean_net_less_spy": -0.0017528397935519947,
+              "median_net_less_spy": -0.0023700995167470484,
+              "positive_sessions": 27,
+              "outperform_spy": 26,
+              "worst_net_return": -0.05702511871178806,
+              "best_net_return": 0.06816313999174772
+            }
+          },
+          "3": {
+            "5": {
+              "n": 59,
+              "mean_net_return": -0.007489408465124423,
+              "median_net_return": -0.013514212392714331,
+              "mean_net_less_spy": -0.006878115120122679,
+              "median_net_less_spy": -0.01438098268388488,
+              "positive_sessions": 25,
+              "outperform_spy": 22,
+              "worst_net_return": -0.16959407738535448,
+              "best_net_return": 0.16291764618883886
+            },
+            "15": {
+              "n": 59,
+              "mean_net_return": -0.009472448095843267,
+              "median_net_return": -0.015485214444129203,
+              "mean_net_less_spy": -0.008861154750841524,
+              "median_net_less_spy": -0.01634383755988389,
+              "positive_sessions": 23,
+              "outperform_spy": 22,
+              "worst_net_return": -0.17125323132101367,
+              "best_net_return": 0.16059413266734746
+            }
+          }
+        }
+      },
+      "NVDA": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 10,
+              "mean_net_return": 0.003701340586979385,
+              "median_net_return": 0.007178928945709928,
+              "mean_net_less_spy": 0.0038280511242485215,
+              "median_net_less_spy": 0.004105719153022713,
+              "positive_sessions": 6,
+              "outperform_spy": 6,
+              "worst_net_return": -0.04283891998102951,
+              "best_net_return": 0.04475898591533123
+            },
+            "15": {
+              "n": 10,
+              "mean_net_return": 0.0016959418005425887,
+              "median_net_return": 0.005166581925578062,
+              "mean_net_less_spy": 0.0018226523378117253,
+              "median_net_less_spy": 0.00208855584691936,
+              "positive_sessions": 6,
+              "outperform_spy": 5,
+              "worst_net_return": -0.04475133116419272,
+              "best_net_return": 0.04267155381003174
+            }
+          },
+          "3": {
+            "5": {
+              "n": 10,
+              "mean_net_return": -0.0026994994600822663,
+              "median_net_return": 0.0005473008046755767,
+              "mean_net_less_spy": 0.003875744708704043,
+              "median_net_less_spy": -0.0009786748046550775,
+              "positive_sessions": 6,
+              "outperform_spy": 5,
+              "worst_net_return": -0.07725521685665648,
+              "best_net_return": 0.079756797842359
+            },
+            "15": {
+              "n": 10,
+              "mean_net_return": -0.004692109345733953,
+              "median_net_return": -0.0014517961992526196,
+              "mean_net_less_spy": 0.001883134823052357,
+              "median_net_less_spy": -0.002977771808583274,
+              "positive_sessions": 4,
+              "outperform_spy": 5,
+              "worst_net_return": -0.07909886415837708,
+              "best_net_return": 0.07759943998651186
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 394,
+              "mean_net_return": -0.002620490819434953,
+              "median_net_return": -0.0012522332100767808,
+              "mean_net_less_spy": -0.002315624879178294,
+              "median_net_less_spy": -0.001707940832645416,
+              "positive_sessions": 184,
+              "outperform_spy": 184,
+              "worst_net_return": -0.12622259800980207,
+              "best_net_return": 0.1152299251566331
+            },
+            "15": {
+              "n": 394,
+              "mean_net_return": -0.0046132585646268135,
+              "median_net_return": -0.0032477347387542266,
+              "mean_net_less_spy": -0.004308392624370155,
+              "median_net_less_spy": -0.003705645744161379,
+              "positive_sessions": 166,
+              "outperform_spy": 163,
+              "worst_net_return": -0.1279684083128373,
+              "best_net_return": 0.11300169186843312
+            }
+          },
+          "3": {
+            "5": {
+              "n": 394,
+              "mean_net_return": 0.0002860207926860746,
+              "median_net_return": -0.00024672464495989477,
+              "mean_net_less_spy": -0.0009957077762581714,
+              "median_net_less_spy": -0.001506006225616252,
+              "positive_sessions": 195,
+              "outperform_spy": 189,
+              "worst_net_return": -0.18440624161548858,
+              "best_net_return": 0.3058919875229744
+            },
+            "15": {
+              "n": 394,
+              "mean_net_return": -0.0017125541728650901,
+              "median_net_return": -0.0022442351832646645,
+              "mean_net_less_spy": -0.0029942827418093358,
+              "median_net_less_spy": -0.003509129419585255,
+              "positive_sessions": 189,
+              "outperform_spy": 179,
+              "worst_net_return": -0.18603580079524729,
+              "best_net_return": 0.3032828107678007
+            }
+          }
+        }
+      }
+    },
+    "2024_25": {
+      "pooled": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 8,
+              "mean_net_return": 0.001498874172852424,
+              "median_net_return": 0.007178928945709928,
+              "mean_net_less_spy": 0.0011751276983333475,
+              "median_net_less_spy": 0.004105719153022713,
+              "positive_sessions": 5,
+              "outperform_spy": 5,
+              "worst_net_return": -0.04283891998102951,
+              "best_net_return": 0.024172943172682704
+            },
+            "15": {
+              "n": 8,
+              "mean_net_return": -0.0005021240779913283,
+              "median_net_return": 0.005166581925578062,
+              "mean_net_less_spy": -0.0008258705525104049,
+              "median_net_less_spy": 0.00208855584691936,
+              "positive_sessions": 5,
+              "outperform_spy": 4,
+              "worst_net_return": -0.04475133116419272,
+              "best_net_return": 0.022126642052731293
+            }
+          },
+          "3": {
+            "5": {
+              "n": 8,
+              "mean_net_return": -0.006906901942759863,
+              "median_net_return": 0.0005473008046755767,
+              "mean_net_less_spy": 0.0014126502196627616,
+              "median_net_less_spy": -0.0009786748046550775,
+              "positive_sessions": 5,
+              "outperform_spy": 4,
+              "worst_net_return": -0.07725521685665648,
+              "best_net_return": 0.06530438667359362
+            },
+            "15": {
+              "n": 8,
+              "mean_net_return": -0.008891105423546278,
+              "median_net_return": -0.0014517961992526196,
+              "mean_net_less_spy": -0.0005715532611236529,
+              "median_net_less_spy": -0.002977771808583274,
+              "positive_sessions": 3,
+              "outperform_spy": 4,
+              "worst_net_return": -0.07909886415837708,
+              "best_net_return": 0.06317590478577273
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 306,
+              "mean_net_return": -0.001503103822983836,
+              "median_net_return": -0.00011617045904621648,
+              "mean_net_less_spy": -0.0012829874740671536,
+              "median_net_less_spy": -2.456447669524353e-05,
+              "positive_sessions": 152,
+              "outperform_spy": 153,
+              "worst_net_return": -0.085171330340857,
+              "best_net_return": 0.1152299251566331
+            },
+            "15": {
+              "n": 306,
+              "mean_net_return": -0.0034981041112998787,
+              "median_net_return": -0.0021139418450707437,
+              "mean_net_less_spy": -0.0032779877623831956,
+              "median_net_less_spy": -0.0020231028576362386,
+              "positive_sessions": 137,
+              "outperform_spy": 139,
+              "worst_net_return": -0.08699916122016926,
+              "best_net_return": 0.11300169186843312
+            }
+          },
+          "3": {
+            "5": {
+              "n": 306,
+              "mean_net_return": 0.0031454973361497544,
+              "median_net_return": 0.0012895315968705079,
+              "mean_net_less_spy": 0.0014012469435430198,
+              "median_net_less_spy": 0.0006987197728306471,
+              "positive_sessions": 157,
+              "outperform_spy": 154,
+              "worst_net_return": -0.18440624161548858,
+              "best_net_return": 0.3058919875229744
+            },
+            "15": {
+              "n": 306,
+              "mean_net_return": 0.0011412091264708575,
+              "median_net_return": -0.0007110483867746598,
+              "mean_net_less_spy": -0.0006030412661358772,
+              "median_net_less_spy": -0.0013067951166871872,
+              "positive_sessions": 150,
+              "outperform_spy": 146,
+              "worst_net_return": -0.18603580079524729,
+              "best_net_return": 0.3032828107678007
+            }
+          }
+        }
+      },
+      "AMD": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 0
+            },
+            "15": {
+              "n": 0
+            }
+          },
+          "3": {
+            "5": {
+              "n": 0
+            },
+            "15": {
+              "n": 0
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 42,
+              "mean_net_return": 0.0012795915333232908,
+              "median_net_return": 0.0015864633407219886,
+              "mean_net_less_spy": 0.0016772851039598717,
+              "median_net_less_spy": 0.0002689968799730602,
+              "positive_sessions": 23,
+              "outperform_spy": 22,
+              "worst_net_return": -0.043516381371426216,
+              "best_net_return": 0.07030160634193106
+            },
+            "15": {
+              "n": 42,
+              "mean_net_return": -0.0007209685900401851,
+              "median_net_return": -0.0004147099135852206,
+              "mean_net_less_spy": -0.00032327501940360425,
+              "median_net_less_spy": -0.0017357860681253001,
+              "positive_sessions": 20,
+              "outperform_spy": 19,
+              "worst_net_return": -0.045427438984363744,
+              "best_net_return": 0.06816313999174772
+            }
+          },
+          "3": {
+            "5": {
+              "n": 42,
+              "mean_net_return": -0.004349458239760013,
+              "median_net_return": -0.012076024312266564,
+              "mean_net_less_spy": -0.004040536909423702,
+              "median_net_less_spy": -0.009039458187028893,
+              "positive_sessions": 18,
+              "outperform_spy": 16,
+              "worst_net_return": -0.115884991578735,
+              "best_net_return": 0.09417005056866645
+            },
+            "15": {
+              "n": 42,
+              "mean_net_return": -0.006338771502003288,
+              "median_net_return": -0.014049899868492643,
+              "mean_net_less_spy": -0.006029850171666977,
+              "median_net_less_spy": -0.01099804490348949,
+              "positive_sessions": 16,
+              "outperform_spy": 16,
+              "worst_net_return": -0.11765145645554953,
+              "best_net_return": 0.09198389498349724
+            }
+          }
+        }
+      },
+      "NVDA": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 8,
+              "mean_net_return": 0.001498874172852424,
+              "median_net_return": 0.007178928945709928,
+              "mean_net_less_spy": 0.0011751276983333475,
+              "median_net_less_spy": 0.004105719153022713,
+              "positive_sessions": 5,
+              "outperform_spy": 5,
+              "worst_net_return": -0.04283891998102951,
+              "best_net_return": 0.024172943172682704
+            },
+            "15": {
+              "n": 8,
+              "mean_net_return": -0.0005021240779913283,
+              "median_net_return": 0.005166581925578062,
+              "mean_net_less_spy": -0.0008258705525104049,
+              "median_net_less_spy": 0.00208855584691936,
+              "positive_sessions": 5,
+              "outperform_spy": 4,
+              "worst_net_return": -0.04475133116419272,
+              "best_net_return": 0.022126642052731293
+            }
+          },
+          "3": {
+            "5": {
+              "n": 8,
+              "mean_net_return": -0.006906901942759863,
+              "median_net_return": 0.0005473008046755767,
+              "mean_net_less_spy": 0.0014126502196627616,
+              "median_net_less_spy": -0.0009786748046550775,
+              "positive_sessions": 5,
+              "outperform_spy": 4,
+              "worst_net_return": -0.07725521685665648,
+              "best_net_return": 0.06530438667359362
+            },
+            "15": {
+              "n": 8,
+              "mean_net_return": -0.008891105423546278,
+              "median_net_return": -0.0014517961992526196,
+              "mean_net_less_spy": -0.0005715532611236529,
+              "median_net_less_spy": -0.002977771808583274,
+              "positive_sessions": 3,
+              "outperform_spy": 4,
+              "worst_net_return": -0.07909886415837708,
+              "best_net_return": 0.06317590478577273
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 264,
+              "mean_net_return": -0.0019458053569417879,
+              "median_net_return": -0.0003041164836045107,
+              "mean_net_less_spy": -0.001753939929662362,
+              "median_net_less_spy": -0.00020851816561540115,
+              "positive_sessions": 129,
+              "outperform_spy": 131,
+              "worst_net_return": -0.085171330340857,
+              "best_net_return": 0.1152299251566331
+            },
+            "15": {
+              "n": 264,
+              "mean_net_return": -0.003939921126045739,
+              "median_net_return": -0.002301512352815116,
+              "mean_net_less_spy": -0.0037480556987663127,
+              "median_net_less_spy": -0.0021970419658646767,
+              "positive_sessions": 117,
+              "outperform_spy": 120,
+              "worst_net_return": -0.08699916122016926,
+              "best_net_return": 0.11300169186843312
+            }
+          },
+          "3": {
+            "5": {
+              "n": 264,
+              "mean_net_return": 0.004337876632317217,
+              "median_net_return": 0.002207937799744264,
+              "mean_net_less_spy": 0.0022669852837877255,
+              "median_net_less_spy": 0.0017252702357011263,
+              "positive_sessions": 139,
+              "outperform_spy": 138,
+              "worst_net_return": -0.18440624161548858,
+              "best_net_return": 0.3058919875229744
+            },
+            "15": {
+              "n": 264,
+              "mean_net_return": 0.0023312060446371986,
+              "median_net_return": 0.00020552283729580179,
+              "mean_net_less_spy": 0.00026031469610770695,
+              "median_net_less_spy": -0.0002814721631138606,
+              "positive_sessions": 134,
+              "outperform_spy": 130,
+              "worst_net_return": -0.18603580079524729,
+              "best_net_return": 0.3032828107678007
+            }
+          }
+        }
+      }
+    },
+    "2026": {
+      "pooled": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 3,
+              "mean_net_return": 0.002344059635788357,
+              "median_net_return": -0.017990233579609383,
+              "mean_net_less_spy": 0.006315776122876334,
+              "median_net_less_spy": -0.009932161287189434,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.019736573428356774,
+              "best_net_return": 0.04475898591533123
+            },
+            "15": {
+              "n": 3,
+              "mean_net_return": 0.00034137270143582327,
+              "median_net_return": -0.019952292525049042,
+              "mean_net_less_spy": 0.0043130891885238,
+              "median_net_less_spy": -0.011894220232629094,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.021695143180675225,
+              "best_net_return": 0.04267155381003174
+            }
+          },
+          "3": {
+            "5": {
+              "n": 3,
+              "mean_net_return": -0.005823063070374242,
+              "median_net_return": -0.04572941015237897,
+              "mean_net_less_spy": 0.004075207693590266,
+              "median_net_less_spy": -0.01523062224896754,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.051496576901102764,
+              "best_net_return": 0.079756797842359
+            },
+            "15": {
+              "n": 3,
+              "mean_net_return": -0.007809432065015646,
+              "median_net_return": -0.047636046126077636,
+              "mean_net_less_spy": 0.002088838698948862,
+              "median_net_less_spy": -0.017137258222666207,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.05339169005548117,
+              "best_net_return": 0.07759943998651186
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 147,
+              "mean_net_return": -0.00381617523316174,
+              "median_net_return": -0.0022042184252525354,
+              "mean_net_less_spy": -0.003437240192446714,
+              "median_net_less_spy": -0.002216556403383585,
+              "positive_sessions": 62,
+              "outperform_spy": 60,
+              "worst_net_return": -0.12622259800980207,
+              "best_net_return": 0.04749603913047573
+            },
+            "15": {
+              "n": 147,
+              "mean_net_return": -0.005806553996716051,
+              "median_net_return": -0.004197817884142863,
+              "mean_net_less_spy": -0.005427618956001025,
+              "median_net_less_spy": -0.004218744219803616,
+              "positive_sessions": 56,
+              "outperform_spy": 50,
+              "worst_net_return": -0.1279684083128373,
+              "best_net_return": 0.045403138383286246
+            }
+          },
+          "3": {
+            "5": {
+              "n": 147,
+              "mean_net_return": -0.008787109469291513,
+              "median_net_return": -0.007628934523502995,
+              "mean_net_less_spy": -0.008346253201749127,
+              "median_net_less_spy": -0.008460358517622613,
+              "positive_sessions": 63,
+              "outperform_spy": 57,
+              "worst_net_return": -0.16959407738535448,
+              "best_net_return": 0.16291764618883886
+            },
+            "15": {
+              "n": 147,
+              "mean_net_return": -0.010767556288868576,
+              "median_net_return": -0.009611695380669638,
+              "mean_net_less_spy": -0.01032670002132619,
+              "median_net_less_spy": -0.010407228516144063,
+              "positive_sessions": 62,
+              "outperform_spy": 55,
+              "worst_net_return": -0.17125323132101367,
+              "best_net_return": 0.16059413266734746
+            }
+          }
+        }
+      },
+      "AMD": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 1,
+              "mean_net_return": -0.017990233579609383,
+              "median_net_return": -0.017990233579609383,
+              "mean_net_less_spy": -0.009932161287189434,
+              "median_net_less_spy": -0.009932161287189434,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.017990233579609383,
+              "best_net_return": -0.017990233579609383
+            },
+            "15": {
+              "n": 1,
+              "mean_net_return": -0.019952292525049042,
+              "median_net_return": -0.019952292525049042,
+              "mean_net_less_spy": -0.011894220232629094,
+              "median_net_less_spy": -0.011894220232629094,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.019952292525049042,
+              "best_net_return": -0.019952292525049042
+            }
+          },
+          "3": {
+            "5": {
+              "n": 1,
+              "mean_net_return": -0.04572941015237897,
+              "median_net_return": -0.04572941015237897,
+              "mean_net_less_spy": -0.01523062224896754,
+              "median_net_less_spy": -0.01523062224896754,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.04572941015237897,
+              "best_net_return": -0.04572941015237897
+            },
+            "15": {
+              "n": 1,
+              "mean_net_return": -0.047636046126077636,
+              "median_net_return": -0.047636046126077636,
+              "mean_net_less_spy": -0.017137258222666207,
+              "median_net_less_spy": -0.017137258222666207,
+              "positive_sessions": 0,
+              "outperform_spy": 0,
+              "worst_net_return": -0.047636046126077636,
+              "best_net_return": -0.047636046126077636
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 17,
+              "mean_net_return": -0.0024821759205903736,
+              "median_net_return": -0.0016511498115827639,
+              "mean_net_less_spy": -0.003291661607310752,
+              "median_net_less_spy": -0.0013485660090252205,
+              "positive_sessions": 7,
+              "outperform_spy": 7,
+              "worst_net_return": -0.05513727969431481,
+              "best_net_return": 0.04749603913047573
+            },
+            "15": {
+              "n": 17,
+              "mean_net_return": -0.004475220019433522,
+              "median_net_return": -0.0036458543034961766,
+              "mean_net_less_spy": -0.005284705706153901,
+              "median_net_less_spy": -0.003343270500938633,
+              "positive_sessions": 7,
+              "outperform_spy": 7,
+              "worst_net_return": -0.05702511871178806,
+              "best_net_return": 0.045403138383286246
+            }
+          },
+          "3": {
+            "5": {
+              "n": 17,
+              "mean_net_return": -0.015246932551318848,
+              "median_net_return": -0.017591870633144824,
+              "mean_net_less_spy": -0.013888602464202504,
+              "median_net_less_spy": -0.020268160843067595,
+              "positive_sessions": 7,
+              "outperform_spy": 6,
+              "worst_net_return": -0.16959407738535448,
+              "best_net_return": 0.16291764618883886
+            },
+            "15": {
+              "n": 17,
+              "mean_net_return": -0.017214472621800862,
+              "median_net_return": -0.019554725509143833,
+              "mean_net_less_spy": -0.01585614253468452,
+              "median_net_less_spy": -0.022211403270515073,
+              "positive_sessions": 7,
+              "outperform_spy": 6,
+              "worst_net_return": -0.17125323132101367,
+              "best_net_return": 0.16059413266734746
+            }
+          }
+        }
+      },
+      "NVDA": {
+        "commercial": {
+          "1": {
+            "5": {
+              "n": 2,
+              "mean_net_return": 0.012511206243487227,
+              "median_net_return": 0.012511206243487227,
+              "mean_net_less_spy": 0.014439744827909218,
+              "median_net_less_spy": 0.014439744827909218,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.019736573428356774,
+              "best_net_return": 0.04475898591533123
+            },
+            "15": {
+              "n": 2,
+              "mean_net_return": 0.010488205314678256,
+              "median_net_return": 0.010488205314678256,
+              "mean_net_less_spy": 0.012416743899100247,
+              "median_net_less_spy": 0.012416743899100247,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.021695143180675225,
+              "best_net_return": 0.04267155381003174
+            }
+          },
+          "3": {
+            "5": {
+              "n": 2,
+              "mean_net_return": 0.014130110470628121,
+              "median_net_return": 0.014130110470628121,
+              "mean_net_less_spy": 0.013728122664869169,
+              "median_net_less_spy": 0.013728122664869169,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.051496576901102764,
+              "best_net_return": 0.079756797842359
+            },
+            "15": {
+              "n": 2,
+              "mean_net_return": 0.012103874965515349,
+              "median_net_return": 0.012103874965515349,
+              "mean_net_less_spy": 0.011701887159756397,
+              "median_net_less_spy": 0.011701887159756397,
+              "positive_sessions": 1,
+              "outperform_spy": 1,
+              "worst_net_return": -0.05339169005548117,
+              "best_net_return": 0.07759943998651186
+            }
+          }
+        },
+        "general": {
+          "1": {
+            "5": {
+              "n": 130,
+              "mean_net_return": -0.0039906212971133805,
+              "median_net_return": -0.0023129929507116342,
+              "mean_net_less_spy": -0.0034562773920414173,
+              "median_net_less_spy": -0.0023355288061251422,
+              "positive_sessions": 55,
+              "outperform_spy": 53,
+              "worst_net_return": -0.12622259800980207,
+              "best_net_return": 0.04331360116640881
+            },
+            "15": {
+              "n": 130,
+              "mean_net_return": -0.005980651516822227,
+              "median_net_return": -0.004306375077719915,
+              "mean_net_less_spy": -0.005446307611750265,
+              "median_net_less_spy": -0.004320092217139082,
+              "positive_sessions": 49,
+              "outperform_spy": 43,
+              "worst_net_return": -0.1279684083128373,
+              "best_net_return": 0.04122905694488943
+            }
+          },
+          "3": {
+            "5": {
+              "n": 130,
+              "mean_net_return": -0.007942363373949476,
+              "median_net_return": -0.005531473841672574,
+              "mean_net_less_spy": -0.007621484452043685,
+              "median_net_less_spy": -0.006588431325444677,
+              "positive_sessions": 56,
+              "outperform_spy": 51,
+              "worst_net_return": -0.12762795367078905,
+              "best_net_return": 0.08532256906156133
+            },
+            "15": {
+              "n": 130,
+              "mean_net_return": -0.009924497999177431,
+              "median_net_return": -0.0075184254326121636,
+              "mean_net_less_spy": -0.00960361907727164,
+              "median_net_less_spy": -0.008569459608184504,
+              "positive_sessions": 55,
+              "outperform_spy": 49,
+              "worst_net_return": -0.12937095606830196,
+              "best_net_return": 0.08315409077536584
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": "Strict contemporaneous path: newly introduced classifier only becomes known at actual execution in Dec 2026, thus the specified earlier entries cannot produce realized contemporaneous performance. Public-time reconstruction only. Two handpicked issuers, descriptive results, no consensus or guaranteed causal impact. Archive pagination can reorder; receipt-backed pages use a dated request variant through two consecutive pre-period pages. Exhaustiveness across all issuer communications is unverified. Conflicting release dates/titles for a repeated URL and non-issuer URL destinations were excluded. Event means do not control for industry returns or account for capacity. Other simultaneous issuer or market news may explain returns.",
+  "destination_hosts_by_class": {
+    "commercial": {
+      "ir.amd.com": 1,
+      "blogs.nvidia.com": 25,
+      "nvidianews.nvidia.com": 7
+    },
+    "general": {
+      "ir.amd.com": 75,
+      "nvidianews.nvidia.com": 192,
+      "blogs.nvidia.com": 776,
+      "developer.nvidia.com": 8
+    }
+  },
+  "commercial_entry_audit": [
+    {
+      "symbol": "AMD",
+      "entry": "2026-11-17",
+      "official_urls": [
+        "https://ir.amd.com/news-events/press-releases/detail/1307/amd-powered-lux-supercomputer-opens-to-scientific-users-at-oak-ridge-becoming-first-ai-factory-for-does-genesis-mission"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2024-01-30",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/boston-childrens-virtualhip-ai/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2024-12-03",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/rsna-siemens-healthineers-monai-medical-imaging-ai/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2025-02-05",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/blackwell-coreweave-gb200-nvl72-instances-cloud/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2025-03-26",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/rtx-ai-garage-nim-blueprints-g-assist/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2025-04-01",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/mega-omniverse-blueprint-industrial-digital-twins/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2025-06-18",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/hexagon-robotics-ai-software-aeon-humanoid/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2025-07-03",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/rtx-ai-garage-flux-kontext-nim-tensorrt/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2025-07-18",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/isambard-ai/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2026-07-08",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/nvidia-vera-max-single-threaded-cpu-at-scale/"
+      ]
+    },
+    {
+      "symbol": "NVDA",
+      "entry": "2026-10-14",
+      "official_urls": [
+        "https://blogs.nvidia.com/blog/european-cities-agents-urban-operations/"
+      ]
+    }
+  ],
+  "manual_readback": {
+    "scope": "Qualitative audit after the initial replay; frozen cohort and primary results retained. A commercial-language match does not demonstrate a paid sale.",
+    "prospective_wording": "A June 2025 Hexagon release described a plan to build and deploy a humanoid. The literal title rule admitted the coordinated infinitive. It is not verified completed deployment.",
+    "official_url": "https://blogs.nvidia.com/blog/hexagon-robotics-ai-software-aeon-humanoid/"
+  }
+}

@@ -1,0 +1,997 @@
+{
+  "status": "retrospective_official_acceptance_time_only",
+  "protocol_sha256": "26acfe13fc4cda0c034a35aa11c32d7fe053273742803804273c25f9929b9b97",
+  "total_original_periods": 270,
+  "events": 225,
+  "issuers": 20,
+  "earliest_entry": "2024-01-26",
+  "last_entry": "2026-11-06",
+  "sources": {
+    "sec": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+    "sip": "https://docs.alpaca.markets/us/reference/stockbars",
+    "sources_by_issuer": {
+      "AAPL": {
+        "submissions": {
+          "sha256": "a599a55f39ee0b4162c5635a9910e3a8926f6d5da1e11f509345a43911b741c3",
+          "captured": "2026-12-01T15:25:18.628535+00:00"
+        },
+        "companyfacts": {
+          "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "captured": "2026-12-01T15:25:19.114027+00:00"
+        },
+        "history": {}
+      },
+      "AMD": {
+        "submissions": {
+          "sha256": "cc6d9d458727b9f0d2a4927bf0fe5ed577593cb7c2694a4c03551b91963df5e4",
+          "captured": "2026-12-01T15:25:19.692627+00:00"
+        },
+        "companyfacts": {
+          "sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8",
+          "captured": "2026-12-01T15:25:20.328468+00:00"
+        },
+        "history": {}
+      },
+      "AMZN": {
+        "submissions": {
+          "sha256": "4a8fbddc2ba1e16e8b198eceaae63778156b13739d1490d9060190c54d62889a",
+          "captured": "2026-12-01T15:25:20.752895+00:00"
+        },
+        "companyfacts": {
+          "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+          "captured": "2026-12-01T15:25:21.282621+00:00"
+        },
+        "history": {}
+      },
+      "AVGO": {
+        "submissions": {
+          "sha256": "41ec85346d2b5ffbd8358ab2d3ef9400598660be94281edacf784da984097866",
+          "captured": "2026-12-01T15:25:21.831117+00:00"
+        },
+        "companyfacts": {
+          "sha256": "3bdb6644c12addf1e63c4dc861008d7804fbf3d3f5aa6eb9b97f72c0e89a7adf",
+          "captured": "2026-12-01T15:25:22.247008+00:00"
+        },
+        "history": {}
+      },
+      "BAC": {
+        "submissions": {
+          "sha256": "e851c3f89b729d9aceb51b69a1b836e9b41dd6638790f3621f10940c1b398a3e",
+          "captured": "2026-12-01T15:25:22.794368+00:00"
+        },
+        "companyfacts": {
+          "sha256": "5d72e70388a18479896f5a1908ce1f7d2847de01e077dd4b73ec46ff2403f745",
+          "captured": "2026-12-01T15:25:23.850624+00:00"
+        },
+        "history": {
+          "CIK0000070858-submissions-001.json": "f10642836f4ef7723ac65a4eee489a2e34c00bded45029035897d5bf9699047b",
+          "CIK0000070858-submissions-002.json": "822e9ca13e6a6c9854d63c7c3b4b257379ec9aee6e7ecc2b4bb56a83199f0b98",
+          "CIK0000070858-submissions-003.json": "5e88b2dcf31eedb20962777e2d629c90138e4a92505ad1108cd587af02fca239",
+          "CIK0000070858-submissions-004.json": "9099b9b3f1e0584565091c7d87ae26a4254559bafb223e122b2758e150b72756",
+          "CIK0000070858-submissions-005.json": "bd1cfb476415d7f7f50d7d0fdb5595431253f091920b1f02f3c444715f87ba53",
+          "CIK0000070858-submissions-006.json": "6a40ad941a5b7a8cb03cf6c1068a8fe145b8ed1d7dabe0bff90c124dcc7e75b1",
+          "CIK0000070858-submissions-007.json": "707d68d6de29ae1b33edbe097d1b63b147b09686814554832bfccb8c7a9af9b8",
+          "CIK0000070858-submissions-008.json": "cae0b7da9f6dc02a75c2a45f85f277b8b563656ae3829684ddabcd681707dbbb",
+          "CIK0000070858-submissions-009.json": "06e6c1ea40432cd410466c2dcbe601e450efb0a788dff317d58e64fabdfab9cd"
+        }
+      },
+      "COIN": {
+        "submissions": {
+          "sha256": "e2644176d6925df60657d108b0aaf90b222a63bc76ebb7d3bed31103cc68e5b0",
+          "captured": "2026-12-01T15:25:24.385654+00:00"
+        },
+        "companyfacts": {
+          "sha256": "0206e8a8e19418d06a025c32266b284709920daf85bfece27f6e83734856a182",
+          "captured": "2026-12-01T15:25:24.845100+00:00"
+        },
+        "history": {}
+      },
+      "CRM": {
+        "submissions": {
+          "sha256": "b032e26585d9b1d73dac80450c49108bcecdd028ee67e51f23ed9ce4515b14ed",
+          "captured": "2026-12-01T15:25:25.182282+00:00"
+        },
+        "companyfacts": {
+          "sha256": "a89be8715e056f1cadffdcd9616676ec1949107233b11f430a8183f88ca4ae15",
+          "captured": "2026-12-01T15:25:25.729260+00:00"
+        },
+        "history": {}
+      },
+      "GOOGL": {
+        "submissions": {
+          "sha256": "5d1dd16e73ac0548c6237980a71cbe1f115ecc63ce745d76888584ecaa8f8a52",
+          "captured": "2026-12-01T15:25:26.247355+00:00"
+        },
+        "companyfacts": {
+          "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+          "captured": "2026-12-01T15:25:26.695104+00:00"
+        },
+        "history": {}
+      },
+      "HOOD": {
+        "submissions": {
+          "sha256": "f0d70440050f238b6705cf0c52cd7b83c4885e8c7600caedfd3dc4c44cb78c63",
+          "captured": "2026-12-01T15:25:27.247175+00:00"
+        },
+        "companyfacts": {
+          "sha256": "d28568285c96306f186e381906b682ee8bd3304c76e637762af6d89046eb270e",
+          "captured": "2026-12-01T15:25:27.775586+00:00"
+        },
+        "history": {}
+      },
+      "INTC": {
+        "submissions": {
+          "sha256": "9a17aa0d3a296cc418353bd2a0ccba7f92d4c2bb8e661d7fc32f2301927941e4",
+          "captured": "2026-12-01T15:25:28.174937+00:00"
+        },
+        "companyfacts": {
+          "sha256": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d",
+          "captured": "2026-12-01T15:25:28.610341+00:00"
+        },
+        "history": {}
+      },
+      "JPM": {
+        "submissions": {
+          "sha256": "9a8e943353bae1eb2e26060ab78665a311d2893782eedc0390d51e31197388e9",
+          "captured": "2026-12-01T15:25:29.409944+00:00"
+        },
+        "companyfacts": {
+          "sha256": "15b03ba26cc20b0003077fc965714166bc225631871c51213142f504565368d0",
+          "captured": "2026-12-01T15:25:30.298568+00:00"
+        },
+        "history": {
+          "CIK0000019617-submissions-001.json": "9497d839ad5e3f616a4f55fa26a392b63f09c0b3c07f0f676d16689c1466a734",
+          "CIK0000019617-submissions-002.json": "069af384ecce6b82ffaac0584398fef3fc342e55ba6e729ea10ebba6f62263da",
+          "CIK0000019617-submissions-003.json": "40ff32e57e1b4ee6fd98baac9d662d00c12ecf6fe8f9d902935b9fc981db7ea8",
+          "CIK0000019617-submissions-004.json": "82f6f4f1569c6588485c2ff342bf3ebb7d67731378aa39d4e5b0c86fc1eab5c8",
+          "CIK0000019617-submissions-005.json": "af9608946d2a6c24deee1e968a886ef0a5d92ac9678d588cb3c1dbee56c27c7b",
+          "CIK0000019617-submissions-006.json": "58b95598801d77e9f506f24dd1c403b7ebc85418561ab57b98fa429f12db5fe3",
+          "CIK0000019617-submissions-007.json": "8b00d6a7ec83b72d5270cc1942cabdf51e3ab618ccd227cd88c8e9a90b8e3dbb",
+          "CIK0000019617-submissions-008.json": "ba2cf0ebc046b5aa13a6b7b87ea3d9804a8cd73edc533936339eedf5dff839a3",
+          "CIK0000019617-submissions-009.json": "ea9499c9242da4c1089365c9efc39a04c2a8d466bf5b71ecb297ff325ace1503",
+          "CIK0000019617-submissions-010.json": "c6d69f49a46ffae0f01dadff303898a1902d0d51a3280990da11ba05018b41c4",
+          "CIK0000019617-submissions-011.json": "f0026031d470bd98acae557cd3379b5d81762e91b00ae3a8806949605ff8fd51",
+          "CIK0000019617-submissions-012.json": "534b82a08daac593f61b7715e78042f37e7ba076cc7cff0994cb89aec79e91e6",
+          "CIK0000019617-submissions-013.json": "99bcb2ecc5d4bea69d394a71bbb75c6572a77ccc7dcc6475a4daae3f55a855fe",
+          "CIK0000019617-submissions-014.json": "a103230d76abcf87dc53da5e8365e3d794c5b9289b90bffac15a0ab252c1e093",
+          "CIK0000019617-submissions-015.json": "1e3f25782b8521b23d62f99865bdce03f5454936c7d89a4dd5d58144cc9a3296",
+          "CIK0000019617-submissions-016.json": "1665f6e5cc7bf97e78dc0e45a96a694d3b742151f95770ca9c6f5e2a1cdacde9",
+          "CIK0000019617-submissions-017.json": "c3dadec72456e15ce3efc70d939a63f35c0972896e821a943f9f2616ace0d431",
+          "CIK0000019617-submissions-018.json": "8176eba636e38bfe9784725b7ddb93348bb14daa6874e7e7b55d64917cbe7671",
+          "CIK0000019617-submissions-019.json": "67114d9843ec78fd49de486fcf64829eb6eb3bcd83cba20928d024d5ba325b95",
+          "CIK0000019617-submissions-020.json": "f68eabbf1a2436df93a22026470629ea0eff88ee203001a718bae83f0874a150"
+        }
+      },
+      "MARA": {
+        "submissions": {
+          "sha256": "f68160a1dd8aaa89d62d0e343714e43237a3d3dd43b6325d8f0f9421c7505fd7",
+          "captured": "2026-12-01T15:25:30.958680+00:00"
+        },
+        "companyfacts": {
+          "sha256": "af6a5cbc6c7bfbed95c7667f31c7e7f95cab367c55b985b2480e6869832ccd7b",
+          "captured": "2026-12-01T15:25:31.699043+00:00"
+        },
+        "history": {}
+      },
+      "META": {
+        "submissions": {
+          "sha256": "fc685a5e4a48b8a838580a41a4b3b2429d00a3906215be2f4694c91ff4927505",
+          "captured": "2026-12-01T15:25:32.097641+00:00"
+        },
+        "companyfacts": {
+          "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+          "captured": "2026-12-01T15:25:32.564340+00:00"
+        },
+        "history": {
+          "CIK0001326801-submissions-001.json": "db20c340154bbaf584534b2b3413e944fe73e7597612a9d2e947163e6d0d156c"
+        }
+      },
+      "MSFT": {
+        "submissions": {
+          "sha256": "562abb0a5e834bd4c5510e4cc2e130c5d9cf8b1c076328804f7588c6a03f2963",
+          "captured": "2026-12-01T15:25:33.051414+00:00"
+        },
+        "companyfacts": {
+          "sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "captured": "2026-12-01T15:25:33.560258+00:00"
+        },
+        "history": {}
+      },
+      "MU": {
+        "submissions": {
+          "sha256": "1f6f9cb8d5690ab5ccd56bd2cb9fc5d519bafd8f08c6f09c7136ab0e40ab6323",
+          "captured": "2026-12-01T15:25:33.987781+00:00"
+        },
+        "companyfacts": {
+          "sha256": "56d14301d93e62b0bef324765be8c70ac7519413b0ba005836886532ceb2aa5f",
+          "captured": "2026-12-01T15:25:34.585970+00:00"
+        },
+        "history": {}
+      },
+      "NFLX": {
+        "submissions": {
+          "sha256": "153d817eec1a67ea1a8fa9bdda6fc5dbf75a49bce17194ce71f6a2015a40dd17",
+          "captured": "2026-12-01T15:25:35.015985+00:00"
+        },
+        "companyfacts": {
+          "sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+          "captured": "2026-12-01T15:25:35.451525+00:00"
+        },
+        "history": {}
+      },
+      "NVDA": {
+        "submissions": {
+          "sha256": "7c07b0a81346ce337884f26d353cd752ad7db6b380e980f73f7c60297a51ad63",
+          "captured": "2026-12-01T15:25:35.849000+00:00"
+        },
+        "companyfacts": {
+          "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
+          "captured": "2026-12-01T15:25:36.305824+00:00"
+        },
+        "history": {}
+      },
+      "ORCL": {
+        "submissions": {
+          "sha256": "5f2cdc44ce03c0bca19017f3c666a638a8ae5a00e412207165eed04d01df7bce",
+          "captured": "2026-12-01T15:25:36.934009+00:00"
+        },
+        "companyfacts": {
+          "sha256": "fe93b258bc0ba8f3076ddebb5d8bb91c46deaa1f7b06d2ff2e3eaed85fee8a63",
+          "captured": "2026-12-01T15:25:37.623771+00:00"
+        },
+        "history": {}
+      },
+      "PLTR": {
+        "submissions": {
+          "sha256": "d630402d4337f55bd5529e0d0509441d4b0235655a635c51fb5ca2b09f038eb8",
+          "captured": "2026-12-01T15:25:38.084794+00:00"
+        },
+        "companyfacts": {
+          "sha256": "2065b0809667e777bd4d328054beef84f271da4ec2f29481765a63009f19f7f8",
+          "captured": "2026-12-01T15:25:38.479220+00:00"
+        },
+        "history": {}
+      },
+      "SMCI": {
+        "submissions": {
+          "sha256": "5577ffab00f1327cec28b890e9072593e2e1d95e01d1ffc0bc5606ce8eba904f",
+          "captured": "2026-12-01T15:25:38.838491+00:00"
+        },
+        "companyfacts": {
+          "sha256": "604122b3f2f7cf4e7d1d0e1a8f0721d2127220622ac965226354af16ac593c7a",
+          "captured": "2026-12-01T15:25:40.346833+00:00"
+        },
+        "history": {}
+      },
+      "SNDK": {
+        "submissions": {
+          "sha256": "3c01257b9d2791f0659114df67b65db09521a620e630903e1fb7dcbf6032c9e7",
+          "captured": "2026-12-01T15:25:40.738128+00:00"
+        },
+        "companyfacts": {
+          "sha256": "33374cf440b069e7563af577070e9cc66a43923f3e9b9fcf0dab800308435768",
+          "captured": "2026-12-01T15:25:41.061066+00:00"
+        },
+        "history": {}
+      },
+      "TSLA": {
+        "submissions": {
+          "sha256": "53460bc0cd14afb1280e43073cab03dbfdc8612759ed8c646351aac53eb41656",
+          "captured": "2026-12-01T15:25:41.485377+00:00"
+        },
+        "companyfacts": {
+          "sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1",
+          "captured": "2026-12-01T15:25:41.915117+00:00"
+        },
+        "history": {}
+      },
+      "TSM": {
+        "submissions": {
+          "sha256": "b5bf2962e08c842225062ca8ca9b34aa5ee6bfcf8ac79fc38a28e2971a799b54",
+          "captured": "2026-12-01T15:25:42.331860+00:00"
+        },
+        "companyfacts": {
+          "sha256": "d3ebb91e3ad78c9482e238c4db36df60b295a3b49ca137774706f4f5e526044a",
+          "captured": "2026-12-01T15:25:42.680531+00:00"
+        },
+        "history": {}
+      },
+      "UBER": {
+        "submissions": {
+          "sha256": "d8eb2e1f46f09e7bec22b4a3f9b1430e3dff972438b207afc8a3e80ef6d872cf",
+          "captured": "2026-12-01T15:25:43.072030+00:00"
+        },
+        "companyfacts": {
+          "sha256": "0bab135a40ee6e9c564e1eab82b9951bce782bdaa4cb13eacdc091f251ed8529",
+          "captured": "2026-12-01T15:25:43.449380+00:00"
+        },
+        "history": {}
+      }
+    },
+    "raw_sha256": "65d2c19cdf76c8dede930c30582b0bb1a08458d582f59a8782dd5e474f15eab1",
+    "adjusted_sha256": "6915ea0d7344d20bb665b1f4a2b7fc8648d8d07750941c69a26a973b157aaf29",
+    "private_event_ledger_sha256": "9e07509fa80cd3a31845dade0ba4026f8bdb03596579a4bf2425d4d3a6c6c9f6"
+  },
+  "coverage": {
+    "AAPL": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "AMD": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "AMZN": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "AVGO": {
+      "original_periods": 11,
+      "used": 11,
+      "excluded": {}
+    },
+    "BAC": {
+      "original_periods": 12,
+      "used": 0,
+      "excluded": {
+        "operating_income_or_prior_missing": 12
+      }
+    },
+    "COIN": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "CRM": {
+      "original_periods": 11,
+      "used": 11,
+      "excluded": {}
+    },
+    "GOOGL": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "HOOD": {
+      "original_periods": 12,
+      "used": 0,
+      "excluded": {
+        "operating_income_or_prior_missing": 12
+      }
+    },
+    "INTC": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "JPM": {
+      "original_periods": 12,
+      "used": 0,
+      "excluded": {
+        "operating_income_or_prior_missing": 3,
+        "revenue_or_prior_missing": 9
+      }
+    },
+    "MARA": {
+      "original_periods": 12,
+      "used": 10,
+      "excluded": {
+        "prior_price_or_liquidity": 2
+      }
+    },
+    "META": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "MSFT": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "MU": {
+      "original_periods": 11,
+      "used": 11,
+      "excluded": {}
+    },
+    "NFLX": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "NVDA": {
+      "original_periods": 11,
+      "used": 11,
+      "excluded": {}
+    },
+    "ORCL": {
+      "original_periods": 11,
+      "used": 11,
+      "excluded": {}
+    },
+    "PLTR": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "SMCI": {
+      "original_periods": 12,
+      "used": 10,
+      "excluded": {
+        "superseded_same_open_period": 2
+      }
+    },
+    "SNDK": {
+      "original_periods": 8,
+      "used": 6,
+      "excluded": {
+        "incomplete_prior_history": 1,
+        "prior_price_or_liquidity": 1
+      }
+    },
+    "TSLA": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    },
+    "TSM": {
+      "original_periods": 3,
+      "used": 0,
+      "excluded": {
+        "revenue_or_prior_missing": 3
+      }
+    },
+    "UBER": {
+      "original_periods": 12,
+      "used": 12,
+      "excluded": {}
+    }
+  },
+  "excluded": {
+    "operating_income_or_prior_missing": 27,
+    "revenue_or_prior_missing": 12,
+    "prior_price_or_liquidity": 3,
+    "superseded_same_open_period": 2,
+    "incomplete_prior_history": 1
+  },
+  "results": {
+    "all": {
+      "events": 225,
+      "issuers": 20,
+      "by_horizon": {
+        "1": {
+          "5": {
+            "group": {
+              "both_up": {
+                "events": 179,
+                "issuers": 20,
+                "net_mean": -0.0074703441187942525,
+                "spy_mean": -0.0013488645556569677,
+                "excess_mean": -0.006121479563137285,
+                "excess_median": -0.008163077319763734,
+                "beat_spy_rate": 0.39106145251396646
+              },
+              "mixed_or_flat": {
+                "events": 29,
+                "issuers": 10,
+                "net_mean": -0.0021388173583187175,
+                "spy_mean": 0.0009697677381165264,
+                "excess_mean": -0.003108585096435244,
+                "excess_median": -0.017066520330431212,
+                "beat_spy_rate": 0.3793103448275862
+              },
+              "both_down": {
+                "events": 17,
+                "issuers": 7,
+                "net_mean": -0.005826528772659134,
+                "spy_mean": -9.224339634389074e-05,
+                "excess_mean": -0.005734285376315242,
+                "excess_median": -0.012762054662320055,
+                "beat_spy_rate": 0.29411764705882354
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 11,
+              "positive_issuers": 5,
+              "eligible_both_up_events": 74,
+              "eligible_other_events": 46,
+              "both_up_minus_other_equal_issuer_mean": -0.013779238305100054,
+              "issuer_bootstrap_ci95": [
+                -0.03573165603188272,
+                0.006386070158024522
+              ]
+            }
+          },
+          "15": {
+            "group": {
+              "both_up": {
+                "events": 179,
+                "issuers": 20,
+                "net_mean": -0.009453421840143705,
+                "spy_mean": -0.0013488645556569677,
+                "excess_mean": -0.008104557284486736,
+                "excess_median": -0.010151964619190657,
+                "beat_spy_rate": 0.3575418994413408
+              },
+              "mixed_or_flat": {
+                "events": 29,
+                "issuers": 10,
+                "net_mean": -0.004132547488769329,
+                "spy_mean": 0.0009697677381165264,
+                "excess_mean": -0.005102315226885856,
+                "excess_median": -0.01903391301179458,
+                "beat_spy_rate": 0.3793103448275862
+              },
+              "both_down": {
+                "events": 17,
+                "issuers": 7,
+                "net_mean": -0.007812890842815301,
+                "spy_mean": -9.224339634389074e-05,
+                "excess_mean": -0.007720647446471411,
+                "excess_median": -0.014733797770690615,
+                "beat_spy_rate": 0.29411764705882354
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 11,
+              "positive_issuers": 5,
+              "eligible_both_up_events": 74,
+              "eligible_other_events": 46,
+              "both_up_minus_other_equal_issuer_mean": -0.01374522961342265,
+              "issuer_bootstrap_ci95": [
+                -0.035653266561993205,
+                0.006378767316185683
+              ]
+            }
+          }
+        },
+        "3": {
+          "5": {
+            "group": {
+              "both_up": {
+                "events": 179,
+                "issuers": 20,
+                "net_mean": -0.011424565459551539,
+                "spy_mean": 0.0006353233528572417,
+                "excess_mean": -0.012059888812408779,
+                "excess_median": -0.01391584273397517,
+                "beat_spy_rate": 0.35195530726256985
+              },
+              "mixed_or_flat": {
+                "events": 29,
+                "issuers": 10,
+                "net_mean": 0.011300076293527327,
+                "spy_mean": 0.004301024462036472,
+                "excess_mean": 0.0069990518314908545,
+                "excess_median": 0.015845695546768512,
+                "beat_spy_rate": 0.5517241379310345
+              },
+              "both_down": {
+                "events": 17,
+                "issuers": 7,
+                "net_mean": 0.009876743205072884,
+                "spy_mean": 0.008054825477025315,
+                "excess_mean": 0.0018219177280475697,
+                "excess_median": 0.0034800350534629487,
+                "beat_spy_rate": 0.5294117647058824
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 11,
+              "positive_issuers": 3,
+              "eligible_both_up_events": 74,
+              "eligible_other_events": 46,
+              "both_up_minus_other_equal_issuer_mean": -0.03249596711269638,
+              "issuer_bootstrap_ci95": [
+                -0.06138540756719067,
+                -0.003027502284448869
+              ]
+            }
+          },
+          "15": {
+            "group": {
+              "both_up": {
+                "events": 179,
+                "issuers": 20,
+                "net_mean": -0.013399742632842134,
+                "spy_mean": 0.0006353233528572417,
+                "excess_mean": -0.014035065985699374,
+                "excess_median": -0.015904052323638784,
+                "beat_spy_rate": 0.3240223463687151
+              },
+              "mixed_or_flat": {
+                "events": 29,
+                "issuers": 10,
+                "net_mean": 0.009279495206591234,
+                "spy_mean": 0.004301024462036472,
+                "excess_mean": 0.004978470744554762,
+                "excess_median": 0.013787977756251069,
+                "beat_spy_rate": 0.5517241379310345
+              },
+              "both_down": {
+                "events": 17,
+                "issuers": 7,
+                "net_mean": 0.007859005942622102,
+                "spy_mean": 0.008054825477025315,
+                "excess_mean": -0.00019581953440321354,
+                "excess_median": 0.0014562580383692403,
+                "beat_spy_rate": 0.5294117647058824
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 11,
+              "positive_issuers": 3,
+              "eligible_both_up_events": 74,
+              "eligible_other_events": 46,
+              "both_up_minus_other_equal_issuer_mean": -0.032415871748825716,
+              "issuer_bootstrap_ci95": [
+                -0.06125398395447186,
+                -0.0030054785553054074
+              ]
+            }
+          }
+        }
+      }
+    },
+    "development": {
+      "events": 152,
+      "issuers": 20,
+      "by_horizon": {
+        "1": {
+          "5": {
+            "group": {
+              "both_up": {
+                "events": 120,
+                "issuers": 19,
+                "net_mean": -0.01152625175920472,
+                "spy_mean": -0.0019986959319831855,
+                "excess_mean": -0.009527555827221534,
+                "excess_median": -0.010233543063399464,
+                "beat_spy_rate": 0.3333333333333333
+              },
+              "mixed_or_flat": {
+                "events": 21,
+                "issuers": 8,
+                "net_mean": -0.004376861530373343,
+                "spy_mean": 0.0006656714748990169,
+                "excess_mean": -0.005042533005272359,
+                "excess_median": -0.017835015532394416,
+                "beat_spy_rate": 0.38095238095238093
+              },
+              "both_down": {
+                "events": 11,
+                "issuers": 6,
+                "net_mean": 0.002291981462947522,
+                "spy_mean": 0.00024378523489003307,
+                "excess_mean": 0.002048196228057489,
+                "excess_median": -0.007875016044259331,
+                "beat_spy_rate": 0.2727272727272727
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 8,
+              "positive_issuers": 4,
+              "eligible_both_up_events": 32,
+              "eligible_other_events": 30,
+              "both_up_minus_other_equal_issuer_mean": 0.0083593132411863,
+              "issuer_bootstrap_ci95": [
+                -0.01190277137082174,
+                0.030253922539252073
+              ]
+            }
+          },
+          "15": {
+            "group": {
+              "both_up": {
+                "events": 120,
+                "issuers": 19,
+                "net_mean": -0.013501225762913202,
+                "spy_mean": -0.0019986959319831855,
+                "excess_mean": -0.011502529830930015,
+                "excess_median": -0.01219859426654707,
+                "beat_spy_rate": 0.31666666666666665
+              },
+              "mixed_or_flat": {
+                "events": 21,
+                "issuers": 8,
+                "net_mean": -0.00636612004074621,
+                "spy_mean": 0.0006656714748990169,
+                "excess_mean": -0.007031791515645226,
+                "excess_median": -0.019794809222788423,
+                "beat_spy_rate": 0.38095238095238093
+              },
+              "both_down": {
+                "events": 11,
+                "issuers": 6,
+                "net_mean": 0.00028939858096636725,
+                "spy_mean": 0.00024378523489003307,
+                "excess_mean": 4.561334607633416e-05,
+                "excess_median": -0.009838755616206285,
+                "beat_spy_rate": 0.2727272727272727
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 8,
+              "positive_issuers": 4,
+              "eligible_both_up_events": 32,
+              "eligible_other_events": 30,
+              "both_up_minus_other_equal_issuer_mean": 0.008347639748159184,
+              "issuer_bootstrap_ci95": [
+                -0.011871820368531774,
+                0.0301961464238025
+              ]
+            }
+          }
+        },
+        "3": {
+          "5": {
+            "group": {
+              "both_up": {
+                "events": 120,
+                "issuers": 19,
+                "net_mean": -0.014282091180638678,
+                "spy_mean": -0.00010177055793200626,
+                "excess_mean": -0.014180320622706672,
+                "excess_median": -0.013208123004631311,
+                "beat_spy_rate": 0.31666666666666665
+              },
+              "mixed_or_flat": {
+                "events": 21,
+                "issuers": 8,
+                "net_mean": 0.009155891505135585,
+                "spy_mean": 0.003091398393745461,
+                "excess_mean": 0.0060644931113901235,
+                "excess_median": 0.015845695546768512,
+                "beat_spy_rate": 0.5238095238095238
+              },
+              "both_down": {
+                "events": 11,
+                "issuers": 6,
+                "net_mean": 0.017763307002176675,
+                "spy_mean": 0.009933931662302286,
+                "excess_mean": 0.007829375339874389,
+                "excess_median": 0.01192827844667299,
+                "beat_spy_rate": 0.6363636363636364
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 8,
+              "positive_issuers": 3,
+              "eligible_both_up_events": 32,
+              "eligible_other_events": 30,
+              "both_up_minus_other_equal_issuer_mean": -0.002789066453229577,
+              "issuer_bootstrap_ci95": [
+                -0.031768150834690555,
+                0.027399880691813674
+              ]
+            }
+          },
+          "15": {
+            "group": {
+              "both_up": {
+                "events": 120,
+                "issuers": 19,
+                "net_mean": -0.016251559007551455,
+                "spy_mean": -0.00010177055793200626,
+                "excess_mean": -0.01614978844961945,
+                "excess_median": -0.015178727971158379,
+                "beat_spy_rate": 0.30833333333333335
+              },
+              "mixed_or_flat": {
+                "events": 21,
+                "issuers": 8,
+                "net_mean": 0.007139594506900636,
+                "spy_mean": 0.003091398393745461,
+                "excess_mean": 0.004048196113155174,
+                "excess_median": 0.013787977756251069,
+                "beat_spy_rate": 0.5238095238095238
+              },
+              "both_down": {
+                "events": 11,
+                "issuers": 6,
+                "net_mean": 0.01572981235769568,
+                "spy_mean": 0.009933931662302286,
+                "excess_mean": 0.005795880695393395,
+                "excess_median": 0.009873784379470507,
+                "beat_spy_rate": 0.6363636363636364
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 8,
+              "positive_issuers": 3,
+              "eligible_both_up_events": 32,
+              "eligible_other_events": 30,
+              "both_up_minus_other_equal_issuer_mean": -0.002768359904129868,
+              "issuer_bootstrap_ci95": [
+                -0.0316967593787215,
+                0.027351752445623018
+              ]
+            }
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "events": 73,
+      "issuers": 20,
+      "by_horizon": {
+        "1": {
+          "5": {
+            "group": {
+              "both_up": {
+                "events": 59,
+                "issuers": 18,
+                "net_mean": 0.0007789595566168683,
+                "spy_mean": -2.7173620756185548e-05,
+                "excess_mean": 0.000806133177373054,
+                "excess_median": 0.0012612108086713647,
+                "beat_spy_rate": 0.5084745762711864
+              },
+              "mixed_or_flat": {
+                "events": 8,
+                "issuers": 6,
+                "net_mean": 0.003736048593324673,
+                "spy_mean": 0.001768020429062489,
+                "excess_mean": 0.001968028164262184,
+                "excess_median": -0.009208278973084183,
+                "beat_spy_rate": 0.375
+              },
+              "both_down": {
+                "events": 6,
+                "issuers": 3,
+                "net_mean": -0.020710464204604668,
+                "spy_mean": -0.0007082958869394177,
+                "excess_mean": -0.020002168317665252,
+                "excess_median": -0.03563410894443886,
+                "beat_spy_rate": 0.3333333333333333
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 4,
+              "positive_issuers": 2,
+              "eligible_both_up_events": 7,
+              "eligible_other_events": 8,
+              "both_up_minus_other_equal_issuer_mean": -0.02299057208244478,
+              "issuer_bootstrap_ci95": [
+                -0.06763915410865823,
+                0.017496039297372135
+              ]
+            }
+          },
+          "15": {
+            "group": {
+              "both_up": {
+                "events": 59,
+                "issuers": 18,
+                "net_mean": -0.001220600302307438,
+                "spy_mean": -2.7173620756185548e-05,
+                "excess_mean": -0.0011934266815512525,
+                "excess_median": -0.0007493158315958759,
+                "beat_spy_rate": 0.4406779661016949
+              },
+              "mixed_or_flat": {
+                "events": 8,
+                "issuers": 6,
+                "net_mean": 0.001730580460169981,
+                "spy_mean": 0.001768020429062489,
+                "excess_mean": -3.743996889250811e-05,
+                "excess_median": -0.011194106552730954,
+                "beat_spy_rate": 0.375
+              },
+              "both_down": {
+                "events": 6,
+                "issuers": 3,
+                "net_mean": -0.022667088119748362,
+                "spy_mean": -0.0007082958869394177,
+                "excess_mean": -0.021958792232808944,
+                "excess_median": -0.03755012016231357,
+                "beat_spy_rate": 0.3333333333333333
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 4,
+              "positive_issuers": 2,
+              "eligible_both_up_events": 7,
+              "eligible_other_events": 8,
+              "both_up_minus_other_equal_issuer_mean": -0.0229431807968997,
+              "issuer_bootstrap_ci95": [
+                -0.06750858464289504,
+                0.017460966422639317
+              ]
+            }
+          }
+        },
+        "3": {
+          "5": {
+            "group": {
+              "both_up": {
+                "events": 59,
+                "issuers": 18,
+                "net_mean": -0.005612648738696335,
+                "spy_mean": 0.00213449740869978,
+                "excess_mean": -0.007747146147396114,
+                "excess_median": -0.016605060935899085,
+                "beat_spy_rate": 0.423728813559322
+              },
+              "mixed_or_flat": {
+                "events": 8,
+                "issuers": 6,
+                "net_mean": 0.01692856136305565,
+                "spy_mean": 0.007476292891300376,
+                "excess_mean": 0.009452268471755274,
+                "excess_median": 0.01969095633286222,
+                "beat_spy_rate": 0.625
+              },
+              "both_down": {
+                "events": 6,
+                "issuers": 3,
+                "net_mean": -0.0045819570896173945,
+                "spy_mean": 0.004609797470684203,
+                "excess_mean": -0.009191754560301598,
+                "excess_median": -0.023292418214879484,
+                "beat_spy_rate": 0.3333333333333333
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 4,
+              "positive_issuers": 1,
+              "eligible_both_up_events": 7,
+              "eligible_other_events": 8,
+              "both_up_minus_other_equal_issuer_mean": -0.03311166877312179,
+              "issuer_bootstrap_ci95": [
+                -0.07975053257175206,
+                0.010071202355148107
+              ]
+            }
+          },
+          "15": {
+            "group": {
+              "both_up": {
+                "events": 59,
+                "issuers": 18,
+                "net_mean": -0.0075994381419079125,
+                "spy_mean": 0.00213449740869978,
+                "excess_mean": -0.009733935550607692,
+                "excess_median": -0.018600463307727355,
+                "beat_spy_rate": 0.3559322033898305
+              },
+              "mixed_or_flat": {
+                "events": 8,
+                "issuers": 6,
+                "net_mean": 0.014896734543279055,
+                "spy_mean": 0.007476292891300376,
+                "excess_mean": 0.007420441651978679,
+                "excess_median": 0.0176370085267451,
+                "beat_spy_rate": 0.625
+              },
+              "both_down": {
+                "events": 6,
+                "issuers": 3,
+                "net_mean": -0.006570805818346126,
+                "spy_mean": 0.004609797470684203,
+                "excess_mean": -0.01118060328903033,
+                "excess_median": -0.025233256917059244,
+                "beat_spy_rate": 0.3333333333333333
+              }
+            },
+            "within_issuer": {
+              "comparable_issuers": 4,
+              "positive_issuers": 1,
+              "eligible_both_up_events": 7,
+              "eligible_other_events": 8,
+              "both_up_minus_other_equal_issuer_mean": -0.03304536164028979,
+              "issuer_bootstrap_ci95": [
+                -0.07958370570781163,
+                0.01004372201888569
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": "Fixed present-day panel. Original accession and filing date constrain the SEC's normalized XBRL records downloaded on December 1; historical publication and processing latency are unobserved. A periodic report often follows the earnings release. No archived consensus surprise. SIP daily opens/closes are execution proxies. Equal-weighted event effects with possible same-date market correlation are not portfolio returns. Small numbers of comparable issuers limit precision."
+}

@@ -16,6 +16,7 @@ def run_catalyst_reentry_day(
     equity=50000,
     cost_bps=2,
     as_of_slot=77,
+    session_exit_slot=77,
 ):
     """Use v1 through its actual exit, then accept only previously untriggered core setups.
 
@@ -30,6 +31,7 @@ def run_catalyst_reentry_day(
         equity=equity,
         cost_bps=cost_bps,
         as_of_slot=as_of_slot,
+        session_exit_slot=session_exit_slot,
     )
     result = dict(event, strategy_id=STRATEGY_ID)
     if (
@@ -59,6 +61,7 @@ def run_catalyst_reentry_day(
         equity=released_equity,
         cost_bps=cost_bps,
         as_of_slot=as_of_slot,
+        session_exit_slot=session_exit_slot,
         allow_opening_action=allow_action,
     )
     result.update(

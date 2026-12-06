@@ -1,0 +1,81 @@
+{
+  "symbol": "TSM",
+  "issuer": "Taiwan Semiconductor Manufacturing Company Limited",
+  "cik": "0001046179",
+  "report_end": "2026-09-30",
+  "management_guidance_publication_date": "2026-07-16",
+  "actual_publication_date": "2026-10-15",
+  "published_time_of_day": null,
+  "analyst_consensus": null,
+  "comparison_basis": "Issuer management guidance for the same quarter. TIFRS consolidated results. Revenue in USD billions, margins as percentages.",
+  "metrics": {
+    "revenue": {
+      "unit": "USD billions",
+      "actual": 46.72,
+      "guidance_low": 44.6,
+      "guidance_high": 45.8,
+      "outcome": "above",
+      "gap_from_range": 0.92,
+      "gap_unit": "USD billions",
+      "gap_pct_of_crossed_bound": 2.0087
+    },
+    "gross_margin": {
+      "unit": "percent",
+      "actual": 66.4,
+      "guidance_low": 65.0,
+      "guidance_high": 67.0,
+      "outcome": "within",
+      "gap_from_range": 0.0,
+      "gap_unit": "percentage points"
+    },
+    "operating_margin": {
+      "unit": "percent",
+      "actual": 58.7,
+      "guidance_low": 56.0,
+      "guidance_high": 58.0,
+      "outcome": "above",
+      "gap_from_range": 0.7,
+      "gap_unit": "percentage points"
+    }
+  },
+  "revenue_yoy_pct_by_currency": {
+    "USD": 41.2,
+    "TWD": 50.9
+  },
+  "version": "07ba684d31d0e80354f6c8f1e522a95248bf970717d56f9b8b39508e6de8d469",
+  "first_received_at_utc": "2026-12-01T15:31:22.830058+00:00",
+  "available_at_utc": "2026-12-01T15:32:53.426845+00:00",
+  "observation_kind": "initial_inventory",
+  "captured_at_utc": "2026-12-01T15:32:53.427408+00:00",
+  "sources": {
+    "prior_guidance": {
+      "issuer_page": {
+        "url": "https://investor.tsmc.com/english/quarterly-results/2026/q2",
+        "received_at_utc": "2026-12-01T15:32:52.939041+00:00",
+        "sha256": "b9cda86ed3dd7a8348aeb077aaab5f71d12c1f6a5a790c5fa7d53fe57f8bf75e",
+        "first_received_at_utc": "2026-12-01T15:31:19.266864+00:00"
+      },
+      "release_pdf": {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-07/a80d7933be643644081584087731f73b22ea5a2c/2Q26%20EarningsRelease.pdf",
+        "received_at_utc": "2026-12-01T15:32:53.064947+00:00",
+        "sha256": "67c8e14a5786449dc6cbc4e8e0472b8b56c33895e4c8abcdfe4f48ac5f60207e",
+        "first_received_at_utc": "2026-12-01T15:31:20.986324+00:00"
+      }
+    },
+    "actual": {
+      "issuer_page": {
+        "url": "https://investor.tsmc.com/english/quarterly-results/2026/q3",
+        "received_at_utc": "2026-12-01T15:32:53.208987+00:00",
+        "sha256": "73e5bdd9c5f1a318c3b86c8c5592befc6ea0d1667d94628f3472a307762147a9",
+        "first_received_at_utc": "2026-12-01T15:31:21.215393+00:00"
+      },
+      "release_pdf": {
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf",
+        "received_at_utc": "2026-12-01T15:32:53.333979+00:00",
+        "sha256": "c56119b240c1f7ba728c58228b14cb51d3a756d808af41e7d4b53b46ba29734a",
+        "first_received_at_utc": "2026-12-01T15:31:22.830058+00:00"
+      }
+    }
+  },
+  "historical_pipeline_receipt_verified": false
+}

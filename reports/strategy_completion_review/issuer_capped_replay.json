@@ -1,0 +1,3426 @@
+{
+  "status": "research_only",
+  "equity_reset_each_session": 50000,
+  "gross_limit": 0.95,
+  "symbol_limit": 0.7,
+  "universe": [
+    "NVDA",
+    "SNDK",
+    "TSLA"
+  ],
+  "costs_bps_per_side": [
+    5,
+    15
+  ],
+  "execution": "Parent opening signals and next-open fills, original lifecycle exits, whole shares, shared cash. Exposure tested on post-fee equity. No minimum deployment.",
+  "coverage": {
+    "first": "2025-03-24",
+    "last": "2026-11-19",
+    "recent_first": "2026-08-03",
+    "observed_issuer_slot_cards_at_5bp": {
+      "unknown_coverage": 330
+    }
+  },
+  "strict_news": "Requires signed, unopposed fresh receipt available at signal close, same-side relative strength and current turnover at least its 14-session same-clock median.",
+  "limitations": "Previously studied historical sessions. Strict headline coverage can be unknown. Price drift between entries is marked, with no forced rebalance. No borrowing fees, queue/impact model, or real fills.",
+  "private_daily_sha256": "020fa8ddb91578aea3192ab01f117b343b35e21405947de47fa1a359b80cc669",
+  "source_hashes": {
+    "news.jsonl.gz": "c4694f6b40edececc0bcc9c7fd627b784a31181871336fa7fdf34f004f8e838d",
+    "spy.json.gz": "80bff70119a0dc48758e1f9de931b31fc7edd20b85be92a4438b3eb33d5739fc",
+    "spy_closes.json.gz": "c8904d864dcda7a4ad46d9cef722691baa7f7d0a4829280470ba68ce23add974",
+    "211008_sip_full.json": "5ff71074b02df89648a97c7365852b715f9c20953ec600445de2ce91056e8b7a",
+    "final_protocol.json": "31e03a62218217813ecf1ae65744993493d807f5d597a634d7eaca935b526dc9",
+    "stock_archive_receipts": "061de93fd6e7b087b914e3a848792da19de90c125c87ecfe7601ba9fa91cd905",
+    "older_spy": "c1c0c0c8ddf083862b6b7058efe50e1637a1f31718ff0fb6e7b9b2a7588d1c89",
+    "semantic_projection": "aa032ad12e454a6b877b3a1ce238bb60791397c019c42fbf9087f9b588689400"
+  },
+  "canonical_daily_sha256": "45bc7a42103e78e54c49ea74f8b6bf5bff8cd4805f6b57c17f910accb39bd560",
+  "strict_news_receipt": "aa4489259928b84141c3101729e622ec095429de5e99012b9be2945cfbc00310",
+  "previous_public_control_reconciled_sessions_per_cost": 416,
+  "statistics": {
+    "5": {
+      "all": {
+        "base": {
+          "days": 416,
+          "mean": 49.52630209026466,
+          "median": 0.0,
+          "total": 20602.9416695501,
+          "winning_days": 121,
+          "losing_days": 139,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.29086538461538464,
+          "win_rate_traded_days": 0.4653846153846154,
+          "gain_days": {
+            "550": 49,
+            "2000": 10,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4640.831999450005,
+          "worst_usd": -1951.6511655000068,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.3128936048462068,
+          "max_drawdown_cumulative_fixed_size_usd": 10389.20975549995,
+          "worst_within_day_drawdown_usd": 3551.930085,
+          "fees_usd": 8728.157630450005,
+          "paired_vs_relative_strength": {
+            "mean": -17.841452881370216,
+            "total": -7422.04439865001,
+            "better": 54,
+            "worse": 97,
+            "tied": 265,
+            "block_bootstrap_mean_ci95": [
+              -41.5391100093539,
+              6.017286600600614
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 416,
+          "mean": 67.36775497163488,
+          "median": 0.0,
+          "total": 28024.98606820011,
+          "winning_days": 123,
+          "losing_days": 137,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2956730769230769,
+          "win_rate_traded_days": 0.47307692307692306,
+          "gain_days": {
+            "550": 58,
+            "2000": 15,
+            "3000": 4,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5450.12283,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.3593310566686612,
+          "max_drawdown_cumulative_fixed_size_usd": 11471.006687050009,
+          "worst_within_day_drawdown_usd": 4242.558174999991,
+          "fees_usd": 9327.661731800003,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 416,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 416,
+          "mean": 87.88557011887025,
+          "median": 0.0,
+          "total": 36560.39716945002,
+          "winning_days": 82,
+          "losing_days": 71,
+          "no_trade_days": 263,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.1971153846153846,
+          "win_rate_traded_days": 0.5359477124183006,
+          "gain_days": {
+            "550": 53,
+            "2000": 14,
+            "3000": 3,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4672.957134999997,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.6607194568686083,
+          "max_drawdown_cumulative_fixed_size_usd": 8289.798465500018,
+          "worst_within_day_drawdown_usd": 3687.033439999992,
+          "fees_usd": 5586.562730549999,
+          "paired_vs_relative_strength": {
+            "mean": 20.517815147235368,
+            "total": 8535.411101249912,
+            "better": 84,
+            "worse": 53,
+            "tied": 279,
+            "block_bootstrap_mean_ci95": [
+              -3.164339595345752,
+              39.08842049411639
+            ]
+          }
+        },
+        "activity": {
+          "days": 416,
+          "mean": 64.93641924134639,
+          "median": 0.0,
+          "total": 27013.5504044001,
+          "winning_days": 123,
+          "losing_days": 137,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2956730769230769,
+          "win_rate_traded_days": 0.47307692307692306,
+          "gain_days": {
+            "550": 57,
+            "2000": 15,
+            "3000": 4,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5450.12283,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.347137063390773,
+          "max_drawdown_cumulative_fixed_size_usd": 11306.340169550007,
+          "worst_within_day_drawdown_usd": 3551.930085,
+          "fees_usd": 9350.6675956,
+          "paired_vs_relative_strength": {
+            "mean": -2.4313357302884855,
+            "total": -1011.4356638000099,
+            "better": 3,
+            "worse": 9,
+            "tied": 404,
+            "block_bootstrap_mean_ci95": [
+              -5.4888752692758915,
+              0.6397553367487845
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 416,
+          "mean": 64.93641924134639,
+          "median": 0.0,
+          "total": 27013.5504044001,
+          "winning_days": 123,
+          "losing_days": 137,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2956730769230769,
+          "win_rate_traded_days": 0.47307692307692306,
+          "gain_days": {
+            "550": 57,
+            "2000": 15,
+            "3000": 4,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5450.12283,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.347137063390773,
+          "max_drawdown_cumulative_fixed_size_usd": 11306.340169550007,
+          "worst_within_day_drawdown_usd": 3551.930085,
+          "fees_usd": 9350.6675956,
+          "paired_vs_relative_strength": {
+            "mean": -2.4313357302884855,
+            "total": -1011.4356638000099,
+            "better": 3,
+            "worse": 9,
+            "tied": 404,
+            "block_bootstrap_mean_ci95": [
+              -5.4888752692758915,
+              0.6397553367487845
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 416,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 416,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -67.36775497163488,
+            "total": -28024.98606820011,
+            "better": 137,
+            "worse": 123,
+            "tied": 156,
+            "block_bootstrap_mean_ci95": [
+              -147.39619886202848,
+              12.279982633418904
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 416,
+          "mean": 89.78036131430332,
+          "median": 0.0,
+          "total": 37348.63030675018,
+          "winning_days": 122,
+          "losing_days": 138,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2932692307692308,
+          "win_rate_traded_days": 0.46923076923076923,
+          "gain_days": {
+            "550": 62,
+            "2000": 20,
+            "3000": 9,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 4,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5851.451179450007,
+          "worst_usd": -2954.2849425000095,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.4464671366465178,
+          "max_drawdown_cumulative_fixed_size_usd": 12127.612665499975,
+          "worst_within_day_drawdown_usd": 4545.053005000002,
+          "fees_usd": 10202.58339325,
+          "paired_vs_relative_strength": {
+            "mean": 22.41260634266844,
+            "total": 9323.64423855007,
+            "better": 74,
+            "worse": 71,
+            "tied": 271,
+            "block_bootstrap_mean_ci95": [
+              8.0883768274279,
+              35.66528660645108
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 416,
+          "mean": 95.2298372685099,
+          "median": 0.0,
+          "total": 39615.612303700116,
+          "winning_days": 123,
+          "losing_days": 147,
+          "no_trade_days": 146,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2956730769230769,
+          "win_rate_traded_days": 0.45555555555555555,
+          "gain_days": {
+            "550": 64,
+            "2000": 21,
+            "3000": 9,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 4,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5851.451179450007,
+          "worst_usd": -2954.2849425000095,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.471175468205246,
+          "max_drawdown_cumulative_fixed_size_usd": 12127.612665499975,
+          "worst_within_day_drawdown_usd": 4545.053005000002,
+          "fees_usd": 10510.868296300005,
+          "paired_vs_relative_strength": {
+            "mean": 27.862082296875016,
+            "total": 11590.626235500007,
+            "better": 77,
+            "worse": 82,
+            "tied": 257,
+            "block_bootstrap_mean_ci95": [
+              4.857852135306498,
+              39.58402423259897
+            ]
+          }
+        }
+      },
+      "older1": {
+        "base": {
+          "days": 167,
+          "mean": 24.84348639371299,
+          "median": 0.0,
+          "total": 4148.862227750069,
+          "winning_days": 43,
+          "losing_days": 64,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25748502994011974,
+          "win_rate_traded_days": 0.40186915887850466,
+          "gain_days": {
+            "550": 20,
+            "2000": 4,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2948.5520174999983,
+          "worst_usd": -1776.1958549999981,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.1352707812729081,
+          "max_drawdown_cumulative_fixed_size_usd": 10389.20975549995,
+          "worst_within_day_drawdown_usd": 2216.0597175000003,
+          "fees_usd": 3618.523272250001,
+          "paired_vs_relative_strength": {
+            "mean": -7.330250925748042,
+            "total": -1224.151904599923,
+            "better": 27,
+            "worse": 39,
+            "tied": 101,
+            "block_bootstrap_mean_ci95": [
+              -58.347118361136765,
+              33.366616904521145
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 167,
+          "mean": 32.17373731946103,
+          "median": 0.0,
+          "total": 5373.014132349992,
+          "winning_days": 45,
+          "losing_days": 62,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2694610778443114,
+          "win_rate_traded_days": 0.4205607476635514,
+          "gain_days": {
+            "550": 22,
+            "2000": 8,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3944.1769524999836,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.144118568618027,
+          "max_drawdown_cumulative_fixed_size_usd": 11471.006687050009,
+          "worst_within_day_drawdown_usd": 3109.355107500007,
+          "fees_usd": 3889.84976765,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 167,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 167,
+          "mean": 72.29375394041915,
+          "median": 0.0,
+          "total": 12073.056908049999,
+          "winning_days": 33,
+          "losing_days": 34,
+          "no_trade_days": 100,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.19760479041916168,
+          "win_rate_traded_days": 0.4925373134328358,
+          "gain_days": {
+            "550": 20,
+            "2000": 8,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3944.1769524999836,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.4427952082304327,
+          "max_drawdown_cumulative_fixed_size_usd": 8289.798465500018,
+          "worst_within_day_drawdown_usd": 3109.355107500007,
+          "fees_usd": 2458.4207919500004,
+          "paired_vs_relative_strength": {
+            "mean": 40.120016620958125,
+            "total": 6700.042775700007,
+            "better": 34,
+            "worse": 15,
+            "tied": 118,
+            "block_bootstrap_mean_ci95": [
+              15.032507310905759,
+              66.16984933140704
+            ]
+          }
+        },
+        "activity": {
+          "days": 167,
+          "mean": 29.24056556916154,
+          "median": 0.0,
+          "total": 4883.174450049977,
+          "winning_days": 45,
+          "losing_days": 62,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2694610778443114,
+          "win_rate_traded_days": 0.4205607476635514,
+          "gain_days": {
+            "550": 21,
+            "2000": 8,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3944.1769524999836,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.1320226006041196,
+          "max_drawdown_cumulative_fixed_size_usd": 11306.340169550007,
+          "worst_within_day_drawdown_usd": 3109.355107500007,
+          "fees_usd": 3900.90484995,
+          "paired_vs_relative_strength": {
+            "mean": -2.93317175029949,
+            "total": -489.83968230001483,
+            "better": 2,
+            "worse": 5,
+            "tied": 160,
+            "block_bootstrap_mean_ci95": [
+              -10.080988375329666,
+              3.025937606736531
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 167,
+          "mean": 29.24056556916154,
+          "median": 0.0,
+          "total": 4883.174450049977,
+          "winning_days": 45,
+          "losing_days": 62,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2694610778443114,
+          "win_rate_traded_days": 0.4205607476635514,
+          "gain_days": {
+            "550": 21,
+            "2000": 8,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3944.1769524999836,
+          "worst_usd": -2773.0404675000027,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.1320226006041196,
+          "max_drawdown_cumulative_fixed_size_usd": 11306.340169550007,
+          "worst_within_day_drawdown_usd": 3109.355107500007,
+          "fees_usd": 3900.90484995,
+          "paired_vs_relative_strength": {
+            "mean": -2.93317175029949,
+            "total": -489.83968230001483,
+            "better": 2,
+            "worse": 5,
+            "tied": 160,
+            "block_bootstrap_mean_ci95": [
+              -10.080988375329666,
+              3.025937606736531
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 167,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 167,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -32.17373731946103,
+            "total": -5373.014132349992,
+            "better": 62,
+            "worse": 45,
+            "tied": 60,
+            "block_bootstrap_mean_ci95": [
+              -211.1332564856433,
+              109.08129101369721
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 167,
+          "mean": 51.9993258577847,
+          "median": 0.0,
+          "total": 8683.887418250044,
+          "winning_days": 43,
+          "losing_days": 64,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25748502994011974,
+          "win_rate_traded_days": 0.40186915887850466,
+          "gain_days": {
+            "550": 25,
+            "2000": 9,
+            "3000": 5,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4192.5638225,
+          "worst_usd": -2954.2849425000095,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.213622606014129,
+          "max_drawdown_cumulative_fixed_size_usd": 12127.612665499975,
+          "worst_within_day_drawdown_usd": 3487.2877725,
+          "fees_usd": 4305.07268175,
+          "paired_vs_relative_strength": {
+            "mean": 19.825588538323665,
+            "total": 3310.873285900052,
+            "better": 27,
+            "worse": 36,
+            "tied": 104,
+            "block_bootstrap_mean_ci95": [
+              -4.708599021025047,
+              48.91644756371295
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 167,
+          "mean": 51.9993258577847,
+          "median": 0.0,
+          "total": 8683.887418250044,
+          "winning_days": 43,
+          "losing_days": 64,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25748502994011974,
+          "win_rate_traded_days": 0.40186915887850466,
+          "gain_days": {
+            "550": 25,
+            "2000": 9,
+            "3000": 5,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4192.5638225,
+          "worst_usd": -2954.2849425000095,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.213622606014129,
+          "max_drawdown_cumulative_fixed_size_usd": 12127.612665499975,
+          "worst_within_day_drawdown_usd": 3487.2877725,
+          "fees_usd": 4305.07268175,
+          "paired_vs_relative_strength": {
+            "mean": 19.825588538323665,
+            "total": 3310.873285900052,
+            "better": 27,
+            "worse": 36,
+            "tied": 104,
+            "block_bootstrap_mean_ci95": [
+              -4.708599021025047,
+              48.91644756371295
+            ]
+          }
+        }
+      },
+      "older2": {
+        "base": {
+          "days": 106,
+          "mean": 113.02170409433948,
+          "median": 0.0,
+          "total": 11980.300633999985,
+          "winning_days": 33,
+          "losing_days": 35,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3113207547169811,
+          "win_rate_traded_days": 0.4852941176470588,
+          "gain_days": {
+            "550": 13,
+            "2000": 4,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4640.831999450005,
+          "worst_usd": -1780.0132849999936,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-21",
+          "profit_factor": 1.7528604491951787,
+          "max_drawdown_cumulative_fixed_size_usd": 4105.173094750004,
+          "worst_within_day_drawdown_usd": 3551.930085,
+          "fees_usd": 2262.923366,
+          "paired_vs_relative_strength": {
+            "mean": -21.99038273632096,
+            "total": -2330.980570050022,
+            "better": 13,
+            "worse": 21,
+            "tied": 72,
+            "block_bootstrap_mean_ci95": [
+              -52.45098307195801,
+              9.214393527310916
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 106,
+          "mean": 135.01208683066045,
+          "median": 0.0,
+          "total": 14311.281204050007,
+          "winning_days": 33,
+          "losing_days": 35,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3113207547169811,
+          "win_rate_traded_days": 0.4852941176470588,
+          "gain_days": {
+            "550": 17,
+            "2000": 5,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5450.12283,
+          "worst_usd": -2522.732379999994,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.7527563300352875,
+          "max_drawdown_cumulative_fixed_size_usd": 4638.487274249994,
+          "worst_within_day_drawdown_usd": 4242.558174999991,
+          "fees_usd": 2388.05709595,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 106,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 106,
+          "mean": 108.50452941462208,
+          "median": 0.0,
+          "total": 11501.48011794994,
+          "winning_days": 19,
+          "losing_days": 15,
+          "no_trade_days": 72,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.1792452830188679,
+          "win_rate_traded_days": 0.5588235294117647,
+          "gain_days": {
+            "550": 14,
+            "2000": 4,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4672.957134999997,
+          "worst_usd": -2522.732379999994,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.8295657326796406,
+          "max_drawdown_cumulative_fixed_size_usd": 4654.8887100000065,
+          "worst_within_day_drawdown_usd": 3687.033439999992,
+          "fees_usd": 1215.8037820499999,
+          "paired_vs_relative_strength": {
+            "mean": -26.507557416038356,
+            "total": -2809.8010861000657,
+            "better": 24,
+            "worse": 18,
+            "tied": 64,
+            "block_bootstrap_mean_ci95": [
+              -83.89292131652158,
+              29.60248999831363
+            ]
+          }
+        },
+        "activity": {
+          "days": 106,
+          "mean": 136.04433508537753,
+          "median": 0.0,
+          "total": 14420.699519050017,
+          "winning_days": 33,
+          "losing_days": 35,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3113207547169811,
+          "win_rate_traded_days": 0.4852941176470588,
+          "gain_days": {
+            "550": 17,
+            "2000": 5,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5450.12283,
+          "worst_usd": -2522.732379999994,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.7629023139927158,
+          "max_drawdown_cumulative_fixed_size_usd": 4529.068959249984,
+          "worst_within_day_drawdown_usd": 3551.930085,
+          "fees_usd": 2387.00878095,
+          "paired_vs_relative_strength": {
+            "mean": 1.0322482547170746,
+            "total": 109.4183150000099,
+            "better": 1,
+            "worse": 0,
+            "tied": 105,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              2.064496509434149
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 106,
+          "mean": 136.04433508537753,
+          "median": 0.0,
+          "total": 14420.699519050017,
+          "winning_days": 33,
+          "losing_days": 35,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3113207547169811,
+          "win_rate_traded_days": 0.4852941176470588,
+          "gain_days": {
+            "550": 17,
+            "2000": 5,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5450.12283,
+          "worst_usd": -2522.732379999994,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.7629023139927158,
+          "max_drawdown_cumulative_fixed_size_usd": 4529.068959249984,
+          "worst_within_day_drawdown_usd": 3551.930085,
+          "fees_usd": 2387.00878095,
+          "paired_vs_relative_strength": {
+            "mean": 1.0322482547170746,
+            "total": 109.4183150000099,
+            "better": 1,
+            "worse": 0,
+            "tied": 105,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              2.064496509434149
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 106,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 106,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -135.01208683066045,
+            "total": -14311.281204050007,
+            "better": 35,
+            "worse": 33,
+            "tied": 38,
+            "block_bootstrap_mean_ci95": [
+              -252.2092056769698,
+              14.760733498053334
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 106,
+          "mean": 168.40867205094406,
+          "median": 0.0,
+          "total": 17851.319237400072,
+          "winning_days": 34,
+          "losing_days": 34,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.32075471698113206,
+          "win_rate_traded_days": 0.5,
+          "gain_days": {
+            "550": 17,
+            "2000": 7,
+            "3000": 3,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5851.451179450007,
+          "worst_usd": -2702.9275500000003,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.8952921970134518,
+          "max_drawdown_cumulative_fixed_size_usd": 4648.910564649996,
+          "worst_within_day_drawdown_usd": 4545.053005000002,
+          "fees_usd": 2578.6035626,
+          "paired_vs_relative_strength": {
+            "mean": 33.39658522028363,
+            "total": 3540.0380333500652,
+            "better": 18,
+            "worse": 16,
+            "tied": 72,
+            "block_bootstrap_mean_ci95": [
+              9.519814079894305,
+              58.68474053798261
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 106,
+          "mean": 168.40867205094406,
+          "median": 0.0,
+          "total": 17851.319237400072,
+          "winning_days": 34,
+          "losing_days": 34,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.32075471698113206,
+          "win_rate_traded_days": 0.5,
+          "gain_days": {
+            "550": 17,
+            "2000": 7,
+            "3000": 3,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5851.451179450007,
+          "worst_usd": -2702.9275500000003,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.8952921970134518,
+          "max_drawdown_cumulative_fixed_size_usd": 4648.910564649996,
+          "worst_within_day_drawdown_usd": 4545.053005000002,
+          "fees_usd": 2578.6035626,
+          "paired_vs_relative_strength": {
+            "mean": 33.39658522028363,
+            "total": 3540.0380333500652,
+            "better": 18,
+            "worse": 16,
+            "tied": 72,
+            "block_bootstrap_mean_ci95": [
+              9.519814079894305,
+              58.68474053798261
+            ]
+          }
+        }
+      },
+      "development": {
+        "base": {
+          "days": 65,
+          "mean": 12.601966590001114,
+          "median": 0.0,
+          "total": 819.1278283500724,
+          "winning_days": 19,
+          "losing_days": 17,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2923076923076923,
+          "win_rate_traded_days": 0.5277777777777778,
+          "gain_days": {
+            "550": 9,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2163.2510249000043,
+          "worst_usd": -1951.6511655000068,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.0699048738599655,
+          "max_drawdown_cumulative_fixed_size_usd": 4691.896910649972,
+          "worst_within_day_drawdown_usd": 2977.33020750001,
+          "fees_usd": 1225.2582716499996,
+          "paired_vs_relative_strength": {
+            "mean": -35.38573690461557,
+            "total": -2300.072898800012,
+            "better": 7,
+            "worse": 17,
+            "tied": 41,
+            "block_bootstrap_mean_ci95": [
+              -104.41017108348161,
+              39.93072209957552
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 65,
+          "mean": 47.98770349461668,
+          "median": 0.0,
+          "total": 3119.2007271500843,
+          "winning_days": 19,
+          "losing_days": 17,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2923076923076923,
+          "win_rate_traded_days": 0.5277777777777778,
+          "gain_days": {
+            "550": 11,
+            "2000": 1,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3019.1526539999904,
+          "worst_usd": -1951.6511655000068,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.235042784075783,
+          "max_drawdown_cumulative_fixed_size_usd": 5635.076800849987,
+          "worst_within_day_drawdown_usd": 2977.33020750001,
+          "fees_usd": 1322.44957285,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 65,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 65,
+          "mean": 84.17147991230853,
+          "median": 0.0,
+          "total": 5471.146194300054,
+          "winning_days": 14,
+          "losing_days": 11,
+          "no_trade_days": 40,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2153846153846154,
+          "win_rate_traded_days": 0.56,
+          "gain_days": {
+            "550": 11,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2957.753579999997,
+          "worst_usd": -1932.8894999999902,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-05-01",
+          "profit_factor": 1.5681775111918443,
+          "max_drawdown_cumulative_fixed_size_usd": 4934.26583289999,
+          "worst_within_day_drawdown_usd": 2882.3055391500093,
+          "fees_usd": 918.1292056999999,
+          "paired_vs_relative_strength": {
+            "mean": 36.183776417691845,
+            "total": 2351.9454671499698,
+            "better": 10,
+            "worse": 7,
+            "tied": 48,
+            "block_bootstrap_mean_ci95": [
+              -38.08972236209615,
+              77.46424688946112
+            ]
+          }
+        },
+        "activity": {
+          "days": 65,
+          "mean": 44.45062841230896,
+          "median": 0.0,
+          "total": 2889.2908468000824,
+          "winning_days": 19,
+          "losing_days": 17,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2923076923076923,
+          "win_rate_traded_days": 0.5277777777777778,
+          "gain_days": {
+            "550": 11,
+            "2000": 1,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3019.1526539999904,
+          "worst_usd": -1951.6511655000068,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.2140106314502175,
+          "max_drawdown_cumulative_fixed_size_usd": 5864.986681199989,
+          "worst_within_day_drawdown_usd": 2977.33020750001,
+          "fees_usd": 1325.5987532000001,
+          "paired_vs_relative_strength": {
+            "mean": -3.5370750823077217,
+            "total": -229.9098803500019,
+            "better": 0,
+            "worse": 2,
+            "tied": 63,
+            "block_bootstrap_mean_ci95": [
+              -10.611225246923166,
+              0.0
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 65,
+          "mean": 44.45062841230896,
+          "median": 0.0,
+          "total": 2889.2908468000824,
+          "winning_days": 19,
+          "losing_days": 17,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2923076923076923,
+          "win_rate_traded_days": 0.5277777777777778,
+          "gain_days": {
+            "550": 11,
+            "2000": 1,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3019.1526539999904,
+          "worst_usd": -1951.6511655000068,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.2140106314502175,
+          "max_drawdown_cumulative_fixed_size_usd": 5864.986681199989,
+          "worst_within_day_drawdown_usd": 2977.33020750001,
+          "fees_usd": 1325.5987532000001,
+          "paired_vs_relative_strength": {
+            "mean": -3.5370750823077217,
+            "total": -229.9098803500019,
+            "better": 0,
+            "worse": 2,
+            "tied": 63,
+            "block_bootstrap_mean_ci95": [
+              -10.611225246923166,
+              0.0
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 65,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 65,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -47.98770349461668,
+            "total": -3119.2007271500843,
+            "better": 17,
+            "worse": 19,
+            "tied": 29,
+            "block_bootstrap_mean_ci95": [
+              -240.39363162817497,
+              122.11809347196098
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 65,
+          "mean": 77.31187526000151,
+          "median": 0.0,
+          "total": 5025.271891900098,
+          "winning_days": 19,
+          "losing_days": 17,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2923076923076923,
+          "win_rate_traded_days": 0.5277777777777778,
+          "gain_days": {
+            "550": 11,
+            "2000": 3,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3136.2524791000033,
+          "worst_usd": -2061.748800000001,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-05-01",
+          "profit_factor": 1.3589494855994588,
+          "max_drawdown_cumulative_fixed_size_usd": 6098.091655749966,
+          "worst_within_day_drawdown_usd": 2991.670271649993,
+          "fees_usd": 1435.7263081,
+          "paired_vs_relative_strength": {
+            "mean": 29.32417176538483,
+            "total": 1906.0711647500138,
+            "better": 15,
+            "worse": 9,
+            "tied": 41,
+            "block_bootstrap_mean_ci95": [
+              -5.941731404116144,
+              70.47912977905769
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 65,
+          "mean": 81.41342246461606,
+          "median": 0.0,
+          "total": 5291.872460200044,
+          "winning_days": 19,
+          "losing_days": 24,
+          "no_trade_days": 22,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2923076923076923,
+          "win_rate_traded_days": 0.4418604651162791,
+          "gain_days": {
+            "550": 12,
+            "2000": 3,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3136.2524791000033,
+          "worst_usd": -2061.748800000001,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-05-01",
+          "profit_factor": 1.3744398766409947,
+          "max_drawdown_cumulative_fixed_size_usd": 5352.2599415499935,
+          "worst_within_day_drawdown_usd": 2991.670271649993,
+          "fees_usd": 1645.7247398000002,
+          "paired_vs_relative_strength": {
+            "mean": 33.42571896999938,
+            "total": 2172.6717330499596,
+            "better": 17,
+            "worse": 17,
+            "tied": 31,
+            "block_bootstrap_mean_ci95": [
+              -28.95311140919346,
+              89.14239143869214
+            ]
+          }
+        }
+      },
+      "evaluation": {
+        "base": {
+          "days": 78,
+          "mean": 46.85449973653811,
+          "median": 0.0,
+          "total": 3654.6509794499725,
+          "winning_days": 26,
+          "losing_days": 23,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3333333333333333,
+          "win_rate_traded_days": 0.5306122448979592,
+          "gain_days": {
+            "550": 7,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2839.3054588000014,
+          "worst_usd": -663.6360750000022,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-22",
+          "profit_factor": 1.4843875217408518,
+          "max_drawdown_cumulative_fixed_size_usd": 3447.2008291500024,
+          "worst_within_day_drawdown_usd": 2055.5552999999927,
+          "fees_usd": 1621.45272055,
+          "paired_vs_relative_strength": {
+            "mean": -20.087679810257097,
+            "total": -1566.8390252000536,
+            "better": 7,
+            "worse": 20,
+            "tied": 51,
+            "block_bootstrap_mean_ci95": [
+              -48.462935489296044,
+              11.252564714165668
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 78,
+          "mean": 66.9421795467952,
+          "median": 0.0,
+          "total": 5221.490004650026,
+          "winning_days": 26,
+          "losing_days": 23,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3333333333333333,
+          "win_rate_traded_days": 0.5306122448979592,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2970.233438650015,
+          "worst_usd": -674.9520225000015,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-09-17",
+          "profit_factor": 1.6195709682612107,
+          "max_drawdown_cumulative_fixed_size_usd": 3860.8977063499915,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 1727.3052953499996,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 78,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 78,
+          "mean": 96.34248652756446,
+          "median": 0.0,
+          "total": 7514.7139491500275,
+          "winning_days": 16,
+          "losing_days": 11,
+          "no_trade_days": 51,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.20512820512820512,
+          "win_rate_traded_days": 0.5925925925925926,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2890.912523100007,
+          "worst_usd": -850.5662499999962,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-19",
+          "profit_factor": 2.642589792497406,
+          "max_drawdown_cumulative_fixed_size_usd": 1825.7486474999896,
+          "worst_within_day_drawdown_usd": 2144.071799999998,
+          "fees_usd": 994.2089508500002,
+          "paired_vs_relative_strength": {
+            "mean": 29.400306980769248,
+            "total": 2293.2239445000014,
+            "better": 16,
+            "worse": 13,
+            "tied": 49,
+            "block_bootstrap_mean_ci95": [
+              -6.014401259791875,
+              63.89601368469509
+            ]
+          }
+        },
+        "activity": {
+          "days": 78,
+          "mean": 61.79981523717978,
+          "median": 0.0,
+          "total": 4820.385588500023,
+          "winning_days": 26,
+          "losing_days": 23,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3333333333333333,
+          "win_rate_traded_days": 0.5306122448979592,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2970.233438650015,
+          "worst_usd": -674.9520225000015,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-09-17",
+          "profit_factor": 1.5719767659805226,
+          "max_drawdown_cumulative_fixed_size_usd": 3900.7921788500025,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 1737.1552115,
+          "paired_vs_relative_strength": {
+            "mean": -5.142364309615425,
+            "total": -401.1044161500031,
+            "better": 0,
+            "worse": 2,
+            "tied": 76,
+            "block_bootstrap_mean_ci95": [
+              -9.773261023076861,
+              0.0
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 78,
+          "mean": 61.79981523717978,
+          "median": 0.0,
+          "total": 4820.385588500023,
+          "winning_days": 26,
+          "losing_days": 23,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3333333333333333,
+          "win_rate_traded_days": 0.5306122448979592,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2970.233438650015,
+          "worst_usd": -674.9520225000015,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-09-17",
+          "profit_factor": 1.5719767659805226,
+          "max_drawdown_cumulative_fixed_size_usd": 3900.7921788500025,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 1737.1552115,
+          "paired_vs_relative_strength": {
+            "mean": -5.142364309615425,
+            "total": -401.1044161500031,
+            "better": 0,
+            "worse": 2,
+            "tied": 76,
+            "block_bootstrap_mean_ci95": [
+              -9.773261023076861,
+              0.0
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 78,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 78,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -66.9421795467952,
+            "total": -5221.490004650026,
+            "better": 23,
+            "worse": 26,
+            "tied": 29,
+            "block_bootstrap_mean_ci95": [
+              -194.21780661413604,
+              53.90645149110609
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 78,
+          "mean": 74.20707383589699,
+          "median": 0.0,
+          "total": 5788.151759199965,
+          "winning_days": 26,
+          "losing_days": 23,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.3333333333333333,
+          "win_rate_traded_days": 0.5306122448979592,
+          "gain_days": {
+            "550": 9,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2970.233438650015,
+          "worst_usd": -846.2022675000044,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-22",
+          "profit_factor": 1.6385824204780735,
+          "max_drawdown_cumulative_fixed_size_usd": 4190.640438250004,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 1883.1808408000004,
+          "paired_vs_relative_strength": {
+            "mean": 7.264894289101787,
+            "total": 566.6617545499394,
+            "better": 14,
+            "worse": 10,
+            "tied": 54,
+            "block_bootstrap_mean_ci95": [
+              -8.340290253958793,
+              22.136320926858286
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 78,
+          "mean": 99.85298958781995,
+          "median": 0.0,
+          "total": 7788.533187849956,
+          "winning_days": 27,
+          "losing_days": 25,
+          "no_trade_days": 26,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.34615384615384615,
+          "win_rate_traded_days": 0.5192307692307693,
+          "gain_days": {
+            "550": 10,
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2970.233438650015,
+          "worst_usd": -846.2022675000044,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-22",
+          "profit_factor": 1.8324828587330704,
+          "max_drawdown_cumulative_fixed_size_usd": 4563.005093250016,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 1981.4673121500005,
+          "paired_vs_relative_strength": {
+            "mean": 32.910810041024746,
+            "total": 2567.0431831999304,
+            "better": 15,
+            "worse": 13,
+            "tied": 50,
+            "block_bootstrap_mean_ci95": [
+              -29.724578620689623,
+              57.577741502579315
+            ]
+          }
+        }
+      }
+    },
+    "15": {
+      "all": {
+        "base": {
+          "days": 416,
+          "mean": 7.487972590745096,
+          "median": 0.0,
+          "total": 3114.9965977499596,
+          "winning_days": 109,
+          "losing_days": 151,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2620192307692308,
+          "win_rate_traded_days": 0.41923076923076924,
+          "gain_days": {
+            "550": 47,
+            "2000": 10,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4539.26455585003,
+          "worst_usd": -2021.9554965000134,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.041317843147985,
+          "max_drawdown_cumulative_fixed_size_usd": 16832.12112884994,
+          "worst_within_day_drawdown_usd": 3600.0209650000106,
+          "fees_usd": 26166.72030224998,
+          "paired_vs_relative_strength": {
+            "mean": -14.962847506009613,
+            "total": -6224.544562499999,
+            "better": 56,
+            "worse": 95,
+            "tied": 265,
+            "block_bootstrap_mean_ci95": [
+              -38.67281183775821,
+              9.324873939360396
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 416,
+          "mean": 22.450820096754708,
+          "median": 0.0,
+          "total": 9339.541160249959,
+          "winning_days": 114,
+          "losing_days": 146,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27403846153846156,
+          "win_rate_traded_days": 0.43846153846153846,
+          "gain_days": {
+            "550": 51,
+            "2000": 13,
+            "3000": 3,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 3,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5357.568490000005,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.1061813126159843,
+          "max_drawdown_cumulative_fixed_size_usd": 18309.02173815002,
+          "worst_within_day_drawdown_usd": 4297.344459999986,
+          "fees_usd": 27922.31493974998,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 416,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 416,
+          "mean": 61.21065106394205,
+          "median": 0.0,
+          "total": 25463.630842599894,
+          "winning_days": 80,
+          "losing_days": 73,
+          "no_trade_days": 263,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.19230769230769232,
+          "win_rate_traded_days": 0.5228758169934641,
+          "gain_days": {
+            "550": 48,
+            "2000": 13,
+            "3000": 3,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4607.93140500001,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.4206883060885456,
+          "max_drawdown_cumulative_fixed_size_usd": 9655.228404700072,
+          "worst_within_day_drawdown_usd": 3725.3403199999957,
+          "fees_usd": 16730.529557400005,
+          "paired_vs_relative_strength": {
+            "mean": 38.75983096718734,
+            "total": 16124.089682349935,
+            "better": 92,
+            "worse": 45,
+            "tied": 279,
+            "block_bootstrap_mean_ci95": [
+              14.969719633116014,
+              57.76077634498795
+            ]
+          }
+        },
+        "activity": {
+          "days": 416,
+          "mean": 19.935687810095942,
+          "median": 0.0,
+          "total": 8293.246128999912,
+          "winning_days": 113,
+          "losing_days": 147,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27163461538461536,
+          "win_rate_traded_days": 0.4346153846153846,
+          "gain_days": {
+            "550": 51,
+            "2000": 13,
+            "3000": 3,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 3,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5357.568490000005,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.0944259402362575,
+          "max_drawdown_cumulative_fixed_size_usd": 18059.029573900007,
+          "worst_within_day_drawdown_usd": 3600.0209650000106,
+          "fees_usd": 27992.680070999984,
+          "paired_vs_relative_strength": {
+            "mean": -2.515132286658767,
+            "total": -1046.295031250047,
+            "better": 3,
+            "worse": 9,
+            "tied": 404,
+            "block_bootstrap_mean_ci95": [
+              -5.696940194600648,
+              0.6766688868119527
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 416,
+          "mean": 19.935687810095942,
+          "median": 0.0,
+          "total": 8293.246128999912,
+          "winning_days": 113,
+          "losing_days": 147,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27163461538461536,
+          "win_rate_traded_days": 0.4346153846153846,
+          "gain_days": {
+            "550": 51,
+            "2000": 13,
+            "3000": 3,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 3,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5357.568490000005,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.0944259402362575,
+          "max_drawdown_cumulative_fixed_size_usd": 18059.029573900007,
+          "worst_within_day_drawdown_usd": 3600.0209650000106,
+          "fees_usd": 27992.680070999984,
+          "paired_vs_relative_strength": {
+            "mean": -2.515132286658767,
+            "total": -1046.295031250047,
+            "better": 3,
+            "worse": 9,
+            "tied": 404,
+            "block_bootstrap_mean_ci95": [
+              -5.696940194600648,
+              0.6766688868119527
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 416,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 416,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -22.450820096754708,
+            "total": -9339.541160249959,
+            "better": 146,
+            "worse": 114,
+            "tied": 156,
+            "block_bootstrap_mean_ci95": [
+              -102.65140673373821,
+              56.39190907054392
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 416,
+          "mean": 40.74866411057694,
+          "median": 0.0,
+          "total": 16951.444270000007,
+          "winning_days": 112,
+          "losing_days": 148,
+          "no_trade_days": 156,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2692307692307692,
+          "win_rate_traded_days": 0.4307692307692308,
+          "gain_days": {
+            "550": 58,
+            "2000": 19,
+            "3000": 7,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 5,
+            "3000": 1,
+            "10000": 0
+          },
+          "best_usd": 5748.739413349998,
+          "worst_usd": -3025.824827500008,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.179543564733218,
+          "max_drawdown_cumulative_fixed_size_usd": 19327.524121799994,
+          "worst_within_day_drawdown_usd": 4593.589725000005,
+          "fees_usd": 30581.84132999998,
+          "paired_vs_relative_strength": {
+            "mean": 18.297844013822232,
+            "total": 7611.903109750048,
+            "better": 71,
+            "worse": 74,
+            "tied": 271,
+            "block_bootstrap_mean_ci95": [
+              4.2587698265415135,
+              31.369265430694234
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 416,
+          "mean": 44.666316715384625,
+          "median": 0.0,
+          "total": 18581.187753600003,
+          "winning_days": 113,
+          "losing_days": 157,
+          "no_trade_days": 146,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27163461538461536,
+          "win_rate_traded_days": 0.4185185185185185,
+          "gain_days": {
+            "550": 59,
+            "2000": 21,
+            "3000": 7,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 5,
+            "3000": 1,
+            "10000": 0
+          },
+          "best_usd": 5748.739413349998,
+          "worst_usd": -3025.824827500008,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.195104426616829,
+          "max_drawdown_cumulative_fixed_size_usd": 19327.524121799994,
+          "worst_within_day_drawdown_usd": 4593.589725000005,
+          "fees_usd": 31506.836246399987,
+          "paired_vs_relative_strength": {
+            "mean": 22.215496618629913,
+            "total": 9241.646593350044,
+            "better": 72,
+            "worse": 87,
+            "tied": 257,
+            "block_bootstrap_mean_ci95": [
+              -0.10686192296243104,
+              33.977931605568315
+            ]
+          }
+        }
+      },
+      "older1": {
+        "base": {
+          "days": 167,
+          "mean": -18.501036858083392,
+          "median": 0.0,
+          "total": -3089.6731552999263,
+          "winning_days": 41,
+          "losing_days": 66,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.24550898203592814,
+          "win_rate_traded_days": 0.38317757009345793,
+          "gain_days": {
+            "550": 20,
+            "2000": 4,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2849.9871874999953,
+          "worst_usd": -1819.207564999997,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 0.9113364116204273,
+          "max_drawdown_cumulative_fixed_size_usd": 16353.76297754993,
+          "worst_within_day_drawdown_usd": 2242.8291525000095,
+          "fees_usd": 10847.1011553,
+          "paired_vs_relative_strength": {
+            "mean": -3.7970604616763057,
+            "total": -634.109097099943,
+            "better": 28,
+            "worse": 38,
+            "tied": 101,
+            "block_bootstrap_mean_ci95": [
+              -55.223423703719746,
+              38.05734076112348
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 167,
+          "mean": -14.703976396407086,
+          "median": 0.0,
+          "total": -2455.5640581999833,
+          "winning_days": 43,
+          "losing_days": 64,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25748502994011974,
+          "win_rate_traded_days": 0.40186915887850466,
+          "gain_days": {
+            "550": 21,
+            "2000": 6,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3845.332817499999,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 0.9412004470146801,
+          "max_drawdown_cumulative_fixed_size_usd": 18224.155858900027,
+          "worst_within_day_drawdown_usd": 3146.9153225000045,
+          "fees_usd": 11621.9466582,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 167,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 167,
+          "mean": 43.31236218802371,
+          "median": 0.0,
+          "total": 7233.1644853999605,
+          "winning_days": 31,
+          "losing_days": 36,
+          "no_trade_days": 100,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.18562874251497005,
+          "win_rate_traded_days": 0.4626865671641791,
+          "gain_days": {
+            "550": 19,
+            "2000": 7,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3845.332817499999,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.2427909446932393,
+          "max_drawdown_cumulative_fixed_size_usd": 9655.228404700072,
+          "worst_within_day_drawdown_usd": 3146.9153225000045,
+          "fees_usd": 7353.135714600002,
+          "paired_vs_relative_strength": {
+            "mean": 58.0163385844308,
+            "total": 9688.728543599944,
+            "better": 35,
+            "worse": 14,
+            "tied": 118,
+            "block_bootstrap_mean_ci95": [
+              31.35709425018665,
+              85.36875347074029
+            ]
+          }
+        },
+        "activity": {
+          "days": 167,
+          "mean": -17.744704491616684,
+          "median": 0.0,
+          "total": -2963.365650099986,
+          "winning_days": 43,
+          "losing_days": 64,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25748502994011974,
+          "win_rate_traded_days": 0.40186915887850466,
+          "gain_days": {
+            "550": 21,
+            "2000": 6,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3845.332817499999,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 0.9285411899804593,
+          "max_drawdown_cumulative_fixed_size_usd": 18059.029573900007,
+          "worst_within_day_drawdown_usd": 3146.9153225000045,
+          "fees_usd": 11656.353650100002,
+          "paired_vs_relative_strength": {
+            "mean": -3.0407280952095967,
+            "total": -507.8015919000027,
+            "better": 2,
+            "worse": 5,
+            "tied": 160,
+            "block_bootstrap_mean_ci95": [
+              -10.526665338623031,
+              2.990489857964436
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 167,
+          "mean": -17.744704491616684,
+          "median": 0.0,
+          "total": -2963.365650099986,
+          "winning_days": 43,
+          "losing_days": 64,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25748502994011974,
+          "win_rate_traded_days": 0.40186915887850466,
+          "gain_days": {
+            "550": 21,
+            "2000": 6,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3845.332817499999,
+          "worst_usd": -2840.191402500008,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 0.9285411899804593,
+          "max_drawdown_cumulative_fixed_size_usd": 18059.029573900007,
+          "worst_within_day_drawdown_usd": 3146.9153225000045,
+          "fees_usd": 11656.353650100002,
+          "paired_vs_relative_strength": {
+            "mean": -3.0407280952095967,
+            "total": -507.8015919000027,
+            "better": 2,
+            "worse": 5,
+            "tied": 160,
+            "block_bootstrap_mean_ci95": [
+              -10.526665338623031,
+              2.990489857964436
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 167,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 167,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": 14.703976396407086,
+            "total": 2455.5640581999833,
+            "better": 64,
+            "worse": 43,
+            "tied": 60,
+            "block_bootstrap_mean_ci95": [
+              -162.85221614150524,
+              155.04397759074857
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 167,
+          "mean": 0.4826016637727041,
+          "median": 0.0,
+          "total": 80.59447785004159,
+          "winning_days": 42,
+          "losing_days": 65,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25149700598802394,
+          "win_rate_traded_days": 0.3925233644859813,
+          "gain_days": {
+            "550": 23,
+            "2000": 9,
+            "3000": 4,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 1,
+            "10000": 0
+          },
+          "best_usd": 4094.362602500005,
+          "worst_usd": -3025.824827500008,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.0017657577628292,
+          "max_drawdown_cumulative_fixed_size_usd": 19327.524121799994,
+          "worst_within_day_drawdown_usd": 3529.4133175000024,
+          "fees_usd": 12900.841422149999,
+          "paired_vs_relative_strength": {
+            "mean": 15.186578060179789,
+            "total": 2536.158536050025,
+            "better": 26,
+            "worse": 37,
+            "tied": 104,
+            "block_bootstrap_mean_ci95": [
+              -9.063555997634763,
+              43.619388467537505
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 167,
+          "mean": 0.4826016637727041,
+          "median": 0.0,
+          "total": 80.59447785004159,
+          "winning_days": 42,
+          "losing_days": 65,
+          "no_trade_days": 60,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.25149700598802394,
+          "win_rate_traded_days": 0.3925233644859813,
+          "gain_days": {
+            "550": 23,
+            "2000": 9,
+            "3000": 4,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 1,
+            "10000": 0
+          },
+          "best_usd": 4094.362602500005,
+          "worst_usd": -3025.824827500008,
+          "best_date": "2025-04-04",
+          "worst_date": "2025-11-07",
+          "profit_factor": 1.0017657577628292,
+          "max_drawdown_cumulative_fixed_size_usd": 19327.524121799994,
+          "worst_within_day_drawdown_usd": 3529.4133175000024,
+          "fees_usd": 12900.841422149999,
+          "paired_vs_relative_strength": {
+            "mean": 15.186578060179789,
+            "total": 2536.158536050025,
+            "better": 26,
+            "worse": 37,
+            "tied": 104,
+            "block_bootstrap_mean_ci95": [
+              -9.063555997634763,
+              43.619388467537505
+            ]
+          }
+        }
+      },
+      "older2": {
+        "base": {
+          "days": 106,
+          "mean": 70.29488037264117,
+          "median": 0.0,
+          "total": 7451.257319499964,
+          "winning_days": 30,
+          "losing_days": 38,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2830188679245283,
+          "win_rate_traded_days": 0.4411764705882353,
+          "gain_days": {
+            "550": 13,
+            "2000": 4,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4539.26455585003,
+          "worst_usd": -1876.7705650000062,
+          "best_date": "2025-11-20",
+          "worst_date": "2025-11-21",
+          "profit_factor": 1.4072712543833328,
+          "max_drawdown_cumulative_fixed_size_usd": 5157.320599350023,
+          "worst_within_day_drawdown_usd": 3600.0209650000106,
+          "fees_usd": 6786.521680500003,
+          "paired_vs_relative_strength": {
+            "mean": -19.314076067453055,
+            "total": -2047.2920631500238,
+            "better": 13,
+            "worse": 21,
+            "tied": 72,
+            "block_bootstrap_mean_ci95": [
+              -49.09858149850186,
+              12.132932445022734
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 106,
+          "mean": 89.60895644009422,
+          "median": 0.0,
+          "total": 9498.549382649988,
+          "winning_days": 30,
+          "losing_days": 38,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2830188679245283,
+          "win_rate_traded_days": 0.4411764705882353,
+          "gain_days": {
+            "550": 16,
+            "2000": 5,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5357.568490000005,
+          "worst_usd": -2589.2371399999975,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.4407654781875483,
+          "max_drawdown_cumulative_fixed_size_usd": 5442.434369249997,
+          "worst_within_day_drawdown_usd": 4297.344459999986,
+          "fees_usd": 7161.821917350002,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 106,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 106,
+          "mean": 85.2526221636789,
+          "median": 0.0,
+          "total": 9036.777949349962,
+          "winning_days": 19,
+          "losing_days": 15,
+          "no_trade_days": 72,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.1792452830188679,
+          "win_rate_traded_days": 0.5588235294117647,
+          "gain_days": {
+            "550": 13,
+            "2000": 4,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 4607.93140500001,
+          "worst_usd": -2589.2371399999975,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.6047646811342766,
+          "max_drawdown_cumulative_fixed_size_usd": 5302.906130000003,
+          "worst_within_day_drawdown_usd": 3725.3403199999957,
+          "fees_usd": 3645.60895065,
+          "paired_vs_relative_strength": {
+            "mean": -4.356334276415338,
+            "total": -461.7714333000258,
+            "better": 27,
+            "worse": 15,
+            "tied": 64,
+            "block_bootstrap_mean_ci95": [
+              -61.013171693266294,
+              51.23874327903267
+            ]
+          }
+        },
+        "activity": {
+          "days": 106,
+          "mean": 90.74896073254689,
+          "median": 0.0,
+          "total": 9619.389837649971,
+          "winning_days": 30,
+          "losing_days": 38,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2830188679245283,
+          "win_rate_traded_days": 0.4411764705882353,
+          "gain_days": {
+            "550": 16,
+            "2000": 5,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5357.568490000005,
+          "worst_usd": -2589.2371399999975,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.4488900046109827,
+          "max_drawdown_cumulative_fixed_size_usd": 5321.593914250014,
+          "worst_within_day_drawdown_usd": 3600.0209650000106,
+          "fees_usd": 7158.151462350001,
+          "paired_vs_relative_strength": {
+            "mean": 1.1400042924526717,
+            "total": 120.8404549999832,
+            "better": 1,
+            "worse": 0,
+            "tied": 105,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              2.2800085849053433
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 106,
+          "mean": 90.74896073254689,
+          "median": 0.0,
+          "total": 9619.389837649971,
+          "winning_days": 30,
+          "losing_days": 38,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2830188679245283,
+          "win_rate_traded_days": 0.4411764705882353,
+          "gain_days": {
+            "550": 16,
+            "2000": 5,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5357.568490000005,
+          "worst_usd": -2589.2371399999975,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.4488900046109827,
+          "max_drawdown_cumulative_fixed_size_usd": 5321.593914250014,
+          "worst_within_day_drawdown_usd": 3600.0209650000106,
+          "fees_usd": 7158.151462350001,
+          "paired_vs_relative_strength": {
+            "mean": 1.1400042924526717,
+            "total": 120.8404549999832,
+            "better": 1,
+            "worse": 0,
+            "tied": 105,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              2.2800085849053433
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 106,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 106,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -89.60895644009422,
+            "total": -9498.549382649988,
+            "better": 38,
+            "worse": 30,
+            "tied": 38,
+            "block_bootstrap_mean_ci95": [
+              -205.11572784508272,
+              58.72615956530607
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 106,
+          "mean": 119.74032530377399,
+          "median": 0.0,
+          "total": 12692.474482200043,
+          "winning_days": 30,
+          "losing_days": 38,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2830188679245283,
+          "win_rate_traded_days": 0.4411764705882353,
+          "gain_days": {
+            "550": 17,
+            "2000": 7,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5748.739413349998,
+          "worst_usd": -2774.182649999995,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.5629214856288856,
+          "max_drawdown_cumulative_fixed_size_usd": 5517.7222473,
+          "worst_within_day_drawdown_usd": 4593.589725000005,
+          "fees_usd": 7733.528317800003,
+          "paired_vs_relative_strength": {
+            "mean": 30.131368863679764,
+            "total": 3193.925099550055,
+            "better": 18,
+            "worse": 16,
+            "tied": 72,
+            "block_bootstrap_mean_ci95": [
+              6.878577604151716,
+              54.810927898915985
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 106,
+          "mean": 119.74032530377399,
+          "median": 0.0,
+          "total": 12692.474482200043,
+          "winning_days": 30,
+          "losing_days": 38,
+          "no_trade_days": 38,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2830188679245283,
+          "win_rate_traded_days": 0.4411764705882353,
+          "gain_days": {
+            "550": 17,
+            "2000": 7,
+            "3000": 2,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 5748.739413349998,
+          "worst_usd": -2774.182649999995,
+          "best_date": "2025-11-20",
+          "worst_date": "2026-02-05",
+          "profit_factor": 1.5629214856288856,
+          "max_drawdown_cumulative_fixed_size_usd": 5517.7222473,
+          "worst_within_day_drawdown_usd": 4593.589725000005,
+          "fees_usd": 7733.528317800003,
+          "paired_vs_relative_strength": {
+            "mean": 30.131368863679764,
+            "total": 3193.925099550055,
+            "better": 18,
+            "worse": 16,
+            "tied": 72,
+            "block_bootstrap_mean_ci95": [
+              6.878577604151716,
+              54.810927898915985
+            ]
+          }
+        }
+      },
+      "development": {
+        "base": {
+          "days": 65,
+          "mean": -24.946055035385005,
+          "median": 0.0,
+          "total": -1621.4935773000252,
+          "winning_days": 17,
+          "losing_days": 19,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.26153846153846155,
+          "win_rate_traded_days": 0.4722222222222222,
+          "gain_days": {
+            "550": 7,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2066.473474700004,
+          "worst_usd": -2021.9554965000134,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 0.8754239795241875,
+          "max_drawdown_cumulative_fixed_size_usd": 6190.362216800015,
+          "worst_within_day_drawdown_usd": 3013.440622500013,
+          "fees_usd": 3673.1947773000006,
+          "paired_vs_relative_strength": {
+            "mean": -32.35598144461602,
+            "total": -2103.1387939000415,
+            "better": 7,
+            "worse": 17,
+            "tied": 41,
+            "block_bootstrap_mean_ci95": [
+              -101.9685101613075,
+              43.11975341705697
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 65,
+          "mean": 7.409926409231019,
+          "median": 0.0,
+          "total": 481.6452166000163,
+          "winning_days": 18,
+          "losing_days": 18,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27692307692307694,
+          "win_rate_traded_days": 0.5,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2921.881961999985,
+          "worst_usd": -2021.9554965000134,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.0330569289347262,
+          "max_drawdown_cumulative_fixed_size_usd": 6869.339764899996,
+          "worst_within_day_drawdown_usd": 3013.440622500013,
+          "fees_usd": 3964.7751834,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 65,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 65,
+          "mean": 55.939883429230676,
+          "median": 0.0,
+          "total": 3636.092422899994,
+          "winning_days": 14,
+          "losing_days": 11,
+          "no_trade_days": 40,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2153846153846154,
+          "win_rate_traded_days": 0.56,
+          "gain_days": {
+            "550": 10,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2885.980739999992,
+          "worst_usd": -1999.4684999999954,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-05-01",
+          "profit_factor": 1.3473575680892962,
+          "max_drawdown_cumulative_fixed_size_usd": 5843.960458699999,
+          "worst_within_day_drawdown_usd": 2917.5532174500113,
+          "fees_usd": 2753.8029770999997,
+          "paired_vs_relative_strength": {
+            "mean": 48.52995701999966,
+            "total": 3154.4472062999776,
+            "better": 10,
+            "worse": 7,
+            "tied": 48,
+            "block_bootstrap_mean_ci95": [
+              -25.212786003307563,
+              92.63937780623048
+            ]
+          }
+        },
+        "activity": {
+          "days": 65,
+          "mean": 3.7759534699999047,
+          "median": 0.0,
+          "total": 245.4369755499938,
+          "winning_days": 18,
+          "losing_days": 18,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27692307692307694,
+          "win_rate_traded_days": 0.5,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2921.881961999985,
+          "worst_usd": -2021.9554965000134,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.0165764307905778,
+          "max_drawdown_cumulative_fixed_size_usd": 7105.548005950019,
+          "worst_within_day_drawdown_usd": 3013.440622500013,
+          "fees_usd": 3974.22272445,
+          "paired_vs_relative_strength": {
+            "mean": -3.633972939231115,
+            "total": -236.20824105002248,
+            "better": 0,
+            "worse": 2,
+            "tied": 63,
+            "block_bootstrap_mean_ci95": [
+              -10.901918817693344,
+              0.0
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 65,
+          "mean": 3.7759534699999047,
+          "median": 0.0,
+          "total": 245.4369755499938,
+          "winning_days": 18,
+          "losing_days": 18,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27692307692307694,
+          "win_rate_traded_days": 0.5,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2921.881961999985,
+          "worst_usd": -2021.9554965000134,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-07-29",
+          "profit_factor": 1.0165764307905778,
+          "max_drawdown_cumulative_fixed_size_usd": 7105.548005950019,
+          "worst_within_day_drawdown_usd": 3013.440622500013,
+          "fees_usd": 3974.22272445,
+          "paired_vs_relative_strength": {
+            "mean": -3.633972939231115,
+            "total": -236.20824105002248,
+            "better": 0,
+            "worse": 2,
+            "tied": 63,
+            "block_bootstrap_mean_ci95": [
+              -10.901918817693344,
+              0.0
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 65,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 65,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -7.409926409231019,
+            "total": -481.6452166000163,
+            "better": 18,
+            "worse": 18,
+            "tied": 29,
+            "block_bootstrap_mean_ci95": [
+              -197.8277321497692,
+              160.44935714378903
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 65,
+          "mean": 32.98044863230831,
+          "median": 0.0,
+          "total": 2143.72916110004,
+          "winning_days": 18,
+          "losing_days": 18,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27692307692307694,
+          "win_rate_traded_days": 0.5,
+          "gain_days": {
+            "550": 10,
+            "2000": 2,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3038.5410372999977,
+          "worst_usd": -2132.7664000000004,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-05-01",
+          "profit_factor": 1.1399653850379368,
+          "max_drawdown_cumulative_fixed_size_usd": 7319.9040398,
+          "worst_within_day_drawdown_usd": 3033.3374149500087,
+          "fees_usd": 4302.652638899999,
+          "paired_vs_relative_strength": {
+            "mean": 25.57052222307729,
+            "total": 1662.0839445000238,
+            "better": 15,
+            "worse": 9,
+            "tied": 41,
+            "block_bootstrap_mean_ci95": [
+              -9.002900087769468,
+              65.22007455249987
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 65,
+          "mean": 30.386107153846556,
+          "median": 0.0,
+          "total": 1975.096965000026,
+          "winning_days": 18,
+          "losing_days": 25,
+          "no_trade_days": 22,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.27692307692307694,
+          "win_rate_traded_days": 0.4186046511627907,
+          "gain_days": {
+            "550": 10,
+            "2000": 3,
+            "3000": 1,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 3038.5410372999977,
+          "worst_usd": -2132.7664000000004,
+          "best_date": "2026-05-08",
+          "worst_date": "2026-05-01",
+          "profit_factor": 1.1253794071654986,
+          "max_drawdown_cumulative_fixed_size_usd": 6764.518974999992,
+          "worst_within_day_drawdown_usd": 3033.3374149500087,
+          "fees_usd": 4931.417835,
+          "paired_vs_relative_strength": {
+            "mean": 22.976180744615537,
+            "total": 1493.4517484000098,
+            "better": 15,
+            "worse": 19,
+            "tied": 31,
+            "block_bootstrap_mean_ci95": [
+              -37.75708689865309,
+              77.66365367242268
+            ]
+          }
+        }
+      },
+      "evaluation": {
+        "base": {
+          "days": 78,
+          "mean": 4.806487318589065,
+          "median": 0.0,
+          "total": 374.90601084994705,
+          "winning_days": 21,
+          "losing_days": 28,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2692307692307692,
+          "win_rate_traded_days": 0.42857142857142855,
+          "gain_days": {
+            "550": 7,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2744.95157640001,
+          "worst_usd": -732.2082249999949,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-22",
+          "profit_factor": 1.0406082337424636,
+          "max_drawdown_cumulative_fixed_size_usd": 4802.629887450028,
+          "worst_within_day_drawdown_usd": 2055.5552999999927,
+          "fees_usd": 4859.902689149998,
+          "paired_vs_relative_strength": {
+            "mean": -18.461597542948603,
+            "total": -1440.004608349991,
+            "better": 8,
+            "worse": 19,
+            "tied": 51,
+            "block_bootstrap_mean_ci95": [
+              -47.09210159509585,
+              13.943762723960285
+            ]
+          }
+        },
+        "relative_strength": {
+          "days": 78,
+          "mean": 23.268084861537666,
+          "median": 0.0,
+          "total": 1814.910619199938,
+          "winning_days": 23,
+          "losing_days": 26,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2948717948717949,
+          "win_rate_traded_days": 0.46938775510204084,
+          "gain_days": {
+            "550": 6,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2875.934915949969,
+          "worst_usd": -753.0350324999963,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-19",
+          "profit_factor": 1.180112838208252,
+          "max_drawdown_cumulative_fixed_size_usd": 5302.559972400049,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 5173.7711807999995,
+          "paired_vs_relative_strength": {
+            "mean": 0.0,
+            "total": 0.0,
+            "better": 0,
+            "worse": 0,
+            "tied": 78,
+            "block_bootstrap_mean_ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "relative_strength_entries": {
+          "days": 78,
+          "mean": 71.25123057628177,
+          "median": 0.0,
+          "total": 5557.595984949978,
+          "winning_days": 16,
+          "losing_days": 11,
+          "no_trade_days": 51,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.20512820512820512,
+          "win_rate_traded_days": 0.5925925925925926,
+          "gain_days": {
+            "550": 6,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2823.6699692999973,
+          "worst_usd": -882.9107999999978,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-19",
+          "profit_factor": 2.043433714485331,
+          "max_drawdown_cumulative_fixed_size_usd": 2529.7343508000267,
+          "worst_within_day_drawdown_usd": 2144.071799999998,
+          "fees_usd": 2977.981915050001,
+          "paired_vs_relative_strength": {
+            "mean": 47.9831457147441,
+            "total": 3742.6853657500396,
+            "better": 20,
+            "worse": 9,
+            "tied": 49,
+            "block_bootstrap_mean_ci95": [
+              11.187993486008523,
+              85.82405491764541
+            ]
+          }
+        },
+        "activity": {
+          "days": 78,
+          "mean": 17.84339699871709,
+          "median": 0.0,
+          "total": 1391.784965899933,
+          "winning_days": 22,
+          "losing_days": 27,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.28205128205128205,
+          "win_rate_traded_days": 0.4489795918367347,
+          "gain_days": {
+            "550": 6,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2875.934915949969,
+          "worst_usd": -753.0350324999963,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-19",
+          "profit_factor": 1.1374898082921505,
+          "max_drawdown_cumulative_fixed_size_usd": 5339.553389900058,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 5203.952234099999,
+          "paired_vs_relative_strength": {
+            "mean": -5.424687862820578,
+            "total": -423.12565330000507,
+            "better": 0,
+            "worse": 2,
+            "tied": 76,
+            "block_bootstrap_mean_ci95": [
+              -10.375101142307708,
+              0.0
+            ]
+          }
+        },
+        "activity_and_tone": {
+          "days": 78,
+          "mean": 17.84339699871709,
+          "median": 0.0,
+          "total": 1391.784965899933,
+          "winning_days": 22,
+          "losing_days": 27,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.28205128205128205,
+          "win_rate_traded_days": 0.4489795918367347,
+          "gain_days": {
+            "550": 6,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2875.934915949969,
+          "worst_usd": -753.0350324999963,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-19",
+          "profit_factor": 1.1374898082921505,
+          "max_drawdown_cumulative_fixed_size_usd": 5339.553389900058,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 5203.952234099999,
+          "paired_vs_relative_strength": {
+            "mean": -5.424687862820578,
+            "total": -423.12565330000507,
+            "better": 0,
+            "worse": 2,
+            "tied": 76,
+            "block_bootstrap_mean_ci95": [
+              -10.375101142307708,
+              0.0
+            ]
+          }
+        },
+        "strict_610_entries": {
+          "days": 78,
+          "mean": 0.0,
+          "median": 0.0,
+          "total": 0.0,
+          "winning_days": 0,
+          "losing_days": 0,
+          "no_trade_days": 78,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.0,
+          "win_rate_traded_days": null,
+          "gain_days": {
+            "550": 0,
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 0.0,
+          "worst_usd": 0.0,
+          "best_date": null,
+          "worst_date": null,
+          "profit_factor": null,
+          "max_drawdown_cumulative_fixed_size_usd": 0.0,
+          "worst_within_day_drawdown_usd": 0.0,
+          "fees_usd": 0,
+          "paired_vs_relative_strength": {
+            "mean": -23.268084861537666,
+            "total": -1814.910619199938,
+            "better": 26,
+            "worse": 23,
+            "tied": 29,
+            "block_bootstrap_mean_ci95": [
+              -146.58056799629597,
+              98.07248286564139
+            ]
+          }
+        },
+        "old_limit_observed_parent": {
+          "days": 78,
+          "mean": 26.085207036536957,
+          "median": 0.0,
+          "total": 2034.6461488498826,
+          "winning_days": 22,
+          "losing_days": 27,
+          "no_trade_days": 29,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.28205128205128205,
+          "win_rate_traded_days": 0.4489795918367347,
+          "gain_days": {
+            "550": 8,
+            "2000": 1,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2875.934915949969,
+          "worst_usd": -939.8568024999986,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-22",
+          "profit_factor": 1.1865370992968685,
+          "max_drawdown_cumulative_fixed_size_usd": 5795.08111475005,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 5644.8189511499995,
+          "paired_vs_relative_strength": {
+            "mean": 2.8171221749992887,
+            "total": 219.7355296499445,
+            "better": 12,
+            "worse": 12,
+            "tied": 54,
+            "block_bootstrap_mean_ci95": [
+              -13.037508142678895,
+              17.58474149472665
+            ]
+          }
+        },
+        "old_limit_vendor_parent": {
+          "days": 78,
+          "mean": 49.141305494229385,
+          "median": 0.0,
+          "total": 3833.0218285498922,
+          "winning_days": 23,
+          "losing_days": 29,
+          "no_trade_days": 26,
+          "traded_flat_days": 0,
+          "win_rate_all_days": 0.2948717948717949,
+          "win_rate_traded_days": 0.4423076923076923,
+          "gain_days": {
+            "550": 9,
+            "2000": 2,
+            "3000": 0,
+            "10000": 0
+          },
+          "loss_days": {
+            "2000": 0,
+            "3000": 0,
+            "10000": 0
+          },
+          "best_usd": 2875.934915949969,
+          "worst_usd": -939.8568024999986,
+          "best_date": "2026-11-05",
+          "worst_date": "2026-10-22",
+          "profit_factor": 1.3393953694179457,
+          "max_drawdown_cumulative_fixed_size_usd": 6266.875079750062,
+          "worst_within_day_drawdown_usd": 2150.877299999993,
+          "fees_usd": 5941.048671449999,
+          "paired_vs_relative_strength": {
+            "mean": 25.87322063269172,
+            "total": 2018.1112093499542,
+            "better": 13,
+            "worse": 15,
+            "tied": 50,
+            "block_bootstrap_mean_ci95": [
+              -35.64142989036978,
+              49.9688227573709
+            ]
+          }
+        }
+      }
+    }
+  }
+}

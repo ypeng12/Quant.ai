@@ -1,0 +1,100 @@
+{
+  "snapshot_sha256": "80c56e8ded71bacecb3c91759154c554e0dbae010343bebfb551368b09d4079b",
+  "release": "d3714e9d2956b274acd073584acdfd98089068ea1226b945f571b95e2f9f7f55",
+  "observed": {
+    "sec": {
+      "state": "available",
+      "filings_in_lookback": 57,
+      "current_window": 1
+    },
+    "issuer_pages": {
+      "state": "observed",
+      "deferred": 0,
+      "reviewed": 30,
+      "errors": 0,
+      "stages": {
+        "collaboration": 4,
+        "product_announcement": 6,
+        "customer_deployment": 5,
+        "demonstration": 1,
+        "shipment_started": 2,
+        "research_result": 1
+      },
+      "current_window": 5
+    },
+    "software": {
+      "amd/gaia": {
+        "state": "observed",
+        "last_success": "2026-12-01T16:01:50.327834+00:00",
+        "releases_seen_on_page": 30,
+        "page_full": true
+      },
+      "ROCm/TheRock": {
+        "state": "observed",
+        "last_success": "2026-12-01T16:00:25.472459+00:00",
+        "releases_seen_on_page": 9,
+        "page_full": false
+      },
+      "NVIDIA/TensorRT-LLM": {
+        "state": "observed",
+        "last_success": "2026-12-01T16:00:26.053314+00:00",
+        "releases_seen_on_page": 30,
+        "page_full": true
+      }
+    },
+    "started_at": "2026-12-01T16:10:02.133250+00:00",
+    "completed_at": "2026-12-01T16:10:02.228303+00:00",
+    "shortlist": [],
+    "policy": "primary_disclosure_price_response_v1",
+    "liquidity_panel_fresh": true,
+    "price_status": "no_due_price_request",
+    "event_counts": {
+      "leadership_or_compensation": 1,
+      "collaboration": 1,
+      "product_announcement": 3,
+      "customer_deployment": 1,
+      "software_prerelease": 7
+    },
+    "reviews": {
+      "context_only": 13
+    }
+  },
+  "forward_ledger": {
+    "policy": "primary_disclosure_price_response_v1",
+    "activated_at": "2026-12-01T16:05:32.768973+00:00",
+    "checked_at": "2026-12-01T16:10:02.235600+00:00",
+    "registrations": 0,
+    "scored_outcomes": 0,
+    "latest_reason": "empty_shortlist"
+  },
+  "most_recent_listed_software_release": {
+    "amd/gaia": {
+      "symbol": "AMD",
+      "tag": "v0.27.1-rc10",
+      "event_type": "software_prerelease",
+      "published": "2026-12-01T11:58:15+00:00",
+      "received": "2026-12-01T16:01:50.327834+00:00",
+      "observation_kind": "initial_inventory",
+      "url": "https://github.com/amd/gaia/releases/tag/v0.27.1-rc10"
+    },
+    "ROCm/TheRock": {
+      "symbol": "AMD",
+      "tag": "therock-10.2",
+      "event_type": "software_release",
+      "published": "2026-11-18T10:12:48+00:00",
+      "received": "2026-12-01T16:00:25.472459+00:00",
+      "observation_kind": "initial_inventory",
+      "url": "https://github.com/ROCm/TheRock/releases/tag/therock-10.2"
+    },
+    "NVIDIA/TensorRT-LLM": {
+      "symbol": "NVDA",
+      "tag": "v1.3.0",
+      "event_type": "software_release",
+      "published": "2026-11-20T02:45:00+00:00",
+      "received": "2026-12-01T16:00:26.053314+00:00",
+      "observation_kind": "initial_inventory",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.3.0"
+    }
+  },
+  "scope": "Software observations cover up to 30 publisher release records per repository and include prereleases."
+}

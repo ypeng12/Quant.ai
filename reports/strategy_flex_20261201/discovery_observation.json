@@ -1,0 +1,104 @@
+{
+  "purpose": "Forward source coverage and decisions at a fixed observation. A shortlist is a research observation.",
+  "observation_sha256": "34ba7c694f20c3e92227c9b794dfb0a8d96f002101549c9059942c209cf20c93",
+  "release": "3e26f2d30d85ce63042b66efa18f5c96b25198a152a005869952d7f2fac0bf3a",
+  "summary": {
+    "started_at": "2026-12-01T15:43:41.677946+00:00",
+    "news_start": "2026-11-30T21:00:00+00:00",
+    "delayed_consolidated_status": "available",
+    "shortlist": [],
+    "completed_at": "2026-12-01T15:43:42.898695+00:00",
+    "directory_common_equities": 5113,
+    "directory_corrections": [
+      {
+        "symbol": "SNDK",
+        "raw_title": "Sandisk Corporation - Common Stock When-Issued",
+        "regular_title": "Sandisk Corporation - Common Stock",
+        "regular_way_from": "2025-02-24",
+        "references": [
+          "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2025-38",
+          "https://www.sec.gov/Archives/edgar/data/106040/000119312525033383/d847507d8k.htm"
+        ]
+      }
+    ],
+    "active_snapshot_current": true,
+    "active_updated": "2026-12-01T15:43:00.104929703Z",
+    "eligible_active_symbols": 32,
+    "news_pages_complete": false,
+    "news_history": {
+      "since": "2026-11-30T21:00:00+00:00",
+      "complete_through": "2026-12-01T15:43:41.677946+00:00",
+      "target": null,
+      "pages": 0,
+      "articles": 0,
+      "last_segment_pages": 1,
+      "last_segment_articles": 0,
+      "more_pages": false,
+      "caught_up_to_cutoff": true,
+      "extra_pages_fetched": 1,
+      "error": null,
+      "basis": "Provider pages observed and exhausted for fixed query bounds; first classification uses actual observation time."
+    },
+    "latest_news_query_symbol_mentions": 400,
+    "official_context": "available",
+    "verified_filing_count": 23,
+    "candidate_symbols": 755,
+    "liquid_symbols": 454,
+    "event_types": {
+      "unverified_subject": 309,
+      "issuer_context": 399,
+      "analyst_opinion": 137,
+      "calendar_or_preview": 32,
+      "earnings_review": 17,
+      "contract_award": 7,
+      "mixed_or_uncertain": 2
+    },
+    "reviews": {
+      "no_direction": 896,
+      "incomplete_first_window": 6,
+      "outside_liquidity_or_price_screen": 1
+    }
+  },
+  "examples": [
+    {
+      "symbol": "LDOS",
+      "eligible": true,
+      "eligible_active_rank": null,
+      "directional_events": [
+        {
+          "source": "fiscal.ai",
+          "event_type": "contract_award",
+          "first_classified": "2026-12-01T15:21:19.575872+00:00",
+          "published": "2026-12-01T14:31:45Z",
+          "state_at_cutoff": "incomplete_first_window"
+        }
+      ]
+    },
+    {
+      "symbol": "LHX",
+      "eligible": true,
+      "eligible_active_rank": null,
+      "directional_events": [
+        {
+          "source": "fiscal.ai",
+          "event_type": "contract_award",
+          "first_classified": "2026-12-01T15:21:19.575872+00:00",
+          "published": "2026-12-01T14:32:57Z",
+          "state_at_cutoff": "incomplete_first_window"
+        }
+      ]
+    },
+    {
+      "symbol": "SNDK",
+      "eligible": true,
+      "eligible_active_rank": 3,
+      "directional_events": []
+    }
+  ],
+  "shadow": {
+    "activated_at": "2026-12-01T15:40:31.123000+00:00",
+    "registrations": 0,
+    "scored_outcomes": 0,
+    "latest_reason": "empty_shortlist"
+  }
+}

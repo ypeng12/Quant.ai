@@ -196,6 +196,7 @@ def observed_catalyst_day(
     bps,
     *,
     compare_concentration=False,
+    session_exit_slot=77,
 ):
     pipeline, versions = observed_versions(archive)
     result = evaluate_observed_session(
@@ -208,6 +209,7 @@ def observed_catalyst_day(
         cost_bps=bps,
         as_of_slot=terminal,
         compare_concentration=compare_concentration,
+        session_exit_slot=session_exit_slot,
     )
     return {
         **result,
