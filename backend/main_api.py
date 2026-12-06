@@ -18,6 +18,7 @@ from app.paper_controls import paper_controls_enabled, connected_paper_adapter
 from pydantic import BaseModel
 from typing import Optional, List
 import uvicorn
+from app.broker import always_on
 import datetime
 import pandas as pd
 import numpy as np
@@ -92,12 +93,17 @@ app.include_router(financial_sentiment_context_router)
 app.include_router(financial_sentiment_signals_router)
 app.include_router(opening_activity_decision_router)
 
-# Initialize the runner in standby. Trading starts only through an explicit request.
+# The Paper runner is always on: it starts by itself at startup and is restarted
+# if it ever stops (see app/broker/always_on.py; QUANT_ALWAYS_ON=0 disables it).
 live_runner = LiveTradingRunner()
 
 @app.on_event("startup")
 def auto_start_news_monitor():
     start_news_monitor()
+
+@app.on_event("startup")
+def auto_start_paper_runner():
+    always_on.start_supervisor(live_runner)
 
 @app.on_event("shutdown")
 def shutdown_news_monitor():
@@ -1481,6 +1487,9 @@ def get_live_market_mode():
 
 @app.post("/api/live/stop")
 def stop_live_trading():
+    if always_on.enabled():
+        return {"success": False, "message": "Always-on Paper trading: stopping is disabled.",
+                "status": live_runner.get_status()}
     success = live_runner.stop()
     return {"success": success, "status": live_runner.get_status()}
 
@@ -1489,6 +1498,9 @@ def stop_live_trading():
 def toggle_live_trading(req: Optional[LiveStartRequest] = None):
     params = req.params if req else None
     tickers = req.tickers if req else None
+    if always_on.enabled() and live_runner.is_running:
+        return {"success": False, "message": "Always-on Paper trading: stopping is disabled.",
+                "status": live_runner.get_status()}
     res = live_runner.toggle(strategy_params=params, tickers=tickers)
     return {"success": True, "data": res, "status": live_runner.get_status()}
 

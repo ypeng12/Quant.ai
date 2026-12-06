@@ -13,6 +13,8 @@ from fastapi.testclient import TestClient
 from pydantic import BaseModel
 import pytest
 
+from app.broker import always_on
+
 from app.public_read_only import PublicReadOnlyMiddleware
 from app.runtime_status import market_clock_view
 from test_explicit_execution_startup import stopped_runner
@@ -30,12 +32,14 @@ PAPER_ENV = {
 
 
 @pytest.fixture
-def flow(stopped_runner):
+def flow(stopped_runner, monkeypatch):
     runner, effects = stopped_runner
+    monkeypatch.setenv("QUANT_ALWAYS_ON", "0")  # manual lifecycle under test; always-on has its own tests
     app = FastAPI()
     namespace = {"app": app, "BaseModel": BaseModel, "Optional": Optional,
                  "List": List, "live_runner": runner,
-                 "market_clock_view": market_clock_view}
+                 "market_clock_view": market_clock_view,
+                 "always_on": always_on}
     tree = ast.parse((Path(__file__).resolve().parents[1] / "main_api.py").read_text())
     names = {"LiveStartRequest", "start_live_trading", "stop_live_trading", "get_live_status"}
     nodes = [node for node in tree.body
@@ -114,3 +118,12 @@ def test_live_configuration_cannot_use_anonymous_paper_start(flow):
     environment["ALPACA_BASE_URL"] = "https://api.alpaca.markets"
     assert client.post("/api/live/start", json={}, headers=HEADERS).status_code == 403
     assert effects["threads"] == effects["sync_workers"] == effects["saved_config"] == []
+
+
+def test_always_on_refuses_stop(flow, monkeypatch):
+    client, runner, _, _ = flow
+    assert client.post("/api/live/start", json={}, headers=HEADERS).json()["success"] is True
+    monkeypatch.setenv("QUANT_ALWAYS_ON", "1")
+    refused = client.post("/api/live/stop", headers=HEADERS)
+    assert refused.json()["success"] is False
+    assert runner.is_running
