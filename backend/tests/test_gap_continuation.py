@@ -38,11 +38,13 @@ def test_news_events_keep_single_and_pair_tagged_items_only():
 
 
 def test_candidates_require_gap_down_and_confirmed_first_bar_drop():
-    inplay = pd.DataFrame({"symbol": ["DN", "UP", "FLAT", "BOUNCE"], "prev_close": [100.0] * 4})
-    bar = pd.DataFrame({"symbol": ["DN", "UP", "FLAT", "BOUNCE"], "open": [97, 103, 97, 97],
-                        "close5": [96.5, 102, 96.9, 97.5]})
+    inplay = pd.DataFrame({"symbol": ["DN", "UP", "FLAT", "BOUNCE", "SMALL"], "prev_close": [100.0] * 5,
+                           "adv20": [5e9, 5e9, 5e9, 5e9, 3e8]})
+    bar = pd.DataFrame({"symbol": ["DN", "UP", "FLAT", "BOUNCE", "SMALL"], "open": [97, 103, 97, 97, 97],
+                        "close5": [96.5, 102, 96.9, 97.5, 96.0]})
     c = gc.candidates(inplay, bar)
-    assert c.symbol.tolist() == ["DN"]  # FLAT fell only 0.1% (< 0.3%), BOUNCE rose, UP gapped up
+    # FLAT fell only 0.1% (< 0.3%), BOUNCE rose, UP gapped up, SMALL trades < $1B a day
+    assert c.symbol.tolist() == ["DN"]
 
 
 def test_short_weights_skip_unshortable_and_cap_per_name():
@@ -56,7 +58,7 @@ def test_schedule_flat_before_entry_and_short_after(monkeypatch):
     s = gc.GapContinuationStrategy.__new__(gc.GapContinuationStrategy)
     s.data, s.model = None, None
     s._reset(None)
-    monkeypatch.setattr(gc, "build_inplay", lambda *a: pd.DataFrame({"symbol": ["DN"], "prev_close": [100.0]}))
+    monkeypatch.setattr(gc, "build_inplay", lambda *a: pd.DataFrame({"symbol": ["DN"], "prev_close": [100.0], "adv20": [5e9]}))
     monkeypatch.setattr(gc, "first_bar", lambda *a: pd.DataFrame({"symbol": ["DN"], "open": [97.0], "close5": [96.0]}))
     at = lambda hm: pd.Timestamp(f"2026-12-08 {hm}", tz="America/New_York")
     assert s.weights(at("09:20"), date(2026, 12, 7), lambda x: True) == {}
