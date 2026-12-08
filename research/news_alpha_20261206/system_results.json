@@ -1,0 +1,170 @@
+{
+ "note": "USD per day on a $45k account; all rules fixed before the combined run",
+ "ON": {
+  "Jul-Dec": {
+   "days": 110,
+   "usd_per_day": -129,
+   "total_usd": -14225,
+   "sharpe": -2.31,
+   "win_days": 0.46,
+   "worst_day": -3438,
+   "best_day": 2555
+  },
+  "last_2m(Oct6-)": {
+   "days": 43,
+   "usd_per_day": -206,
+   "total_usd": -8844,
+   "sharpe": -5.59,
+   "win_days": 0.37,
+   "worst_day": -1494,
+   "best_day": 1203
+  },
+  "last_2w(Nov20-)": {
+   "days": 10,
+   "usd_per_day": -67,
+   "total_usd": -666,
+   "sharpe": -2.5,
+   "win_days": 0.4,
+   "worst_day": -868,
+   "best_day": 509
+  },
+  "by_month_usd": {
+   "2026-07": -7020,
+   "2026-08": -1394,
+   "2026-09": 1557,
+   "2026-10": -5648,
+   "2026-11": -400,
+   "2026-12": -1321
+  }
+ },
+ "GAP": {
+  "Jul-Dec": {
+   "days": 110,
+   "usd_per_day": 87,
+   "total_usd": 9620,
+   "sharpe": 2.39,
+   "win_days": 0.6,
+   "worst_day": -2170,
+   "best_day": 2253
+  },
+  "last_2m(Oct6-)": {
+   "days": 43,
+   "usd_per_day": 116,
+   "total_usd": 4991,
+   "sharpe": 2.71,
+   "win_days": 0.58,
+   "worst_day": -2170,
+   "best_day": 2253
+  },
+  "last_2w(Nov20-)": {
+   "days": 10,
+   "usd_per_day": 224,
+   "total_usd": 2240,
+   "sharpe": 3.98,
+   "win_days": 0.7,
+   "worst_day": -1380,
+   "best_day": 2253
+  },
+  "by_month_usd": {
+   "2026-07": 2649,
+   "2026-08": 814,
+   "2026-09": 1704,
+   "2026-10": -685,
+   "2026-11": 4067,
+   "2026-12": 1071
+  }
+ },
+ "STR": {
+  "Jul-Dec": {
+   "days": 110,
+   "usd_per_day": 24,
+   "total_usd": 2612,
+   "sharpe": 1.57,
+   "win_days": 0.4,
+   "worst_day": -452,
+   "best_day": 884
+  },
+  "last_2m(Oct6-)": {
+   "days": 43,
+   "usd_per_day": 43,
+   "total_usd": 1847,
+   "sharpe": 2.52,
+   "win_days": 0.37,
+   "worst_day": -452,
+   "best_day": 884
+  },
+  "last_2w(Nov20-)": {
+   "days": 10,
+   "usd_per_day": 69,
+   "total_usd": 695,
+   "sharpe": 2.99,
+   "win_days": 0.4,
+   "worst_day": -452,
+   "best_day": 724
+  },
+  "by_month_usd": {
+   "2026-07": -8,
+   "2026-08": -165,
+   "2026-09": 708,
+   "2026-10": 558,
+   "2026-11": 1240,
+   "2026-12": 279
+  }
+ },
+ "TOTAL": {
+  "Jul-Dec": {
+   "days": 110,
+   "usd_per_day": -18,
+   "total_usd": -1993,
+   "sharpe": -0.26,
+   "win_days": 0.51,
+   "worst_day": -3081,
+   "best_day": 2906
+  },
+  "last_2m(Oct6-)": {
+   "days": 43,
+   "usd_per_day": -47,
+   "total_usd": -2006,
+   "sharpe": -0.65,
+   "win_days": 0.49,
+   "worst_day": -2780,
+   "best_day": 2906
+  },
+  "last_2w(Nov20-)": {
+   "days": 10,
+   "usd_per_day": 227,
+   "total_usd": 2269,
+   "sharpe": 2.77,
+   "win_days": 0.7,
+   "worst_day": -2252,
+   "best_day": 2906
+  },
+  "by_month_usd": {
+   "2026-07": -4379,
+   "2026-08": -745,
+   "2026-09": 3969,
+   "2026-10": -5774,
+   "2026-11": 4907,
+   "2026-12": 29
+  }
+ },
+ "GAP_avg_names_per_day": 18.3,
+ "STR_detail": {
+  "control": {
+   "n": 273,
+   "mean_ret_pct": -2.8,
+   "median_pct": -6.5,
+   "t": -2.14,
+   "win": 0.319,
+   "Oct-Dec_mean_pct": -1.9
+  },
+  "top": {
+   "n": 241,
+   "mean_ret_pct": 2.2,
+   "median_pct": -4.3,
+   "t": 1.04,
+   "win": 0.423,
+   "Oct-Dec_mean_pct": 4.5
+  }
+ }
+}

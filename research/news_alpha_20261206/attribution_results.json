@@ -1,0 +1,52 @@
+{
+ "stock_days": 320480,
+ "big_moves": 8241,
+ "big_up": 4505,
+ "share_big_with_news": 0.334,
+ "share_calm_days_with_news(base rate)": 0.191,
+ "share_all_days_with_news": 0.2,
+ "share_big_moves_unexplained": 0.666,
+ "lift": 1.75,
+ "big_moves_mostly_at_open(gap>=50%)": {
+  "with_news": 0.483,
+  "without_news": 0.284
+ },
+ "text_model_direction_agrees": {
+  "n": 1945,
+  "rate": 0.522
+ },
+ "by_month": {
+  "2026-05": {
+   "big": 1024,
+   "with_news": 0.519
+  },
+  "2026-06": {
+   "big": 1176,
+   "with_news": 0.236
+  },
+  "2026-07": {
+   "big": 1018,
+   "with_news": 0.365
+  },
+  "2026-08": {
+   "big": 796,
+   "with_news": 0.416
+  },
+  "2026-09": {
+   "big": 889,
+   "with_news": 0.227
+  },
+  "2026-10": {
+   "big": 1738,
+   "with_news": 0.293
+  },
+  "2026-11": {
+   "big": 1467,
+   "with_news": 0.341
+  },
+  "2026-12": {
+   "big": 133,
+   "with_news": 0.226
+  }
+ }
+}

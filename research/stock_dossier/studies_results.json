@@ -1,0 +1,321 @@
+{
+ "S1_overnight": {
+  "DEV": {
+   "n": 12327,
+   "mean_bp": 12.8,
+   "t": 7.81,
+   "hit": 0.552
+  },
+  "HOLDOUT": {
+   "n": 7349,
+   "mean_bp": 22.2,
+   "t": 7.7,
+   "hit": 0.545
+  }
+ },
+ "S1_intraday": {
+  "DEV": {
+   "n": 12334,
+   "mean_bp": 1.4,
+   "t": 0.65,
+   "hit": 0.5
+  },
+  "HOLDOUT": {
+   "n": 7350,
+   "mean_bp": 8.4,
+   "t": 2.55,
+   "hit": 0.507
+  }
+ },
+ "S1_overnight_in_uptrend(>50dMA)": {
+  "DEV": {
+   "n": 7407,
+   "mean_bp": 15.4,
+   "t": 8.12,
+   "hit": 0.562
+  },
+  "HOLDOUT": {
+   "n": 4761,
+   "mean_bp": 25.6,
+   "t": 7.99,
+   "hit": 0.547
+  }
+ },
+ "S1_intraday_in_uptrend(>50dMA)": {
+  "DEV": {
+   "n": 7407,
+   "mean_bp": -0.4,
+   "t": -0.16,
+   "hit": 0.495
+  },
+  "HOLDOUT": {
+   "n": 4761,
+   "mean_bp": 5.1,
+   "t": 1.33,
+   "hit": 0.495
+  }
+ },
+ "S1_by_stock_holdout": {
+  "AMD": {
+   "overnight": 18.1,
+   "intraday": 8.7
+  },
+  "AVGO": {
+   "overnight": 22.7,
+   "intraday": -0.0
+  },
+  "MU": {
+   "overnight": 26.9,
+   "intraday": 7.9
+  },
+  "NVDA": {
+   "overnight": 24.4,
+   "intraday": 4.0
+  },
+  "SNDK": {
+   "overnight": 45.8,
+   "intraday": 45.5
+  },
+  "TSLA": {
+   "overnight": 7.7,
+   "intraday": 10.8
+  },
+  "TSM": {
+   "overnight": 21.7,
+   "intraday": -1.7
+  },
+  "WDC": {
+   "overnight": 22.7,
+   "intraday": 11.7
+  }
+ },
+ "S2_pre_earnings_runup": {
+  "DEV": {
+   "n": 193,
+   "mean_bp": 70.1,
+   "t": 2.03,
+   "hit": 0.549
+  },
+  "HOLDOUT": {
+   "n": 117,
+   "mean_bp": 138.2,
+   "t": 2.98,
+   "hit": 0.632
+  }
+ },
+ "S3_post_earnings_drift_signed_20d": {
+  "DEV": {
+   "n": 193,
+   "mean_bp": 227.3,
+   "t": 2.6,
+   "hit": 0.575
+  },
+  "HOLDOUT": {
+   "n": 117,
+   "mean_bp": 130.9,
+   "t": 0.93,
+   "hit": 0.556
+  }
+ },
+ "S3_drift_after_big_reaction(>=5%)": {
+  "DEV": {
+   "n": 84,
+   "mean_bp": 363.1,
+   "t": 2.83,
+   "hit": 0.619
+  },
+  "HOLDOUT": {
+   "n": 65,
+   "mean_bp": 177.8,
+   "t": 1.09,
+   "hit": 0.585
+  }
+ },
+ "S3_reaction_mean_abs_bp": 581.5,
+ "S4_peer_continuation_5d": {
+  "DEV": {
+   "n": 675,
+   "mean_bp": 8.6,
+   "t": 0.53,
+   "hit": 0.502
+  },
+  "HOLDOUT": {
+   "n": 467,
+   "mean_bp": 17.1,
+   "t": 0.61,
+   "hit": 0.488
+  }
+ },
+ "S4_peer_follows_reporter_5d": {
+  "DEV": {
+   "n": 675,
+   "mean_bp": -8.5,
+   "t": -0.52,
+   "hit": 0.498
+  },
+  "HOLDOUT": {
+   "n": 467,
+   "mean_bp": 11.5,
+   "t": 0.41,
+   "hit": 0.535
+  }
+ },
+ "S4_MU_reports_to_SNDK_WDC_5d": {
+  "DEV": {
+   "n": 28,
+   "mean_bp": 82.2,
+   "t": 1.01,
+   "hit": 0.571
+  },
+  "HOLDOUT": {
+   "n": 22,
+   "mean_bp": -162.2,
+   "t": -0.81,
+   "hit": 0.409
+  }
+ },
+ "S5_panic_in_bull_fwd5": {
+  "DEV": {
+   "n": 168,
+   "mean_bp": -6.9,
+   "t": -0.13,
+   "hit": 0.613
+  },
+  "HOLDOUT": {
+   "n": 111,
+   "mean_bp": 369.5,
+   "t": 4.13,
+   "hit": 0.658
+  }
+ },
+ "S5_panic_in_bull_fwd20": {
+  "DEV": {
+   "n": 168,
+   "mean_bp": 382.5,
+   "t": 3.31,
+   "hit": 0.643
+  },
+  "HOLDOUT": {
+   "n": 109,
+   "mean_bp": 661.8,
+   "t": 3.68,
+   "hit": 0.661
+  }
+ },
+ "S5_unconditional_fwd5": {
+  "DEV": {
+   "n": 2467,
+   "mean_bp": 72.0,
+   "t": 5.31,
+   "hit": 0.553
+  },
+  "HOLDOUT": {
+   "n": 1462,
+   "mean_bp": 151.0,
+   "t": 7.03,
+   "hit": 0.555
+  }
+ },
+ "S5_unconditional_fwd20": {
+  "DEV": {
+   "n": 617,
+   "mean_bp": 312.8,
+   "t": 5.5,
+   "hit": 0.587
+  },
+  "HOLDOUT": {
+   "n": 360,
+   "mean_bp": 597.3,
+   "t": 6.2,
+   "hit": 0.633
+  }
+ },
+ "S5_panic_in_bear(<200dMA)_fwd20": {
+  "DEV": {
+   "n": 64,
+   "mean_bp": 465.3,
+   "t": 2.23,
+   "hit": 0.594
+  },
+  "HOLDOUT": {
+   "n": 26,
+   "mean_bp": 650.2,
+   "t": 2.0,
+   "hit": 0.731
+  }
+ },
+ "S6_peers_follow_NVDA_next_day": {
+  "DEV": {
+   "n": 8805,
+   "mean_bp": 2.4,
+   "t": 1.1,
+   "hit": 0.496
+  },
+  "HOLDOUT": {
+   "n": 5374,
+   "mean_bp": 1.1,
+   "t": 0.31,
+   "hit": 0.505
+  }
+ },
+ "S6_after_big_NVDA_move(>=3%)": {
+  "DEV": {
+   "n": 695,
+   "mean_bp": 13.6,
+   "t": 1.79,
+   "hit": 0.506
+  },
+  "HOLDOUT": {
+   "n": 516,
+   "mean_bp": -6.8,
+   "t": -0.49,
+   "hit": 0.504
+  }
+ },
+ "S7_gap_fill_rate": {
+  "DEV": 0.188,
+  "HOLDOUT": 0.134
+ },
+ "S7_open_to_close_in_gap_direction": {
+  "DEV": {
+   "n": 903,
+   "mean_bp": 7.3,
+   "t": 0.63,
+   "hit": 0.495
+  },
+  "HOLDOUT": {
+   "n": 711,
+   "mean_bp": 4.6,
+   "t": 0.34,
+   "hit": 0.487
+  }
+ },
+ "S8_3sigma_drop_in_uptrend_fwd5": {
+  "DEV": {
+   "n": 65,
+   "mean_bp": 68.0,
+   "t": 0.74,
+   "hit": 0.6
+  },
+  "HOLDOUT": {
+   "n": 37,
+   "mean_bp": 300.9,
+   "t": 1.51,
+   "hit": 0.595
+  }
+ },
+ "S8_3sigma_drop_in_uptrend_abn_fwd5": {
+  "DEV": {
+   "n": 65,
+   "mean_bp": 16.0,
+   "t": 0.24,
+   "hit": 0.477
+  },
+  "HOLDOUT": {
+   "n": 37,
+   "mean_bp": 168.0,
+   "t": 1.29,
+   "hit": 0.541
+  }
+ }
+}

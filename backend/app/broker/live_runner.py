@@ -244,6 +244,57 @@ class LiveTradingRunner:
             self._quant_last_bar = None
         return self._quant_fitted_model
 
+    def _strategy_name(self) -> str:
+        return os.environ.get("QUANT_STRATEGY", "gap_continuation_v1")
+
+    def _gap_continuation_targets(self, now, account, positions, prices, equity):
+        """Targets for the validated gap-down continuation strategy (see gap_continuation.py)."""
+        from types import SimpleNamespace
+        from app.broker.gap_continuation import GapContinuationStrategy
+        from app.broker.decision_journal import pseudonym
+        strategy = getattr(self, "_gap_strategy", None)
+        if strategy is None:
+            key, secret, _ = self._get_alpaca_credentials()
+            strategy = self._gap_strategy = GapContinuationStrategy(key or self.adapter.api_key, secret or self.adapter.api_secret)
+        prev_day = strategy.previous_session(now)
+
+        def shortable(symbol):
+            asset = self.adapter.client.get_asset(symbol)
+            return bool(self.strategy_params["allow_shorting"] and account.get("shorting_enabled")
+                        and self._order_field(asset, "shortable", False)
+                        and self._order_field(asset, "easy_to_borrow", False))
+
+        weights = strategy.weights(now, prev_day, shortable)
+        symbols = sorted(set(weights) | {p["ticker"] for p in positions})
+        prices.update(strategy.latest_prices([s for s in symbols if s not in prices]))
+        cap = float(self.strategy_params["max_single_position_equity_pct"])
+        self._quant_targets = {s: 0 for s in symbols}
+        for s, w in weights.items():
+            w = max(-cap, min(cap, w))
+            self._quant_targets[s] = int(math.copysign(math.floor(abs(w) * equity / prices[s]), w))
+        bar = now.floor("5min") - pd.Timedelta(minutes=5)
+        cycle_id = f"{now.tz_convert('America/New_York').date()}:gap_continuation_v1:{sorted(weights.items())}"
+        self.active_tickers = sorted(weights)
+        self.ticker_directions = {s: "SHORT" for s in weights}
+        self.intraday_opportunities = {s: {"ticker": s, "direction": "SHORT", "target_weight": w,
+                                           "status": "gap_down_continuation", "model": strategy.name}
+                                       for s, w in weights.items()}
+        if weights and getattr(self, "_gap_decision_cycle", None) != cycle_id:
+            self._quant_decision_id = pseudonym(cycle_id)
+            self._quant_decision_audited = self._record_execution_receipt({
+                "kind": "decision", "decision_id": self._quant_decision_id, "model_name": strategy.name,
+                "broker_clock_at": now.isoformat(), "target_weights": weights,
+                "target_shares": dict(self._quant_targets), "candidates": strategy.status.get("candidates"),
+                "assumed_cost_bps_per_side": strategy.cost_bps, "cost_verified": False, "text_applied": True})
+            if self._quant_decision_audited:
+                self._gap_decision_cycle = cycle_id
+        self._quant_status = {"state": strategy.status.get("state"), "strategy": strategy.name,
+                              "target_shares": dict(self._quant_targets), "detail": dict(strategy.status),
+                              "gross_limit": strategy.gross_limit}
+        model = SimpleNamespace(spec=SimpleNamespace(gross_limit=strategy.gross_limit,
+                                                     symbol_limit=strategy.symbol_limit, cost_bps=strategy.cost_bps))
+        return model, cycle_id, bar
+
     def _prepare_profit_signal_shadow(self):
         """Optional diagnostic configuration; failure never affects execution."""
         try:
@@ -415,6 +466,15 @@ class LiveTradingRunner:
             cycle_id = f"{now.date()}:session_close"
             self._quant_status = {"state": "session_close", "target_shares": self._quant_targets,
                                   "exchange_close": close.isoformat(), "cancellation_errors": cancellation_errors}
+        elif self._strategy_name() == "gap_continuation_v1":
+            try:
+                model, cycle_id, bar = self._gap_continuation_targets(now, account, positions, prices, equity)
+            except Exception as exc:
+                self.ticker_scores = {}
+                self.intraday_opportunities = {}
+                self._quant_status = {"state": "unavailable", "strategy": "gap_continuation_v1", "reason": str(exc),
+                                      "inventory": positions}
+                return
         else:
             try:
                 model = self._quant_model()

@@ -1,0 +1,127 @@
+{
+ "A_overnight_trend": {
+  "DEV": {
+   "days": 1762,
+   "ann_return_pct": 36.6,
+   "ann_vol_pct": 20.6,
+   "sharpe": 1.61,
+   "max_dd_pct": 30.2,
+   "mean_bp": 13.2
+  },
+  "HOLDOUT": {
+   "days": 985,
+   "ann_return_pct": 57.1,
+   "ann_vol_pct": 28.3,
+   "sharpe": 1.74,
+   "max_dd_pct": 23.1,
+   "mean_bp": 19.5
+  }
+ },
+ "A_overnight_trend_ex_earnings": {
+  "DEV": {
+   "days": 1762,
+   "ann_return_pct": 26.4,
+   "ann_vol_pct": 19.2,
+   "sharpe": 1.32,
+   "max_dd_pct": 30.2,
+   "mean_bp": 10.0
+  },
+  "HOLDOUT": {
+   "days": 985,
+   "ann_return_pct": 51.1,
+   "ann_vol_pct": 26.2,
+   "sharpe": 1.71,
+   "max_dd_pct": 26.4,
+   "mean_bp": 17.8
+  }
+ },
+ "A_intraday_trend": {
+  "DEV": {
+   "days": 1762,
+   "ann_return_pct": -12.5,
+   "ann_vol_pct": 27.4,
+   "sharpe": -0.35,
+   "max_dd_pct": 75.0,
+   "mean_bp": -3.8
+  },
+  "HOLDOUT": {
+   "days": 985,
+   "ann_return_pct": -10.8,
+   "ann_vol_pct": 32.8,
+   "sharpe": -0.18,
+   "max_dd_pct": 65.5,
+   "mean_bp": -2.4
+  }
+ },
+ "A_close_to_close_trend": {
+  "DEV": {
+   "days": 1762,
+   "ann_return_pct": 37.7,
+   "ann_vol_pct": 34.7,
+   "sharpe": 1.1,
+   "max_dd_pct": 46.3,
+   "mean_bp": 15.1
+  },
+  "HOLDOUT": {
+   "days": 985,
+   "ann_return_pct": 61.7,
+   "ann_vol_pct": 43.4,
+   "sharpe": 1.33,
+   "max_dd_pct": 51.5,
+   "mean_bp": 22.8
+  }
+ },
+ "A_buy_and_hold_all": {
+  "DEV": {
+   "days": 1762,
+   "ann_return_pct": 34.5,
+   "ann_vol_pct": 35.5,
+   "sharpe": 1.01,
+   "max_dd_pct": 49.6,
+   "mean_bp": 14.3
+  },
+  "HOLDOUT": {
+   "days": 985,
+   "ann_return_pct": 94.0,
+   "ann_vol_pct": 43.4,
+   "sharpe": 1.75,
+   "max_dd_pct": 40.9,
+   "mean_bp": 30.1
+  }
+ },
+ "A_overnight_trend_usd_45k_2x": {
+  "per_day": 176.0,
+  "per_year": 44298.0,
+  "worst_day": -7545.0,
+  "best_day": 9897.0,
+  "by_year": {
+   "2023": 11523.0,
+   "2024": 70004.0,
+   "2025": 63150.0,
+   "2026": 28472.0
+  }
+ },
+ "B_pre_earnings_runup_net": {
+  "DEV": {
+   "n": 193,
+   "mean_bp": 50.1,
+   "hit": 0.518
+  },
+  "HOLDOUT": {
+   "n": 117,
+   "mean_bp": 118.2,
+   "hit": 0.607
+  },
+  "holdout_by_stock_bp": {
+   "AMD": 108.0,
+   "AVGO": 248.0,
+   "MU": 134.0,
+   "NVDA": -12.0,
+   "SNDK": 827.0,
+   "TSLA": -49.0,
+   "WDC": 137.0
+  },
+  "holdout_usd_per_event_15k": 177.0,
+  "holdout_events_per_year": 29.8
+ }
+}

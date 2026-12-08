@@ -1,0 +1,86 @@
+{
+ "events_test": 42988,
+ "sessions_test": 110,
+ "Q1_text_predicts_reaction(gap)": {
+  "mean_ic": 0.0715,
+  "t_stat": 8.57,
+  "days": 110
+ },
+ "Q2_pred_gap_vs_later_oc": {
+  "mean_ic": -0.0014,
+  "t_stat": -0.21,
+  "days": 110
+ },
+ "Q2_pred_oc_vs_oc(direct price-label)": {
+  "mean_ic": 0.0088,
+  "t_stat": 1.12,
+  "days": 110
+ },
+ "Q3_underreaction_U_vs_oc": {
+  "mean_ic": 0.0138,
+  "t_stat": 1.18,
+  "days": 110
+ },
+ "gap_alone_vs_oc": {
+  "mean_ic": -0.0328,
+  "t_stat": -1.95,
+  "days": 110
+ },
+ "Q4_momentum_ret1_vs_oc": {
+  "mean_ic": 0.0053,
+  "t_stat": 0.28,
+  "days": 110
+ },
+ "Q4_momentum_ret5_vs_oc": {
+  "mean_ic": 0.0039,
+  "t_stat": 0.24,
+  "days": 110
+ },
+ "Q4_finbert_vs_gap": {
+  "mean_ic": 0.004,
+  "t_stat": 0.79,
+  "days": 110
+ },
+ "Q4_finbert_vs_oc": {
+  "mean_ic": -0.0012,
+  "t_stat": -0.22,
+  "days": 110
+ },
+ "Q4_finbert_underreaction_vs_oc": {
+  "mean_ic": 0.0138,
+  "t_stat": 1.19,
+  "days": 110
+ },
+ "Q3_portfolio_U_decile": {
+  "ls": {
+   "mean_bp": 4.9,
+   "t": 0.32,
+   "hit": 0.555,
+   "days": 110,
+   "Oct-Dec_mean_bp": -7.6
+  },
+  "long": {
+   "mean_bp": -11.7,
+   "t": -1.09,
+   "hit": 0.409,
+   "days": 110,
+   "Oct-Dec_mean_bp": -5.8
+  }
+ },
+ "pred_oc_portfolio_decile": {
+  "ls": {
+   "mean_bp": 8.4,
+   "t": 0.95,
+   "hit": 0.582,
+   "days": 110,
+   "Oct-Dec_mean_bp": -4.1
+  },
+  "long": {
+   "mean_bp": 6.6,
+   "t": 1.07,
+   "hit": 0.564,
+   "days": 110,
+   "Oct-Dec_mean_bp": 21.7
+  }
+ }
+}

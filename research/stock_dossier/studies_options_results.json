@@ -1,0 +1,264 @@
+{
+ "O1": {
+  "literature_sign": -1,
+  "early": {
+   "next_day_abn": {
+    "days": 98,
+    "ic": 0.098,
+    "t": 2.38
+   },
+   "next_overnight_abn": {
+    "days": 98,
+    "ic": -0.015,
+    "t": -0.35
+   },
+   "next_5d_abn": {
+    "days": 98,
+    "ic": 0.063,
+    "t": 0.62
+   }
+  },
+  "recent": {
+   "next_day_abn": {
+    "days": 42,
+    "ic": -0.12,
+    "t": -1.96
+   },
+   "next_overnight_abn": {
+    "days": 42,
+    "ic": -0.012,
+    "t": -0.21
+   },
+   "next_5d_abn": {
+    "days": 38,
+    "ic": 0.028,
+    "t": 0.22
+   }
+  }
+ },
+ "O2": {
+  "literature_sign": -1,
+  "early": {
+   "next_day_abn": {
+    "days": 108,
+    "ic": 0.003,
+    "t": 0.07
+   },
+   "next_overnight_abn": {
+    "days": 108,
+    "ic": -0.05,
+    "t": -1.17
+   },
+   "next_5d_abn": {
+    "days": 108,
+    "ic": 0.085,
+    "t": 0.89
+   }
+  },
+  "recent": {
+   "next_day_abn": {
+    "days": 42,
+    "ic": -0.049,
+    "t": -0.7
+   },
+   "next_overnight_abn": {
+    "days": 42,
+    "ic": 0.035,
+    "t": 0.64
+   },
+   "next_5d_abn": {
+    "days": 38,
+    "ic": -0.033,
+    "t": -0.19
+   }
+  }
+ },
+ "O3": {
+  "literature_sign": -1,
+  "early": {
+   "next_day_abn": {
+    "days": 107,
+    "ic": 0.041,
+    "t": 0.91
+   },
+   "next_overnight_abn": {
+    "days": 107,
+    "ic": 0.134,
+    "t": 2.86
+   },
+   "next_5d_abn": {
+    "days": 107,
+    "ic": -0.004,
+    "t": -0.04
+   }
+  },
+  "recent": {
+   "next_day_abn": {
+    "days": 42,
+    "ic": -0.032,
+    "t": -0.44
+   },
+   "next_overnight_abn": {
+    "days": 42,
+    "ic": 0.028,
+    "t": 0.39
+   },
+   "next_5d_abn": {
+    "days": 38,
+    "ic": -0.068,
+    "t": -0.4
+   }
+  }
+ },
+ "O4": {
+  "literature_sign": 1,
+  "early": {
+   "next_day_abn": {
+    "days": 108,
+    "ic": 0.045,
+    "t": 1.07
+   },
+   "next_overnight_abn": {
+    "days": 108,
+    "ic": 0.076,
+    "t": 1.84
+   },
+   "next_5d_abn": {
+    "days": 108,
+    "ic": 0.029,
+    "t": 0.3
+   }
+  },
+  "recent": {
+   "next_day_abn": {
+    "days": 42,
+    "ic": 0.115,
+    "t": 1.66
+   },
+   "next_overnight_abn": {
+    "days": 42,
+    "ic": 0.218,
+    "t": 2.92
+   },
+   "next_5d_abn": {
+    "days": 38,
+    "ic": 0.253,
+    "t": 1.53
+   }
+  }
+ },
+ "O5": {
+  "literature_sign": -1,
+  "early": {
+   "next_day_abn": {
+    "days": 98,
+    "ic": -0.022,
+    "t": -0.55
+   },
+   "next_overnight_abn": {
+    "days": 98,
+    "ic": 0.068,
+    "t": 1.74
+   },
+   "next_5d_abn": {
+    "days": 98,
+    "ic": 0.053,
+    "t": 0.59
+   }
+  },
+  "recent": {
+   "next_day_abn": {
+    "days": 42,
+    "ic": -0.018,
+    "t": -0.28
+   },
+   "next_overnight_abn": {
+    "days": 42,
+    "ic": -0.06,
+    "t": -0.84
+   },
+   "next_5d_abn": {
+    "days": 38,
+    "ic": -0.048,
+    "t": -0.28
+   }
+  }
+ },
+ "snapshot": {
+  "date": "2026-12-04",
+  "AMD": {
+   "iv_atm30": 0.765,
+   "skew": 0.091,
+   "O1": 0.082,
+   "O4": -0.562,
+   "put_usd": 255716569.445,
+   "call_usd": 316554645.021
+  },
+  "AVGO": {
+   "iv_atm30": 0.772,
+   "skew": -0.015,
+   "O1": -0.242,
+   "O4": -0.074,
+   "put_usd": 77708363.604,
+   "call_usd": 107736767.701
+  },
+  "MU": {
+   "iv_atm30": 0.857,
+   "skew": 0.07,
+   "O1": -0.462,
+   "O4": -0.533,
+   "put_usd": 474560292.144,
+   "call_usd": 651384220.884
+  },
+  "NVDA": {
+   "iv_atm30": 0.682,
+   "skew": 0.059,
+   "O1": 0.663,
+   "O4": -0.701,
+   "put_usd": 1202382418.462,
+   "call_usd": 556518355.112
+  },
+  "SNDK": {
+   "iv_atm30": 1.19,
+   "skew": 0.033,
+   "O1": -0.277,
+   "O4": -0.383,
+   "put_usd": 159187684.213,
+   "call_usd": 198747480.413
+  },
+  "TSLA": {
+   "iv_atm30": 0.476,
+   "skew": 0.082,
+   "O1": -0.071,
+   "O4": -0.273,
+   "put_usd": 214397270.77,
+   "call_usd": 400481947.656
+  },
+  "TSM": {
+   "iv_atm30": 0.499,
+   "skew": 0.114,
+   "O1": 0.2,
+   "O4": -0.399,
+   "put_usd": 26765058.8,
+   "call_usd": 24307168.376
+  },
+  "WDC": {
+   "iv_atm30": 0.802,
+   "skew": -0.062,
+   "O1": -0.492,
+   "O4": -0.42,
+   "put_usd": 16106813.98,
+   "call_usd": 14780860.01
+  },
+  "iv_percentile_since_may": {
+   "AMD": 0.77,
+   "AVGO": 0.99,
+   "MU": 0.57,
+   "NVDA": 0.97,
+   "SNDK": 0.12,
+   "TSLA": 0.74,
+   "TSM": 0.71,
+   "WDC": 0.51
+  }
+ }
+}

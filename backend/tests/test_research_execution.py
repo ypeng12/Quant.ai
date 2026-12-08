@@ -342,3 +342,39 @@ def test_order_sync_updates_partial_fill_without_duplicate_or_limit_price_pnl(ru
     assert runner.trade_history[-1]["shares"] == 10
     assert runner.trade_history[-1]["price"] == 91
     assert runner.trade_history[-1]["pnl"] == 90
+
+
+def test_gap_continuation_strategy_reaches_short_orders_once_and_flattens(runner_type, monkeypatch):
+    monkeypatch.setenv("QUANT_STRATEGY", "gap_continuation_v1")
+    from app.broker import gap_continuation as gc
+    submitted = []
+    runner, _ = closing_runner(runner_type, [], [],
+        lambda *a, **k: submitted.append((a, k)) or {"success": True, "status": "accepted"})
+    runner.adapter.get_clock = lambda: dict(success=True, is_open=True, timestamp="2026-12-08T10:05:00-05:00",
+                                            next_close="2026-12-08T16:00:00-05:00")
+    runner.adapter.client.get_asset = lambda symbol: SimpleNamespace(shortable=True, easy_to_borrow=True)
+    runner._quant_broker_snapshot = lambda: ([], [], {"equity": 10000., "buying_power": 40000., "shorting_enabled": True})
+    runner._record_execution_receipt = lambda payload: True
+    strategy = gc.GapContinuationStrategy.__new__(gc.GapContinuationStrategy)
+    strategy.data, strategy.model = None, None
+    strategy._reset(None)
+    strategy.previous_session = lambda now: __import__("datetime").date(2026, 12, 7)
+    strategy.latest_prices = lambda symbols: {s: 50.0 for s in symbols}
+    runner._gap_strategy = strategy
+    monkeypatch.setattr(gc, "build_inplay", lambda *a: pd.DataFrame({"symbol": ["DN", "UP"], "prev_close": [100.0, 100.0]}))
+    monkeypatch.setattr(gc, "first_bar", lambda *a: pd.DataFrame({"symbol": ["DN", "UP"], "open": [97.0, 103.0],
+                                                                   "close5": [96.0, 104.0]}))
+    runner._run_quant_policy_cycle()
+    assert runner._quant_targets == {"DN": -int(gc.PER_NAME_MAX * 10000 / 50)}
+    symbol, qty, side = submitted[0][0][:3]
+    assert len(submitted) == 1 and (symbol, side) == ("DN", "sell")
+    assert 0 < qty <= int(gc.PER_NAME_MAX * 10000 / 50)  # planner keeps cost headroom
+    runner._run_quant_policy_cycle()
+    assert len(submitted) == 1  # same signal, working order reserves the intent
+    # Session close: the held short is covered by the existing flatten path.
+    runner.adapter.get_clock = lambda: dict(success=True, is_open=True, timestamp="2026-12-08T15:56:00-05:00",
+                                            next_close="2026-12-08T16:00:00-05:00")
+    runner._quant_broker_snapshot = lambda: ([], [{"ticker": "DN", "shares": -30, "current_price": 49.0}],
+                                             {"equity": 10000., "buying_power": 40000., "shorting_enabled": True})
+    runner._run_quant_policy_cycle()
+    assert submitted[-1][0][:3] == ("DN", 30, "buy")
