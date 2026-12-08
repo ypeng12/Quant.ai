@@ -361,7 +361,7 @@ def test_gap_continuation_strategy_reaches_short_orders_once_and_flattens(runner
     strategy.previous_session = lambda now: __import__("datetime").date(2026, 12, 7)
     strategy.latest_prices = lambda symbols: {s: 50.0 for s in symbols}
     runner._gap_strategy = strategy
-    monkeypatch.setattr(gc, "build_inplay", lambda *a: pd.DataFrame({"symbol": ["DN", "UP"], "prev_close": [100.0, 100.0],
+    monkeypatch.setattr(gc, "build_watchlist", lambda *a: pd.DataFrame({"symbol": ["DN", "UP"], "prev_close": [100.0, 100.0],
                                                                     "adv20": [5e9, 5e9]}))
     monkeypatch.setattr(gc, "first_bar", lambda *a: pd.DataFrame({"symbol": ["DN", "UP"], "open": [97.0, 103.0],
                                                                    "close5": [96.0, 104.0]}))

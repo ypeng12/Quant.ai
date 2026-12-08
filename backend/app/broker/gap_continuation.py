@@ -5,6 +5,9 @@ among the ~80 stocks the news model expects to move most, a stock that gapped do
 kept falling in the first five minutes lost a further 22 bp from 10:00 to the close
 (t=-3.5, 1,990 cases); with a first-five-minute drop of at least 0.3% it lost ~30 bp.
 
+Live universe: the app watchlist (SNDK, TSLA, NVDA). The news in-play list below is kept for
+a later, quality-filtered extension.
+
 Daily schedule (exchange time):
   >= 09:26  build the in-play list: overnight news (prev 16:00 -> 09:25) + daily bars,
             price features + MiniLM news embedding -> ridge score (backend/models/inplay_v1.json).
@@ -167,6 +170,13 @@ def build_inplay(data: AlpacaData, prev_day: date, day: date, model: InplayModel
     return ev.nlargest(TOP_N, "score").reset_index(drop=True)
 
 
+def build_watchlist(data: AlpacaData, prev_day: date, day: date, symbols) -> pd.DataFrame:
+    """Fixed universe (the app watchlist): pre-open price features for those names only."""
+    bars = daily_bars(data, sorted(set(symbols)), day - timedelta(days=60), prev_day)
+    f = price_features(bars)
+    return f[f.symbol.isin(symbols) & f.adv20.notna()].reset_index(drop=True)
+
+
 def first_bar(data: AlpacaData, symbols, day: date) -> pd.DataFrame:
     rows = []
     for i in range(0, len(symbols), 100):
@@ -205,7 +215,7 @@ class GapContinuationStrategy:
 
     def __init__(self, key, secret):
         self.data = AlpacaData(key, secret)
-        self.model = InplayModel()
+        self.model = InplayModel() if MODEL_PATH.exists() else None
         self._reset(None)
 
     def _reset(self, day):
@@ -213,8 +223,11 @@ class GapContinuationStrategy:
         self.shortable, self.current, self.retry_at = {}, {}, None
         self.status = {"state": "waiting", "session": day.isoformat() if day else None}
 
-    def weights(self, now: pd.Timestamp, prev_day: date, shortable_fn) -> dict:
-        """Target weights (negative = short) for this moment; {} before 10:00."""
+    def weights(self, now: pd.Timestamp, prev_day: date, shortable_fn, universe=None) -> dict:
+        """Target weights (negative = short) for this moment; {} before 10:00.
+
+        universe: a fixed list of symbols (the app watchlist). When given, only those names
+        are watched and traded; otherwise the news in-play list is used."""
         local = now.tz_convert(NY)
         day = local.date()
         if self.day != day:
@@ -224,7 +237,8 @@ class GapContinuationStrategy:
             return self.current
         try:
             if self.inplay is None and t >= LIST_AT:
-                self.inplay = build_inplay(self.data, prev_day, day, self.model)
+                self.inplay = (build_watchlist(self.data, prev_day, day, list(universe)) if universe
+                               else build_inplay(self.data, prev_day, day, self.model))
                 self.status.update(state="inplay_ready", inplay=self.inplay.symbol.tolist()[:20],
                                    inplay_size=len(self.inplay))
             if self.inplay is not None and self.cands is None and t >= SIGNAL_AT:

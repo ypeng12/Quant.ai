@@ -264,7 +264,9 @@ class LiveTradingRunner:
                         and self._order_field(asset, "shortable", False)
                         and self._order_field(asset, "easy_to_borrow", False))
 
-        weights = strategy.weights(now, prev_day, shortable)
+        # Trade only the app watchlist (SNDK, TSLA, NVDA); the news in-play universe stays
+        # available for later use with a quality filter.
+        weights = strategy.weights(now, prev_day, shortable, universe=tuple(load_watchlist()))
         symbols = sorted(set(weights) | {p["ticker"] for p in positions})
         prices.update(strategy.latest_prices([s for s in symbols if s not in prices]))
         cap = float(self.strategy_params["max_single_position_equity_pct"])

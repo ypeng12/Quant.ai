@@ -85,3 +85,26 @@ def test_exported_model_matches_feature_list():
     m = gc.InplayModel()
     assert len(m.coef) == len(m.features) + 384
     assert "news_surprise" not in m.features
+
+
+def test_watchlist_universe_replaces_news_list(monkeypatch):
+    s = gc.GapContinuationStrategy.__new__(gc.GapContinuationStrategy)
+    s.data, s.model = None, None
+    s._reset(None)
+    seen = {}
+
+    def fake_watch(data, prev_day, day, symbols):
+        seen["symbols"] = symbols
+        return pd.DataFrame({"symbol": ["NVDA", "TSLA", "SNDK"], "prev_close": [100.0] * 3, "adv20": [5e9] * 3})
+
+    monkeypatch.setattr(gc, "build_watchlist", fake_watch)
+    monkeypatch.setattr(gc, "build_inplay", lambda *a: (_ for _ in ()).throw(AssertionError("news list not used")))
+    monkeypatch.setattr(gc, "first_bar", lambda *a: pd.DataFrame({"symbol": ["NVDA", "TSLA", "SNDK"], "open": [97.0, 101.0, 98.0],
+                                                                   "close5": [96.0, 100.0, 97.9]}))
+    at = lambda hm: pd.Timestamp(f"2026-12-09 {hm}", tz="America/New_York")
+    universe = ("SNDK", "TSLA", "NVDA")
+    for hm in ("09:30", "09:55"):
+        s.weights(at(hm), date(2026, 12, 8), lambda x: True, universe=universe)
+    w = s.weights(at("10:00"), date(2026, 12, 8), lambda x: True, universe=universe)
+    assert seen["symbols"] == list(universe)
+    assert w == {"NVDA": -gc.PER_NAME_MAX}  # TSLA gapped up; SNDK fell only 0.1% in the first bar
