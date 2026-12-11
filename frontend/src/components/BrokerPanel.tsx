@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { API_BASE } from '../config';
 import { PortfolioHistoryChart } from './PortfolioHistoryChart';
 import { matchedPnlView } from './brokerPnl';
@@ -167,6 +167,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
     }
   };
 
+  const lastHistoryFetch = useRef(0);
   const fetchBrokerData = async () => {
     if (runtime.mode === 'loading') return;
     if (runtime.mode === 'research_preview') {
@@ -240,6 +241,9 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
         if (analysisJson && analysisJson.success && analysisJson.logs) setAnalysisFeed(analysisJson.logs);
       }).catch(e => console.error(e));
 
+      // The full fill history is large (~1.6 MB); refresh it once a minute, not on every status poll.
+      if (Date.now() - lastHistoryFetch.current >= 60_000) {
+      lastHistoryFetch.current = Date.now();
       fetch(`${API_BASE}/api/live/trade_history`, { cache: 'no-store' }).then(async response => {
         const histJson = await response.json().catch(() => null);
         const rawTrades = histJson?.trade_history ?? histJson?.trades;
@@ -253,6 +257,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
           setAccountingState('unavailable');
         }
       }).catch(e => { setHistoryAvailable(false); setAccountingState('unavailable'); console.error(e); });
+      }
 
       fetch(`${API_BASE}/api/live/today_summary`).then(r => r.json()).then(todayJson => {
         if (todayJson && todayJson.success && todayJson.summary) {
@@ -270,13 +275,13 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
     }
   };
 
-  // Auto refresh broker data every 1.5s so numbers continuously update without needing to click Pause/Start
+  // Refresh broker data every 5 s; the full fill history refreshes once a minute
   useEffect(() => {
     fetchBrokerData();
     if (runtime.mode === 'loading' || runtime.mode === 'research_preview') return;
     const timer = setInterval(() => {
       fetchBrokerData();
-    }, 1500);
+    }, 5000);
     return () => clearInterval(timer);
   }, [runtime.mode]);
 
@@ -526,7 +531,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <span style={{ color: 'var(--color-green)', fontWeight: 700 }}>🎯 AI Live Watchlist:</span>
-          {activeTickers.map((t) => {
+          {(watchlist.length ? watchlist : activeTickers).map((t) => {
             const op = opportunities[t];
             const hasForecast = Number.isFinite(op?.expected_return_bps) && Number.isFinite(op?.target_weight);
             const labelText = hasForecast ? `${t} · ${op.expected_return_bps >= 0 ? '+' : ''}${op.expected_return_bps.toFixed(1)} bps · target ${(op.target_weight * 100).toFixed(1)}%` : t;

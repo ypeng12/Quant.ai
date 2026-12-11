@@ -22,7 +22,6 @@ import { PortfolioHistoryChart } from './components/PortfolioHistoryChart';
 import { ReplayAndExperimentsPanel } from './components/ReplayAndExperimentsPanel';
 import { FinancialSentimentResearchPanel } from './components/FinancialSentimentResearchPanel';
 import { TradeComparisonPanel } from './components/TradeComparisonPanel';
-import { PaperAlphaDashboard } from './components/PaperAlphaDashboard';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { API_BASE } from './config';
 import { INITIAL_RUNTIME, maySendAutomaticRequests, readRuntimeCapabilities, requestRuntimeAction,
@@ -152,7 +151,7 @@ const INTERVAL_LABELS: Record<string, string> = {
   "1d": "Daily"
 };
 
-type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'live_dashboard' | 'saggese_wave';
+type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave';
 
 function App() {
   // Presentation only; the API middleware enforces public read-only access.
@@ -183,7 +182,7 @@ function App() {
     window.addEventListener('focus', refreshRuntime);
     return () => { window.clearInterval(timer); window.clearTimeout(expiryTimer); window.removeEventListener('focus', refreshRuntime); };
   }, [runtime.mode, runtime.owner_session_expires_at, refreshRuntime]);
-  const [watchlist, setWatchlist] = useState<string[]>(["SNDK", "TSLA", "PLTR", "NVDA"]);
+  const [watchlist, setWatchlist] = useState<string[]>([]);
   const [newTickerInput, setNewTickerInput] = useState<string>('');
   const [addingTicker, setAddingTicker] = useState(false);
   
@@ -664,24 +663,6 @@ function App() {
         {/* Core Modes Navigation */}
         <div className="nav-tabs" style={{ background: '#09090b', padding: '4px', borderRadius: '8px', border: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: '4px' }}>
           <button
-            className={`nav-tab ${activeTab === 'live_dashboard' ? 'active' : ''}`}
-            onClick={() => setActiveTab('live_dashboard')}
-            style={{
-              padding: '8px 18px',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              background: activeTab === 'live_dashboard' ? 'linear-gradient(135deg, #10b981, #059669)' : 'transparent',
-              color: '#ffffff',
-              borderRadius: '6px',
-              border: activeTab === 'live_dashboard' ? 'none' : '1px solid rgba(16, 185, 129, 0.4)',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            🚀 Live Alpha
-          </button>
-
-          <button
             className={`nav-tab ${activeTab === 'financial_sentiment' ? 'active' : ''}`}
             onClick={() => setActiveTab('financial_sentiment')}
             style={{
@@ -773,7 +754,7 @@ function App() {
 
           {/* Optional Advanced Tools */}
           <select
-            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'institutional', 'saggese_wave', 'live_dashboard', 'financial_sentiment'].includes(activeTab) ? '' : activeTab}
+            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'institutional', 'saggese_wave', 'financial_sentiment'].includes(activeTab) ? '' : activeTab}
             onChange={(e) => {
               if (e.target.value) setActiveTab(e.target.value as ActiveTab);
             }}
@@ -864,12 +845,6 @@ function App() {
             <FinancialSentimentResearchPanel symbol={activeTicker} />
           )}
 
-          {/* Live Interactive Alpha Dashboard Tab */}
-          {activeTab === 'live_dashboard' && (
-            <div style={{ width: '100%', minHeight: 'calc(100vh - 120px)', borderRadius: '12px', overflow: 'hidden' }}>
-              <PaperAlphaDashboard />
-            </div>
-          )}
 
           {/* Trade Comparison & Retrospective Dashboard Tab */}
           {activeTab === 'trade_comparison' && (
