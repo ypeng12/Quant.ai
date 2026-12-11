@@ -2,14 +2,14 @@
 
 Research: research/stock_dossier/lab_2026.py, lab_horizon.py, discovery.py (REPORT.md, 2026-12-11).
 
-Each month, at its first session, pick the PICKS stocks of UNIVERSE on which the rule has the best Sharpe over
+Each month, at its first session, pick the PICKS stocks of UNIVERSE (98 names) on which the rule has the best Sharpe over
 the previous 126 sessions (20-day dollar volume >= $500M). Every session, using daily bars through the
 previous close and the VIX close before that session, give each pick a direction:
   fear (VIX >= 20 and above its value 5 sessions earlier)  -> opposite of the previous session's move
   trending (20-day efficiency ratio >= 0.3)               -> direction of the 20-day move
   choppy                                                  -> fade a close outside the 2-sigma 20-day band, else flat
 Each pick gets GROSS / PICKS of equity; positions are set right after the open and held overnight until the
-next session's decision changes them (2026 walk-forward: Sharpe 2.95 for the picker, 2.08 for the rule across
+next session's decision changes them (2026 walk-forward: Sharpe 2.72 for the picker, 2.08 for the rule across
 90 names 2024-07..2026-12).
 """
 import io
@@ -22,13 +22,14 @@ import requests
 
 from app.broker.gap_continuation import AlpacaData, NY
 
-# 2025 H2's 90 most traded US stocks (no ETFs, price >= $20), without crypto proxies and small
-# speculative names; PLTR stays out by the owner's decision.
+# 2025 H2's most traded US stocks (no ETFs, price >= $20, so no penny stocks); established popular names
+# such as MSTR, CRCL or SOFI are in. PLTR stays out by the owner's decision; BMNR (a crypto-treasury shell) is out.
 UNIVERSE = (
     "TSLA NVDA AAPL MSFT AMZN META AMD GOOGL AVGO ORCL HOOD MU UNH TSM COIN CRWV LLY INTC APP JPM COST V CRM "
     "BAC XOM GEV WMT UBER BA MA JNJ AMAT GS MRVL ADBE SMCI LRCX CAT CRWD GE CSCO NOW HD C WFC QCOM TXN CVX PG "
     "BKNG INTU IBM PANW SPOT PEP CVNA ABBV TMO MRK ANET RDDT KO ACN PFE KLAC VRT TMUS ISRG MCD DIS APH SNOW T "
-    "PM NKE MELI ALAB RBLX DASH SNPS VST BSX AXP VZ CEG SCHW ADI MS SNDK").split()
+    "PM NKE MELI ALAB RBLX DASH SNPS VST BSX AXP VZ CEG SCHW ADI MS SNDK MSTR CRCL SOFI RKLB HIMS IONQ OKLO QBTS "
+    "RGTI").split()
 PICKS = 8
 GROSS = 1.8  # below the 2x overnight margin limit, leaving room for overnight moves
 LOOKBACK = 126
