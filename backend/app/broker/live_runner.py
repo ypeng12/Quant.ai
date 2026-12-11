@@ -248,7 +248,64 @@ class LiveTradingRunner:
     GAP_SHORT_ENABLED = False
 
     def _strategy_name(self) -> str:
-        return os.environ.get("QUANT_STRATEGY", "gap_continuation_v1")
+        return os.environ.get("QUANT_STRATEGY", "daily_rules_v1")
+
+    # Strategies whose positions are meant to stay open overnight (no close-of-day flatten).
+    OVERNIGHT_STRATEGIES = ("daily_rules_v1",)
+
+    def _daily_rules_targets(self, now, account, positions, prices, equity):
+        """Targets for the daily rules on system-picked stocks (see daily_rules.py)."""
+        from types import SimpleNamespace
+        from app.broker.daily_rules import DailyRulesStrategy, integer_shares
+        from app.broker.decision_journal import pseudonym
+        strategy = getattr(self, "_daily_strategy", None)
+        if strategy is None:
+            key, secret, _ = self._get_alpaca_credentials()
+            strategy = self._daily_strategy = DailyRulesStrategy(key or self.adapter.api_key, secret or self.adapter.api_secret)
+        weights = dict(strategy.weights(now))
+        if weights and not (self.strategy_params["allow_shorting"] and account.get("shorting_enabled")):
+            weights = {s: w for s, w in weights.items() if w > 0}
+        for s in [s for s, w in weights.items() if w < 0]:
+            asset = self.adapter.client.get_asset(s)
+            if not (self._order_field(asset, "shortable", False) and self._order_field(asset, "easy_to_borrow", False)):
+                weights.pop(s)
+        held = {p["ticker"]: int(p["shares"]) for p in positions}
+        symbols = sorted(set(weights) | set(held))
+        prices.update(strategy.latest_prices([s for s in symbols if s not in prices]))
+        cap = float(self.strategy_params["max_single_position_equity_pct"])
+        day = now.tz_convert("America/New_York").date()
+        # Size once per session; keep a same-direction holding within 20% of its target (no 1-share churn).
+        if getattr(self, "_daily_sizes", (None, None))[0] != day:
+            want = integer_shares(weights, prices, equity, cap)
+            for s, n in want.items():
+                h = held.get(s, 0)
+                if h and n and (h > 0) == (n > 0) and abs(h - n) <= 0.2 * abs(n):
+                    want[s] = h
+            self._daily_sizes = (day, want)
+        sizes = self._daily_sizes[1]
+        self._quant_targets = {s: int(sizes.get(s, 0)) for s in symbols}
+        bar = now.floor("5min") - pd.Timedelta(minutes=5)
+        cycle_id = f"{day}:daily_rules_v1:{sorted(sizes.items())}"
+        self.active_tickers = sorted(weights)
+        self.ticker_directions = {s: "LONG" if w > 0 else "SHORT" for s, w in weights.items()}
+        self.intraday_opportunities = {s: {"ticker": s, "direction": self.ticker_directions[s], "target_weight": w,
+                                           "status": "daily_rule", "model": strategy.name}
+                                       for s, w in weights.items()}
+        if getattr(self, "_daily_decision_cycle", None) != cycle_id:
+            self._quant_decision_id = pseudonym(cycle_id)
+            self._quant_decision_audited = self._record_execution_receipt({
+                "kind": "decision", "decision_id": self._quant_decision_id, "model_name": strategy.name,
+                "broker_clock_at": now.isoformat(), "target_weights": weights,
+                "target_shares": dict(self._quant_targets), "detail": dict(strategy.status),
+                "assumed_cost_bps_per_side": strategy.cost_bps, "cost_verified": False, "text_applied": False})
+            if self._quant_decision_audited:
+                self._daily_decision_cycle = cycle_id
+        self._quant_status = {"state": strategy.status.get("state"), "strategy": strategy.name,
+                              "target_shares": dict(self._quant_targets), "detail": dict(strategy.status),
+                              "gross_limit": strategy.gross_limit}
+        model = SimpleNamespace(spec=SimpleNamespace(gross_limit=strategy.gross_limit,
+                                                     symbol_limit=strategy.symbol_limit, cost_bps=strategy.cost_bps))
+        return model, cycle_id, bar
 
     def _gap_continuation_targets(self, now, account, positions, prices, equity):
         """Targets for the validated gap-down continuation strategy (see gap_continuation.py)."""
@@ -446,11 +503,17 @@ class LiveTradingRunner:
             self._quant_status = {"state": "execution_not_authorized", "reason": "Existing configuration permits paper execution only"}
             return
         if not clock.get("is_open"):
+            if self._strategy_name() in self.OVERNIGHT_STRATEGIES:
+                # Held overnight by design; nothing is traded outside regular hours.
+                self._quant_status = {"state": "holding_overnight", "strategy": self._strategy_name(),
+                                      "inventory": positions, "next_open": clock.get("next_open")}
+                return
             self._run_intraday_cleanup(now, orders, positions)
             return
         # Keep the existing intraday-flat mandate. The research contract executes
         # at the last 5m interval, based on the exchange calendar (early closes too).
         flatten = now >= close - pd.Timedelta(minutes=float(self.strategy_params["flatten_before_close_minutes"]))
+        flatten = flatten and self._strategy_name() not in self.OVERNIGHT_STRATEGIES
         prices = {position["ticker"]: position["current_price"] for position in positions}
         model = None
         if flatten:
@@ -482,6 +545,16 @@ class LiveTradingRunner:
             cycle_id = f"{now.date()}:session_close"
             self._quant_status = {"state": "session_close", "target_shares": self._quant_targets,
                                   "exchange_close": close.isoformat(), "cancellation_errors": cancellation_errors}
+        elif self._strategy_name() == "daily_rules_v1":
+            try:
+                model, cycle_id, bar = self._daily_rules_targets(now, account, positions, prices, equity)
+            except Exception as exc:
+                self.ticker_scores = {}
+                self.intraday_opportunities = {}
+                self._quant_status = {"state": "unavailable", "strategy": "daily_rules_v1", "reason": str(exc)[:300],
+                                      "inventory": positions,
+                                      "inventory_policy": "Keep current positions; retry on the next cycle."}
+                return
         elif self._strategy_name() == "gap_continuation_v1" and not self.GAP_SHORT_ENABLED:
             # Paused 2026-12-11: the gap-down short only paid in the falling second half of 2026 and
             # showed no reliable edge on the watchlist names (research/signal_lab_20261208/REPORT.md).

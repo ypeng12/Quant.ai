@@ -404,3 +404,47 @@ def test_gap_continuation_strategy_reaches_short_orders_once_and_flattens(runner
                                              {"equity": 10000., "buying_power": 40000., "shorting_enabled": True})
     runner._run_quant_policy_cycle()
     assert submitted[-1][0][:3] == ("DN", 30, "buy")
+
+
+def _daily_runner(runner_type, monkeypatch, positions, timestamp, is_open=True):
+    monkeypatch.setenv("QUANT_STRATEGY", "daily_rules_v1")
+    submitted = []
+    runner, _ = closing_runner(runner_type, positions, [],
+        lambda *a, **k: submitted.append((a, k)) or {"success": True, "status": "accepted"})
+    runner.adapter.get_clock = lambda: dict(success=True, is_open=is_open, timestamp=timestamp,
+                                            next_close="2026-12-14T16:00:00-05:00", next_open="2026-12-15T09:30:00-05:00")
+    runner.adapter.client.get_asset = lambda symbol: SimpleNamespace(shortable=True, easy_to_borrow=True)
+    runner._quant_broker_snapshot = lambda: ([], positions, {"equity": 10000., "buying_power": 20000., "shorting_enabled": True})
+    runner._record_execution_receipt = lambda payload: True
+    runner._run_intraday_cleanup = lambda *a: (_ for _ in ()).throw(AssertionError("overnight holdings must not be liquidated"))
+    strategy = SimpleNamespace(name="daily_rules_v1", status={"state": "holding"}, cost_bps=3.0,
+                               gross_limit=1.8, symbol_limit=0.225,
+                               weights=lambda now: {"UP": 0.225, "DN": -0.225},
+                               latest_prices=lambda symbols: {s: 50.0 for s in symbols})
+    runner._daily_strategy = strategy
+    return runner, submitted
+
+
+def test_daily_rules_open_long_and_short_at_the_open(runner_type, monkeypatch):
+    runner, submitted = _daily_runner(runner_type, monkeypatch, [], "2026-12-14T09:31:00-05:00")
+    runner._run_quant_policy_cycle()
+    assert runner._quant_targets == {"DN": -45, "UP": 45}
+    assert sorted((a[0][0], a[0][2]) for a in submitted) == [("DN", "sell"), ("UP", "buy")]
+
+
+def test_daily_rules_hold_overnight_and_through_the_close(runner_type, monkeypatch):
+    held = [{"ticker": "UP", "shares": 45, "current_price": 50.0}, {"ticker": "DN", "shares": -45, "current_price": 50.0}]
+    runner, submitted = _daily_runner(runner_type, monkeypatch, held, "2026-12-14T15:57:00-05:00")
+    runner._run_quant_policy_cycle()  # five minutes before the close: no flatten
+    assert runner._quant_targets == {"DN": -45, "UP": 45} and submitted == []
+    runner, submitted = _daily_runner(runner_type, monkeypatch, held, "2026-12-14T20:00:00-05:00", is_open=False)
+    runner._run_quant_policy_cycle()  # after hours: keep the positions
+    assert runner._quant_status["state"] == "holding_overnight" and submitted == []
+
+
+def test_daily_rules_close_a_name_the_rule_no_longer_holds(runner_type, monkeypatch):
+    held = [{"ticker": "OLD", "shares": 30, "current_price": 50.0}, {"ticker": "UP", "shares": 40, "current_price": 50.0}]
+    runner, submitted = _daily_runner(runner_type, monkeypatch, held, "2026-12-14T09:31:00-05:00")
+    runner._run_quant_policy_cycle()
+    assert runner._quant_targets["OLD"] == 0 and runner._quant_targets["UP"] == 40  # within 20% of 45: kept
+    assert submitted[0][0][:3] == ("OLD", 30, "sell")  # reductions settle first
