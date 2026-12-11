@@ -108,3 +108,22 @@ def test_watchlist_universe_replaces_news_list(monkeypatch):
     w = s.weights(at("10:00"), date(2026, 12, 8), lambda x: True, universe=universe)
     assert seen["symbols"] == list(universe)
     assert w == {"NVDA": -gc.PER_NAME_MAX}  # TSLA gapped up; SNDK fell only 0.1% in the first bar
+
+
+def test_late_restart_opens_nothing_new_but_keeps_held_shorts(monkeypatch):
+    monkeypatch.setattr(gc, "build_inplay", lambda *a: pd.DataFrame({"symbol": ["DN", "D2"], "prev_close": [100.0] * 2,
+                                                                     "adv20": [5e9] * 2}))
+    monkeypatch.setattr(gc, "first_bar", lambda *a: pd.DataFrame({"symbol": ["DN", "D2"], "open": [97.0] * 2,
+                                                                   "close5": [96.0] * 2}))
+    at = lambda hm: pd.Timestamp(f"2026-12-08 {hm}", tz="America/New_York")
+    fresh = lambda: (lambda s: (setattr(s, "data", None), setattr(s, "model", None), s._reset(None), s)[-1])(
+        gc.GapContinuationStrategy.__new__(gc.GapContinuationStrategy))
+    late = fresh()  # process starts at 13:41 with nothing held: no new shorts
+    assert late.weights(at("13:41"), date(2026, 12, 7), lambda x: True) == {}
+    assert late.status["state"] == "missed_entry"
+    late = fresh()  # restart while already short DN: keep DN, do not add D2
+    assert late.weights(at("13:41"), date(2026, 12, 7), lambda x: True, held=("DN",)) == {"DN": -gc.PER_NAME_MAX}
+    on_time = fresh()  # entered at 10:05 keeps holding through the afternoon
+    for hm in ("09:30", "09:55", "10:05"):
+        on_time.weights(at(hm), date(2026, 12, 7), lambda x: True)
+    assert set(on_time.weights(at("13:41"), date(2026, 12, 7), lambda x: True)) == {"DN", "D2"}

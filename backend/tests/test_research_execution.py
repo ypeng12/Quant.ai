@@ -372,6 +372,11 @@ def test_gap_continuation_strategy_reaches_short_orders_once_and_flattens(runner
     assert 0 < qty <= int(gc.PER_NAME_MAX * 10000 / 50)  # planner keeps cost headroom
     runner._run_quant_policy_cycle()
     assert len(submitted) == 1  # same signal, working order reserves the intent
+    # Equity moves after entry: the share target stays fixed (no 1-share re-sizing orders).
+    sized = dict(runner._quant_targets)
+    runner._quant_broker_snapshot = lambda: ([], [], {"equity": 10300., "buying_power": 40000., "shorting_enabled": True})
+    runner._run_quant_policy_cycle()
+    assert runner._quant_targets == sized
     # Session close: the held short is covered by the existing flatten path.
     runner.adapter.get_clock = lambda: dict(success=True, is_open=True, timestamp="2026-12-08T15:56:00-05:00",
                                             next_close="2026-12-08T16:00:00-05:00")

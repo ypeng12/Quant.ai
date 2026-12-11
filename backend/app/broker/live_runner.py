@@ -266,14 +266,25 @@ class LiveTradingRunner:
 
         # Trade only the app watchlist (SNDK, TSLA, NVDA); the news in-play universe stays
         # available for later use with a quality filter.
-        weights = strategy.weights(now, prev_day, shortable, universe=tuple(load_watchlist()))
+        held_short = {p["ticker"]: int(p["shares"]) for p in positions if p["shares"] < 0}
+        weights = strategy.weights(now, prev_day, shortable, universe=tuple(load_watchlist()),
+                                   held=tuple(held_short))
         symbols = sorted(set(weights) | {p["ticker"] for p in positions})
         prices.update(strategy.latest_prices([s for s in symbols if s not in prices]))
         cap = float(self.strategy_params["max_single_position_equity_pct"])
         self._quant_targets = {s: 0 for s in symbols}
+        # Size each name once per session, then hold that share count: re-sizing every cycle from
+        # the moving equity sent 1-share orders all day (live 2026-12-08). After a restart the
+        # shares already held become the size.
+        day = now.tz_convert("America/New_York").date()
+        if getattr(self, "_gap_sizes", (None, None))[0] != day:
+            self._gap_sizes = (day, {})
+        sizes = self._gap_sizes[1]
         for s, w in weights.items():
-            w = max(-cap, min(cap, w))
-            self._quant_targets[s] = int(math.copysign(math.floor(abs(w) * equity / prices[s]), w))
+            if s not in sizes:
+                w = max(-cap, min(cap, w))
+                sizes[s] = held_short.get(s) or int(math.copysign(math.floor(abs(w) * equity / prices[s]), w))
+            self._quant_targets[s] = sizes[s]
         bar = now.floor("5min") - pd.Timedelta(minutes=5)
         cycle_id = f"{now.tz_convert('America/New_York').date()}:gap_continuation_v1:{sorted(weights.items())}"
         self.active_tickers = sorted(weights)

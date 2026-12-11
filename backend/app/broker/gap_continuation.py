@@ -45,6 +45,10 @@ MIN_TRADE_ADV = 1e9
 MAX_NAMES = 25
 # SIP bars are available to non-subscribers after a 15-minute delay, so the 09:30 bar is read at 09:51.
 ENTRY_AT, LIST_AT, SIGNAL_AT = dtime(10, 0), dtime(9, 26), dtime(9, 51)
+# New shorts open only between ENTRY_AT and ENTRY_DEADLINE. After a mid-day restart the signal is
+# hours old and the edge (measured 10:00 -> close) is gone, so a late start keeps what is already
+# held and opens nothing new. (Live 2026-12-08: a 13:41 restart shorted TSLA 3.5 hours late.)
+ENTRY_DEADLINE = dtime(10, 15)
 RETRY_SECONDS = 60
 
 
@@ -221,13 +225,16 @@ class GapContinuationStrategy:
     def _reset(self, day):
         self.day, self.inplay, self.cands = day, None, None
         self.shortable, self.current, self.retry_at = {}, {}, None
+        self.entered = False
         self.status = {"state": "waiting", "session": day.isoformat() if day else None}
 
-    def weights(self, now: pd.Timestamp, prev_day: date, shortable_fn, universe=None) -> dict:
+    def weights(self, now: pd.Timestamp, prev_day: date, shortable_fn, universe=None, held=()) -> dict:
         """Target weights (negative = short) for this moment; {} before 10:00.
 
         universe: a fixed list of symbols (the app watchlist). When given, only those names
-        are watched and traded; otherwise the news in-play list is used."""
+        are watched and traded; otherwise the news in-play list is used.
+        held: symbols the account is already short. Once past ENTRY_DEADLINE without having
+        entered this session (a late restart), only those are kept; nothing new is opened."""
         local = now.tz_convert(NY)
         day = local.date()
         if self.day != day:
@@ -256,7 +263,12 @@ class GapContinuationStrategy:
         if self.cands is None or t < ENTRY_AT:
             self.current = {}
             return {}
+        if not self.entered and t >= ENTRY_DEADLINE:
+            self.current = {s: w for s, w in short_weights(self.cands, self.shortable).items() if s in set(held)}
+            self.status.update(state="holding" if self.current else "missed_entry", target_weights=self.current)
+            return self.current
         self.current = short_weights(self.cands, self.shortable)
+        self.entered = True
         self.status.update(state="holding" if self.current else "no_signal", target_weights=self.current)
         return self.current
 
