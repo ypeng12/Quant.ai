@@ -6,7 +6,7 @@ import { profitShadowFromResponse, profitShadowView, type ProfitShadowStatus } f
 import { startControlSnapshotFromResponse, startControlView, startResultFromResponse,
   type StartControlSnapshot } from '../startControlView';
 import { INITIAL_RUNTIME, emptyPositionsView, executionHistoryNotice, liveStatusFromResponse,
-  maySendAutomaticRequests, requestRuntimeAction, runtimeActionNotice, serviceIssue,
+  requestRuntimeAction, runtimeActionNotice, serviceIssue,
   signInOwner, signOutOwner,
   type RuntimeCapabilities } from '../runtimeCapabilities';
 
@@ -279,21 +279,6 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
     }, 1500);
     return () => clearInterval(timer);
   }, [runtime.mode]);
-
-  // Sync watchlist to AI Live Scanner automatically when changed
-  useEffect(() => {
-    if (watchlist.length > 0 && maySendAutomaticRequests(runtime)) {
-      requestRuntimeAction(runtime, `${API_BASE}/api/live/watchlist/sync`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tickers: watchlist })
-      }).then(res => res.json()).then(data => {
-        if (data.success && data.active_tickers) {
-          setActiveTickers(data.active_tickers);
-        }
-      }).catch(err => console.error('Watchlist sync error:', err));
-    }
-  }, [watchlist, runtime.mode]);
 
   const handleStartBot = async () => {
     setStartError('');

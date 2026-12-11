@@ -96,18 +96,27 @@ HOT_SECTORS = {
 
 # Persistent Watchlist File Path (backend/watchlist.json)
 WATCHLIST_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "watchlist.json")
-EXCLUDED_TICKERS = {"MSFT", "META", "AMD", "MU", "MSTR"}  # Current non-crypto trading scope
-DEFAULT_WATCHLIST = ["SNDK", "TSLA", "PLTR", "NVDA"]
+EXCLUDED_TICKERS = {"MU", "MSTR"}  # Current non-crypto trading scope
+# Well-known large caps the daily research covers (research/stock_dossier/lab_2026.py).
+DEFAULT_WATCHLIST = ["SNDK", "NVDA", "TSLA", "AAPL", "MSFT", "AMZN", "META", "AMD"]
+
+
+def _watchlist_client():
+    """Alpaca trading client built from the same credential family the runner trades with, or None."""
+    from app.broker.credentials import resolve_trading_credentials
+    creds = resolve_trading_credentials(os.environ)
+    if not creds or "your_paper_api_key_here" in creds.key:
+        return None
+    from alpaca.trading.client import TradingClient
+    return TradingClient(creds.key, creds.secret, paper=creds.is_paper)
 
 def load_watchlist() -> list:
     """拉取 Watchlist 优先级: 1) Alpaca 官方云端 Watchlist -> 2) 本地 watchlist.json -> 3) 默认股票"""
     import json
     raw_list = []
     try:
-        from app.config import ALPACA_API_KEY, ALPACA_SECRET_KEY
-        if ALPACA_API_KEY and "your_paper_api_key_here" not in ALPACA_API_KEY:
-            from alpaca.trading.client import TradingClient
-            client = TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=True)
+        client = _watchlist_client()
+        if client is not None:
             watchlists = client.get_watchlists()
             if watchlists:
                 qw = next((w for w in watchlists if w.name == "PRIMARY_QUANT"), watchlists[0])
@@ -159,11 +168,9 @@ def save_watchlist(tickers: list, allow_empty: bool = True) -> list:
 
     # 2. 100% 双向实时同步到 Alpaca 官方云端账户
     try:
-        from app.config import ALPACA_API_KEY, ALPACA_SECRET_KEY
-        if ALPACA_API_KEY and "your_paper_api_key_here" not in ALPACA_API_KEY:
-            from alpaca.trading.client import TradingClient
+        client = _watchlist_client()
+        if client is not None:
             from alpaca.trading.requests import CreateWatchlistRequest, UpdateWatchlistRequest
-            client = TradingClient(ALPACA_API_KEY, ALPACA_SECRET_KEY, paper=True)
             watchlists = client.get_watchlists()
             qw = next((w for w in watchlists if w.name == "PRIMARY_QUANT"), None)
             if qw:

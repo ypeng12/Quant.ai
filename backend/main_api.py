@@ -158,8 +158,10 @@ def get_watchlist_data():
     """
     获取自选股池的列表 (与 AI 实时研判股票池保持 100% 同步)
     """
-    current_list = live_runner.active_tickers if (live_runner and live_runner.active_tickers) else load_watchlist()
-    return {"watchlist": current_list}
+    # The saved watchlist, never the names traded right now: the page writes back what it reads,
+    # so returning the traded names here shrank the watchlist to them (12/8 TSLA, 12/11 PLTR).
+    traded = list(live_runner.active_tickers or []) if live_runner else []
+    return {"watchlist": load_watchlist(), "trading_now": traded}
 
 @app.post("/api/watchlist/update")
 @app.post("/api/watchlist/save")

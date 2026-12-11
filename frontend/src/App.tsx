@@ -366,20 +366,12 @@ function App() {
       .catch(err => console.error("Failed to fetch initial watchlist from server:", err));
   }, []);
 
-  // Sync watchlist to localStorage & backend AI live runner automatically whenever watchlist changes
+  // Keep a local copy only. The server watchlist changes on explicit edits, never because a page loaded.
   useEffect(() => {
     try {
       localStorage.setItem("quant_watchlist", JSON.stringify(watchlist));
     } catch (e) {}
-
-    if (watchlist.length > 0 && maySendAutomaticRequests(runtime)) {
-      requestRuntimeAction(runtime, `${API_BASE}/api/live/watchlist/sync`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tickers: watchlist })
-      }).catch(err => console.error('Watchlist live runner sync error:', err));
-    }
-  }, [watchlist, runtime.mode]);
+  }, [watchlist]);
 
   const handleTickerChange = (ticker: string) => {
     setActiveTicker(ticker);
@@ -627,7 +619,7 @@ function App() {
     } catch (err) {}
   };
 
-  const DEFAULT_WATCHLIST_STOCKS = ["SNDK", "TSLA", "PLTR", "NVDA"];
+  const DEFAULT_WATCHLIST_STOCKS = ["SNDK", "NVDA", "TSLA", "AAPL", "MSFT", "AMZN", "META", "AMD"];
 
   const handleResetDefaultWatchlist = () => {
     const notice = runtimeActionNotice(runtime);
