@@ -344,8 +344,28 @@ def test_order_sync_updates_partial_fill_without_duplicate_or_limit_price_pnl(ru
     assert runner.trade_history[-1]["pnl"] == 90
 
 
+def test_paused_gap_strategy_opens_nothing_and_closes_inventory(runner_type, monkeypatch):
+    monkeypatch.setenv("QUANT_STRATEGY", "gap_continuation_v1")
+    submitted = []
+    runner, _ = closing_runner(runner_type, [], [],
+        lambda *a, **k: submitted.append((a, k)) or {"success": True, "status": "accepted"})
+    runner.adapter.get_clock = lambda: dict(success=True, is_open=True, timestamp="2026-12-14T10:05:00-05:00",
+                                            next_close="2026-12-14T16:00:00-05:00")
+    runner._record_execution_receipt = lambda payload: True
+    runner._gap_strategy = None  # must never be consulted while paused
+    runner._quant_broker_snapshot = lambda: ([], [], {"equity": 10000., "buying_power": 40000., "shorting_enabled": True})
+    runner._run_quant_policy_cycle()
+    assert runner._quant_status["state"] == "paused" and runner._quant_targets == {} and submitted == []
+    runner._quant_broker_snapshot = lambda: ([], [{"ticker": "PLTR", "shares": -86, "current_price": 50.0}],
+                                             {"equity": 10000., "buying_power": 40000., "shorting_enabled": True})
+    runner._run_quant_policy_cycle()
+    assert runner._quant_targets == {"PLTR": 0}
+    assert submitted[-1][0][:3] == ("PLTR", 86, "buy")
+
+
 def test_gap_continuation_strategy_reaches_short_orders_once_and_flattens(runner_type, monkeypatch):
     monkeypatch.setenv("QUANT_STRATEGY", "gap_continuation_v1")
+    monkeypatch.setattr(runner_type, "GAP_SHORT_ENABLED", True)
     from app.broker import gap_continuation as gc
     submitted = []
     runner, _ = closing_runner(runner_type, [], [],

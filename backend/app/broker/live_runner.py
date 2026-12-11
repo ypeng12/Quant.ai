@@ -244,6 +244,9 @@ class LiveTradingRunner:
             self._quant_last_bar = None
         return self._quant_fitted_model
 
+    # The gap-down short stays off until a replacement is validated and approved.
+    GAP_SHORT_ENABLED = False
+
     def _strategy_name(self) -> str:
         return os.environ.get("QUANT_STRATEGY", "gap_continuation_v1")
 
@@ -479,6 +482,19 @@ class LiveTradingRunner:
             cycle_id = f"{now.date()}:session_close"
             self._quant_status = {"state": "session_close", "target_shares": self._quant_targets,
                                   "exchange_close": close.isoformat(), "cancellation_errors": cancellation_errors}
+        elif self._strategy_name() == "gap_continuation_v1" and not self.GAP_SHORT_ENABLED:
+            # Paused 2026-12-11: the gap-down short only paid in the falling second half of 2026 and
+            # showed no reliable edge on the watchlist names (research/signal_lab_20261208/REPORT.md).
+            # Open nothing; close any inventory.
+            self._quant_targets = {position["ticker"]: 0 for position in positions}
+            cycle_id = f"{now.date()}:paused"
+            bar = now.floor("5min") - pd.Timedelta(minutes=5)
+            self.active_tickers = []
+            self.ticker_scores = {}
+            self.intraday_opportunities = {}
+            self._quant_status = {"state": "paused", "strategy": "gap_continuation_v1",
+                                  "reason": "Gap-down short paused; the daily rules run as a dry run first.",
+                                  "target_shares": dict(self._quant_targets)}
         elif self._strategy_name() == "gap_continuation_v1":
             try:
                 model, cycle_id, bar = self._gap_continuation_targets(now, account, positions, prices, equity)
