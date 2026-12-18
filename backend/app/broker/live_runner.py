@@ -251,7 +251,7 @@ class LiveTradingRunner:
         return os.environ.get("QUANT_STRATEGY", "daily_rules_v1")
 
     # Strategies whose positions are meant to stay open overnight (no close-of-day flatten).
-    OVERNIGHT_STRATEGIES = ("daily_rules_v1",)
+    OVERNIGHT_STRATEGIES = ("daily_rules_v1", "s610_s10r_v1")
 
     def _daily_rules_targets(self, now, account, positions, prices, equity):
         """Targets for the daily rules on system-picked stocks (see daily_rules.py)."""
@@ -306,6 +306,91 @@ class LiveTradingRunner:
         model = SimpleNamespace(spec=SimpleNamespace(gross_limit=strategy.gross_limit,
                                                      symbol_limit=strategy.symbol_limit, cost_bps=strategy.cost_bps))
         return model, cycle_id, bar
+
+    def _s610_targets(self, now, close, account, positions, prices, equity):
+        """Targets for the 610 news-hype fade, rule S10R (see s610_strategy.py)."""
+        from types import SimpleNamespace
+        from app.broker.s610_strategy import S610Strategy
+        from app.broker.decision_journal import pseudonym
+        strategy = getattr(self, "_s610_strategy", None)
+        if strategy is None:
+            key, secret, _ = self._get_alpaca_credentials()
+            strategy = self._s610_strategy = S610Strategy(key or self.adapter.api_key, secret or self.adapter.api_secret)
+        held_shares = {p["ticker"]: int(p["shares"]) for p in positions if int(p["shares"]) != 0}
+        held_w = {p["ticker"]: p["shares"] * p["current_price"] / equity for p in positions if int(p["shares"]) != 0}
+        plan = strategy.weights(now, close, held_w, self._s610_entry_dates(now, held_shares))
+        # A short needs the broker to allow it; an unshortable name is skipped, not bought.
+        shorting = bool(self.strategy_params["allow_shorting"] and account.get("shorting_enabled"))
+        for s in [s for s, w in plan.items() if isinstance(w, float) and w < 0 and s not in held_shares]:
+            asset = self.adapter.client.get_asset(s)
+            if not (shorting and self._order_field(asset, "shortable", False) and self._order_field(asset, "easy_to_borrow", False)):
+                plan.pop(s)
+                strategy.status.setdefault("not_shortable", []).append(s)
+        symbols = sorted(set(plan) | set(held_shares))
+        prices.update(strategy.latest_prices([s for s in symbols if s not in prices]))
+        day = now.tz_convert("America/New_York").date()
+        # Size a new short once, then hold its share count until the exit (no re-sizing churn).
+        if getattr(self, "_s610_sizes", (None, None))[0] != day:
+            self._s610_sizes = (day, {})
+        sizes = self._s610_sizes[1]
+        targets = {}
+        for s in symbols:
+            w = plan.get(s, 0.0)
+            if w == "keep":
+                targets[s] = held_shares.get(s, 0)
+            elif isinstance(w, float) and w < 0:
+                if s not in sizes and prices.get(s):
+                    sizes[s] = -int(math.floor(abs(w) * equity / prices[s]))
+                targets[s] = sizes.get(s, 0)
+            else:
+                targets[s] = 0
+        self._quant_targets = targets
+        bar = now.floor("5min") - pd.Timedelta(minutes=5)
+        cycle_id = f"{day}:s610_s10r_v1:{sorted(targets.items())}"
+        shorts = {s: w for s, w in plan.items() if w == "keep" or (isinstance(w, float) and w < 0)}
+        self.active_tickers = sorted(shorts)
+        self.ticker_directions = {s: "SHORT" for s in shorts}
+        self.intraday_opportunities = {s: {"ticker": s, "direction": "SHORT", "target_weight": (w if isinstance(w, float) else None),
+                                           "status": "s610_hype_fade", "model": strategy.name} for s, w in shorts.items()}
+        if getattr(self, "_s610_decision_cycle", None) != cycle_id:
+            self._quant_decision_id = pseudonym(cycle_id)
+            self._quant_decision_audited = self._record_execution_receipt({
+                "kind": "decision", "decision_id": self._quant_decision_id, "model_name": strategy.name,
+                "broker_clock_at": now.isoformat(), "target_weights": {s: (w if isinstance(w, float) else "keep") for s, w in plan.items()},
+                "target_shares": dict(targets), "detail": dict(strategy.status),
+                "assumed_cost_bps_per_side": strategy.cost_bps, "cost_verified": False, "text_applied": True})
+            if self._quant_decision_audited:
+                self._s610_decision_cycle = cycle_id
+        self._quant_status = {"state": strategy.status.get("state"), "strategy": strategy.name,
+                              "target_shares": dict(targets), "detail": dict(strategy.status),
+                              "gross_limit": strategy.gross_limit}
+        model = SimpleNamespace(spec=SimpleNamespace(gross_limit=strategy.gross_limit,
+                                                     symbol_limit=strategy.symbol_limit, cost_bps=strategy.cost_bps))
+        return model, cycle_id, bar
+
+    def _s610_entry_dates(self, now, held_shares):
+        """Entry session (ET date) of each held short = its most recent filled sell order. Cached per position set."""
+        shorts = sorted(s for s, q in held_shares.items() if q < 0)
+        key = (now.tz_convert("America/New_York").date(), tuple((s, held_shares[s]) for s in shorts))
+        cached = getattr(self, "_s610_entry_cache", None)
+        if cached and cached[0] == key:
+            return cached[1]
+        out = {}
+        if shorts:
+            from alpaca.trading.requests import GetOrdersRequest
+            from alpaca.trading.enums import QueryOrderStatus
+            req = GetOrdersRequest(status=QueryOrderStatus.CLOSED, limit=500, symbols=shorts,
+                                   after=(now - pd.Timedelta(days=30)).to_pydatetime())
+            for o in self.adapter.client.get_orders(filter=req) or []:
+                filled = self._order_field(o, "filled_at")
+                if not filled or self._enum_text(self._order_field(o, "side")) != "sell":
+                    continue
+                t = pd.Timestamp(filled)
+                d = (t.tz_localize("UTC") if t.tzinfo is None else t).tz_convert("America/New_York").date().isoformat()
+                sym = self._order_field(o, "symbol")
+                out[sym] = max(out.get(sym, d), d)
+        self._s610_entry_cache = (key, out)
+        return out
 
     def _gap_continuation_targets(self, now, account, positions, prices, equity):
         """Targets for the validated gap-down continuation strategy (see gap_continuation.py)."""
@@ -552,6 +637,16 @@ class LiveTradingRunner:
                 self.ticker_scores = {}
                 self.intraday_opportunities = {}
                 self._quant_status = {"state": "unavailable", "strategy": "daily_rules_v1", "reason": str(exc)[:300],
+                                      "inventory": positions,
+                                      "inventory_policy": "Keep current positions; retry on the next cycle."}
+                return
+        elif self._strategy_name() == "s610_s10r_v1":
+            try:
+                model, cycle_id, bar = self._s610_targets(now, close, account, positions, prices, equity)
+            except Exception as exc:
+                self.ticker_scores = {}
+                self.intraday_opportunities = {}
+                self._quant_status = {"state": "unavailable", "strategy": "s610_s10r_v1", "reason": str(exc)[:300],
                                       "inventory": positions,
                                       "inventory_policy": "Keep current positions; retry on the next cycle."}
                 return

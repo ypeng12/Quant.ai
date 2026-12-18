@@ -179,8 +179,8 @@ def _credentials():
 
 
 class Alpaca:
-    def __init__(self):
-        k, s = _credentials()
+    def __init__(self, key=None, secret=None):
+        k, s = (key, secret) if key and secret else _credentials()
         self.h = {"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s}
 
     def get(self, url, params):
