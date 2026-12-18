@@ -42,3 +42,17 @@ def test_ledger_chain(tmp_path):
     led = sh.Ledger(tmp_path / "l.jsonl")
     led.append({"kind": "signal", "id": "a"})
     assert sh.Ledger(tmp_path / "l.jsonl").ids("signal") == {"a"}
+
+
+def test_variant_keeps_only_s10_far_below_high():
+    from app.research.s610_shadow import variant_signals
+    idx = pd.bdate_range("2026-09-01", periods=70)
+    up = pd.Series(np.linspace(100, 130, 70), index=idx)              # breaking out: at its high
+    fade = pd.Series(np.r_[np.full(30, 200.0), np.linspace(120, 140, 40)], index=idx)   # bounced, far below old high
+    close = pd.DataFrame({"UP": up, "FADE": fade})
+    high = close * 1.01
+    today = idx[-1] + pd.offsets.BDay(1)
+    sigs = [{"rule": "S10", "symbol": "UP"}, {"rule": "S10", "symbol": "FADE"}, {"rule": "S5", "symbol": "FADE"}]
+    out = variant_signals(sigs, high, close, today)
+    assert [(o["rule"], o["symbol"]) for o in out] == [("S10R", "FADE")]
+    assert sigs[0]["dist_hi60"] > -0.07 and sigs[1]["dist_hi60"] < -0.07

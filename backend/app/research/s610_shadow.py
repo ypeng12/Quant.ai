@@ -36,6 +36,10 @@ VERSION = "s610_short_v1"
 RULES = {"version": VERSION, "frozen": "2026-12-18", "uni_dv": 3e8, "hype_rank_min": 0.5, "hl": 10, "active_sessions": 20,
          "run3_min": {"S10": 0.10, "S5": 0.05}, "no_earn_sessions": 5, "hold": 5, "ridge_alpha": 30.0}
 RULES_HASH = hashlib.sha256(json.dumps(RULES, sort_keys=True).encode()).hexdigest()[:16]
+# Variant recorded side by side (added 2026-12-18 after the K-line study; chosen on Jul-Sep, held up Oct-Dec):
+# S10 signals whose previous close is at least 7% below the 60-session high (overhead resistance, not a breakout).
+VARIANTS = {"version": "s610_short_v1_res", "added": "2026-12-18", "S10R": {"base": "S10", "dist_hi60_max": -0.07, "lookback": 60}}
+VARIANTS_HASH = hashlib.sha256(json.dumps(VARIANTS, sort_keys=True).encode()).hexdigest()[:16]
 NY = ZoneInfo("America/New_York")
 HOME = Path(os.getenv("S610_SHADOW_DIR", Path.home() / "QuantLocal" / "s610_shadow"))
 SEED = Path.home() / "QuantLocal"          # history used to initialise the stores
@@ -71,6 +75,27 @@ def decide(pg: pd.DataFrame, close: pd.DataFrame, dv: pd.Series, earn_recent: se
                 out.append({"rule": rid, "symbol": s, "side": "short", "hype_rank": round(float(hype[s]), 3),
                             "pred_gap_today": round(float(pg.iloc[i][s]), 5), "run3_rel": round(float(run3[s]), 4),
                             "entry_date": str(today.date()), "hold_sessions": rules["hold"]})
+    return out
+
+
+def kline_context(high: pd.DataFrame, close: pd.DataFrame, today: pd.Timestamp, symbol: str, lookback: int = 60) -> dict:
+    """Known before today's open: distance of yesterday's close to the 60-session high, and 14-day RSI."""
+    h, c = high[high.index < today].get(symbol), close[close.index < today].get(symbol)
+    if h is None or c is None or c.dropna().shape[0] < 40:
+        return {}
+    d = c.diff()
+    up, dn = d.clip(lower=0).ewm(alpha=1 / 14).mean().iloc[-1], (-d.clip(upper=0)).ewm(alpha=1 / 14).mean().iloc[-1]
+    return {"dist_hi60": round(float(c.iloc[-1] / h.iloc[-lookback:].max() - 1), 4),
+            "rsi14": round(float(100 - 100 / (1 + up / dn)) if dn > 0 else 100.0, 1)}
+
+
+def variant_signals(sigs: list[dict], high: pd.DataFrame, close: pd.DataFrame, today: pd.Timestamp, variants=VARIANTS) -> list[dict]:
+    out = []
+    for sig in sigs:
+        ctx = kline_context(high, close, today, sig["symbol"], variants["S10R"]["lookback"])
+        sig.update(ctx)
+        if sig["rule"] == variants["S10R"]["base"] and ctx and ctx["dist_hi60"] <= variants["S10R"]["dist_hi60_max"]:
+            out.append({**sig, "rule": "S10R"})
     return out
 
 
@@ -316,7 +341,7 @@ def run(now: datetime | None = None) -> dict:
     decide_now = today in sessions and (now.hour, now.minute) >= (9, 26)
     need_610 = decide_now and str(today.date()) not in set(st.pred.session)
     news = api.news(sessions[sessions.get_loc(today) - 1], today) if need_610 else pd.DataFrame()
-    recent = sessions[sessions <= today][-60:]
+    recent = sessions[sessions <= today][-90:]
     syms = set(st.pred.symbol[pd.to_datetime(st.pred.session) >= recent[0]]) | {"SPY"}
     syms |= {s for x in news.get("symbols", pd.Series(dtype=str)) for s in x.split(",") if s.isalpha() and len(s) <= 5}
     signal_syms = {r["symbol"] for r in led.records if r["kind"] == "signal"}
@@ -325,6 +350,7 @@ def run(now: datetime | None = None) -> dict:
     C = bars.pivot(index="date", columns="symbol", values="close").sort_index()
     O = bars.pivot(index="date", columns="symbol", values="open").reindex_like(C)
     V = bars.pivot(index="date", columns="symbol", values="volume").reindex_like(C)
+    Hh = bars.pivot(index="date", columns="symbol", values="high").reindex_like(C)
     spy_gap = _spy_gaps(O, C)
     need = st.ev.gap.isna() & pd.to_datetime(st.ev.session).isin(C.index)      # labels of stored live events, once the open is known
     if need.any():
@@ -342,10 +368,14 @@ def run(now: datetime | None = None) -> dict:
         dv = (C * V)[C.index < today].iloc[-20:].median()
         earn = earnings_reacting(sessions, today, RULES["no_earn_sessions"])
         have = led.ids("signal")
-        for sig in decide(pg, C, dv, earn, today):
+        base = decide(pg, C, dv, earn, today)
+        var = variant_signals(base, Hh, C, today)
+        for sig in base + var:
             sid = f"{sig['rule']}|{sig['symbol']}|{sig['entry_date']}"
+            vv = sig["rule"] in VARIANTS
             if sid not in have:
-                led.append({"kind": "signal", "id": sid, "version": VERSION, "rules_hash": RULES_HASH,
+                led.append({"kind": "signal", "id": sid, "version": VARIANTS["version"] if vv else VERSION,
+                            "rules_hash": VARIANTS_HASH if vv else RULES_HASH,
                             "decided_at": now.isoformat(timespec="seconds"), **sig})
                 summary["new_signals"].append(sid)
         summary["news_events_today"] = int((st.pred.session == str(today.date())).sum())
@@ -359,7 +389,7 @@ def run(now: datetime | None = None) -> dict:
             led.append({"kind": "outcome", "id": sig["id"], "scored_at": now.isoformat(timespec="seconds"), **res})
             summary["new_outcomes"].append((sig["id"], res["short_ret"]))
     outs = [r for r in led.records if r["kind"] == "outcome"]
-    for rid in RULES["run3_min"]:
+    for rid in list(RULES["run3_min"]) + ["S10R"]:
         x = np.array([r["short_ret"] for r in outs if r["id"].startswith(rid + "|")])
         summary[f"{rid}_so_far"] = {"n": int(len(x)), "avg": round(float(x.mean()), 4) if len(x) else None,
                                     "win": round(float((x > 0).mean()), 2) if len(x) else None}

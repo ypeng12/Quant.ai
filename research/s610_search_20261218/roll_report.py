@@ -11,6 +11,7 @@ import pandas as pd
 
 Q = Path.home() / "QuantLocal/s610_search"
 R = Path(sys.argv[1]) if len(sys.argv) > 1 else Q / "results2"
+PRE = sys.argv[2] if len(sys.argv) > 2 else ""          # "k_" / "opt_" for round 3
 P = pd.read_parquet(Q / "panel_short_slim.parquet", columns=["date", "symbol", "dv", "fresh", "apg10", "run3", "earn_today", "earn_recent", "S_e0_h5_s0.0_t0.0"])
 days = np.sort(P.date.unique())
 MONTHS = ["2026-09", "2026-10", "2026-11", "2026-12"]
@@ -51,9 +52,9 @@ for nm, thr in (("FROZEN S10 (run3>=10%)", .10), ("FROZEN S5 (run3>=5%)", .05)):
     T = T.dropna(subset=["ret"]).assign(hold=5, entry="open")
     line(nm, [month_stats(T, m) for m in MONTHS])
 
-files = sorted(R.glob("trades_roll_*.parquet"))
+files = sorted(R.glob(f"trades_{PRE}roll_*.parquet"))
 if files:
-    A = pd.concat([pd.read_parquet(f).assign(month=f.stem.split("_")[2], seed=int(f.stem.split("_s")[-1])) for f in files])
+    A = pd.concat([pd.read_parquet(f).assign(month=f.stem.split("roll_")[1][:7], seed=int(f.stem.split("_s")[-1])) for f in files])
     for k in (1, 5, 20, 50):
         per = []
         for m in MONTHS:
@@ -66,13 +67,13 @@ if files:
             per.append((n, np.nanmean([s[1] for s in sleeves]), np.nanmean([s[2] for s in sleeves]), float(np.mean([s[3] for s in sleeves]))))
         line(f"WALK-FORWARD search, top {k} x seeds", per)
     for m in MONTHS:
-        for f in sorted(R.glob(f"top_roll_{m}_s*.json")):
+        for f in sorted(R.glob(f"top_{PRE}roll_{m}_s*.json")):
             r = json.loads(f.read_text())[0]
             print(f"  {m} {f.stem[-2:]} best: test n {r['test_n']:3d} avg {(r['test_avg'] or 0) * 100:+.2f}% | {json.dumps(r['cfg'])}")
-for f in sorted(R.glob("top_design_*.json")):
+for f in sorted(R.glob(f"top_{PRE}design_*.json")):
     rows = json.loads(f.read_text())
     print(f"DESIGN {f.stem}: best cfg {json.dumps(rows[0]['cfg'])}")
-    T = pd.read_parquet(R / f"trades_{f.stem[4:]}.parquet")
+    T = pd.read_parquet(R / ("trades_" + f.stem[4:] + ".parquet"))
     for k in (1, 10):
         sub = T[T["rank"] < k]
         held = sub[sub.date <= "2026-11-30"]; new = sub[sub.date >= "2026-12-05"]
