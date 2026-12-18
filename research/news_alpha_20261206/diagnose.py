@@ -7,6 +7,7 @@
 3. next-day drift: does today's news predict tomorrow's open-to-close?
 """
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE / "data"
+DATA = Path(os.getenv("NEWS_ALPHA_DATA", Path.home() / "QuantLocal" / "news_alpha_data"))  # outside iCloud-synced folders
 PRICE = ["ret1", "ret5", "ret20", "vol20", "log_adv", "vol_ratio1", "ret1_z", "n_items", "n_sources",
          "news_surprise", "spy_ret1"]
 

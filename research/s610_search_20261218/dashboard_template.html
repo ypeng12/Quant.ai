@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>610 News-Hype Fade · Signal, Replay and Capital Simulation</title>
+<script src="echarts.min.js"></script>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--border:#e4e4e0;--text-primary:#191919;--text-secondary:#666666;
+  --grid:#ececec;--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--ref:#9a9a9a;--good:#0a7d22;--bad:#c62828;--accent-bg:#eef5fd}
+@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2c2c2c;--text-primary:#efefef;
+  --text-secondary:#9c9c9c;--grid:#2a2a2a;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--ref:#7a7a7a;--good:#3ccf5a;--bad:#ff6b6b;--accent-bg:#16263a}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:28px 20px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:18px;margin:0 0 4px} h3{font-size:15px;margin:16px 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 18px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 18px 12px;margin:0 0 16px}
+.note{color:var(--text-secondary);font-size:13px;margin:2px 0 10px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>.card{flex:1 1 420px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--text-primary)}
+.dot{width:10px;height:10px;border-radius:50%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .l{color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:26px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:340px}.chart.s{height:240px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)} th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}
+td:first-child,th:first-child,td.l,th.l{text-align:left}
+.scroll{max-height:420px;overflow:auto}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.rule{background:var(--accent-bg);border-radius:10px;padding:12px 14px;margin:8px 0}
+.rule code{font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-secondary)}
+button.link{background:none;border:none;color:var(--series-1);cursor:pointer;font:inherit;padding:0}
+ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1>610 News-Hype Fade</h1>
+  <p class="sub">A short-selling signal built on 610, a news model trained on price reactions instead of human labels.
+    Everything below is a <b>recursive day-by-day replay</b> of the live shadow code: each morning uses only the news, prices and
+    filings available before that open. Simulation, not investment advice. <span id="gen"></span></p>
+
+  <div class="chips" role="group" aria-label="Rule">
+    <button class="chip rl" data-rule="S10R"><span class="dot" style="background:var(--series-1)"></span>S10R · resistance-filtered</button>
+    <button class="chip rl" data-rule="S10"><span class="dot" style="background:var(--series-2)"></span>S10 · frozen rule</button>
+    <button class="chip rl" data-rule="S5"><span class="dot" style="background:var(--series-3)"></span>S5 · broader</button>
+  </div>
+  <div class="chips" role="group" aria-label="Leverage">
+    <button class="chip lev" data-lev="1">No leverage · exposure ≤ 100%</button>
+    <button class="chip lev" data-lev="2">2× margin · exposure ≤ 200%</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card">
+    <h2>Capital simulation: $100,000 from June 1, 2026</h2>
+    <p class="note">20% of current equity per trade, total short exposure capped at 100% of equity (200% with the 2× toggle). When money is short, the stock farthest below its 60-day high goes first; signals that find no room are skipped. Shorts are marked to market at every close, 10 bp round-trip cost.
+      The gray line is SPY bought and held. June was never used by any of the signal searches, so it is a clean out-of-sample month.</p>
+    <div id="equity" class="chart" role="img" aria-label="Equity curves"></div>
+  </div>
+
+  <div class="row">
+    <div class="card"><h2>Drawdown <span class="tag" id="dd-tag"></span></h2>
+      <p class="note">Percent below the previous equity peak.</p><div id="dd" class="chart s"></div></div>
+    <div class="card"><h2>Money at work <span class="tag" id="ex-tag"></span></h2>
+      <p class="note">Short exposure as % of equity each day. The system is only in the market when the signal fires.</p><div id="expo" class="chart s"></div></div>
+  </div>
+
+  <div class="card">
+    <h2>Monthly return</h2>
+    <p class="note">Percent of capital per calendar month. <button class="link" id="mtoggle">View as table</button></p>
+    <div id="monthly" class="chart s"></div>
+    <div id="mtable" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>Live shadow signals</h2>
+    <p class="note">Recorded by the live job every trading morning at about 09:26 ET, before the open; outcomes are scored after the close
+      of the fifth session. Shadow mode only records signals; it places no orders.</p>
+    <div class="scroll"><table id="live"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>Trades <span class="tag" id="tr-tag"></span></h2>
+    <p class="note">Replayed trades, newest exit first. Return is the short's gain after costs; P&amp;L is in dollars of the simulation.</p>
+    <div class="scroll"><table id="trades"></table></div>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <h3>1. The model (610)</h3>
+    <p>Every overnight news item (previous close 16:00 to 09:25 ET) is embedded with MiniLM (all-MiniLM-L6-v2). A ridge regression maps the
+      embedding to the stock's <b>opening gap minus SPY's gap</b>. The label is the market's own reaction, not a human sentiment tag.
+      It is refit every morning on all earlier news only. Daily rank correlation with the next opening gap: +0.078 (t 7.9).</p>
+    <p>610 learns what the market gets excited about. Accumulated over two weeks (half-life 10 sessions), the prediction becomes a
+      <b>hype gauge</b>: stocks the news keeps talking up tend to give the move back afterwards.</p>
+    <h3>2. The signal</h3>
+    <div class="rule"><b>Short at the open, cover at the close five sessions later</b> when all hold:
+      <ul>
+        <li>liquid: 20-day median dollar volume of at least $300M, price of at least $5</li>
+        <li>news on the stock this morning</li>
+        <li>610 hype rank in the top half of liquid names with recent news</li>
+        <li>the stock beat SPY by at least 10% over the last 3 sessions (S5: 5%)</li>
+        <li>no earnings release (SEC 8-K item 2.02) today or in the previous 5 sessions</li>
+        <li><b>S10R</b> also needs the previous close at least 7% below the 60-session high: a bounce into overhead resistance, not a breakout</li>
+      </ul></div>
+    <h3>3. Why we trust it (and how far)</h3>
+    <ul>
+      <li><b>Recursive replay.</b> The live decision code is replayed day by day from June 1; no step sees the future.</li>
+      <li><b>Untouched month.</b> All searches used July onward. June, never seen, was still positive.</li>
+      <li><b>Walk-forward search.</b> Re-running the whole GPU search each month on past data only and trading the next month made
+        <span id="wf"></span> over September to December, positive every month.</li>
+      <li><b>Unseen stocks.</b> Rules chosen on 70% of symbols worked on the other 30%.</li>
+    </ul>
+    <h3>4. Limits</h3>
+    <ul>
+      <li>The news history starts on April 29, 2026, so there are about 6.5 months to test on. July to November also served to design the rule,
+        so those months flatter it.</li>
+      <li>Fills assume the official open and close. Borrow fees, short availability and halts are not modeled.</li>
+      <li>Profits are uneven: July and November did most of the work.</li>
+      <li>2× margin doubles both gains and drawdowns; short positions can also be recalled by the lender.</li>
+    </ul>
+  </div>
+</div></div>
+<script>
+const D=/*__DATA__*/null;
+const css=n=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const COL={S10R:'--series-1',S10:'--series-2',S5:'--series-3'};
+let sel='S10R',lev='1';const R=r=>D.rules[r+'|'+lev];const RULES=['S10R','S10','S5'];
+const fmt$=v=>'$'+Math.round(v).toLocaleString('en-US');
+const pct=(v,d=1)=>(v>0?'+':'')+v.toFixed(d)+'%';
+document.getElementById('gen').textContent='Updated '+D.generated+'.';
+document.getElementById('wf').textContent=pct(D.walkforward.total);
+const charts={};
+function base(){return{textStyle:{color:css('--text-secondary'),fontFamily:'inherit'},animation:false,
+  grid:{left:64,right:84,top:20,bottom:28},tooltip:{trigger:'axis',axisPointer:{type:'line'},backgroundColor:css('--surface-1'),
+  borderColor:css('--border'),textStyle:{color:css('--text-primary')}}}}
+const ax=(o={})=>Object.assign({axisLine:{lineStyle:{color:css('--grid')}},axisTick:{show:false},splitLine:{lineStyle:{color:css('--grid')}},
+  axisLabel:{color:css('--text-secondary')}},o);
+function mk(id){if(charts[id])charts[id].dispose();charts[id]=echarts.init(document.getElementById(id),null,{renderer:'svg'});return charts[id]}
+
+function equity(){
+  const c=mk('equity'),o=base();
+  const ser=RULES.map(r=>({name:r,type:'line',showSymbol:false,data:R(r).curve.equity,
+    labelLayout:{moveOverlap:'shiftY'},lineStyle:{width:sel===r?2.5:1.5,color:css(COL[r])},itemStyle:{color:css(COL[r])},z:sel===r?5:3,
+    endLabel:{show:true,formatter:p=>r+' '+fmt$(p.value),color:css('--text-primary'),fontSize:12}}));
+  ser.push({name:'SPY',type:'line',showSymbol:false,labelLayout:{moveOverlap:'shiftY'},data:D.spy,lineStyle:{width:1.5,type:'dashed',color:css('--ref')},itemStyle:{color:css('--ref')},
+    endLabel:{show:true,formatter:p=>'SPY '+fmt$(p.value),color:css('--text-secondary'),fontSize:12}});
+  o.grid.right=150;
+  o.tooltip.valueFormatter=v=>fmt$(v);
+  o.legend={top:0,right:0,textStyle:{color:css('--text-secondary')},itemWidth:14,itemHeight:2};o.grid.top=30;
+  o.xAxis=ax({type:'category',data:D.dates,boundaryGap:false,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:v=>v.slice(5),interval:14,hideOverlap:true}});
+  o.yAxis=ax({type:'value',scale:true,axisLabel:{color:css('--text-secondary'),formatter:v=>'$'+(v/1000)+'k'}});
+  o.series=ser;c.setOption(o)}
+
+function dd(){
+  const c=mk('dd'),o=base(),r=R(sel);
+  o.tooltip.valueFormatter=v=>v.toFixed(1)+'%';
+  o.xAxis=ax({type:'category',data:D.dates,boundaryGap:false,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:v=>v.slice(5),interval:14,hideOverlap:true}});
+  o.yAxis=ax({type:'value',max:0,axisLabel:{color:css('--text-secondary'),formatter:v=>v+'%'}});o.grid.right=20;
+  o.series=[{name:'Drawdown',type:'line',showSymbol:false,data:r.drawdown,lineStyle:{width:2,color:css(COL[sel])},
+    areaStyle:{color:css(COL[sel]),opacity:.15}}];c.setOption(o);
+  document.getElementById('dd-tag').textContent=sel}
+
+function expo(){
+  const c=mk('expo'),o=base(),r=R(sel);
+  o.tooltip.formatter=p=>{const i=p[0].dataIndex;return D.dates[i]+'<br>Exposure '+r.curve.gross_pct[i]+'% · '+r.curve.open[i]+' open'};
+  o.xAxis=ax({type:'category',data:D.dates,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:v=>v.slice(5),interval:14,hideOverlap:true}});
+  o.yAxis=ax({type:'value',axisLabel:{color:css('--text-secondary'),formatter:v=>v+'%'}});o.grid.right=20;
+  o.series=[{name:'Exposure',type:'bar',barCategoryGap:'20%',data:r.curve.gross_pct,itemStyle:{color:css(COL[sel]),borderRadius:[2,2,0,0]}}];c.setOption(o);
+  document.getElementById('ex-tag').textContent=sel}
+
+function monthly(){
+  const c=mk('monthly'),o=base(),rules=RULES,months=Object.keys(R('S10').monthly);
+  const lab=m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'})+(m.endsWith('-06')?' (unseen)':'')+(m.endsWith('-12')?' (to 17th)':'');
+  o.tooltip={...o.tooltip,trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>pct(v)};
+  o.legend={top:0,right:0,textStyle:{color:css('--text-secondary')}};o.grid.top=30;o.grid.right=20;
+  o.xAxis=ax({type:'category',data:months.map(lab),splitLine:{show:false}});
+  o.yAxis=ax({type:'value',axisLabel:{color:css('--text-secondary'),formatter:v=>v+'%'}});
+  o.series=rules.map(r=>({name:r,type:'bar',barGap:'8%',data:months.map(m=>R(r).monthly[m]),
+    itemStyle:{color:css(COL[r]),borderRadius:[4,4,0,0],borderColor:css('--surface-1'),borderWidth:1}}));
+  c.setOption(o);
+  let h='<table><tr><th class="l">Month</th>'+rules.map(r=>'<th>'+r+'</th>').join('')+'</tr>';
+  months.forEach(m=>{h+='<tr><td class="l">'+lab(m)+'</td>'+rules.map(r=>{const v=R(r).monthly[m];return '<td class="'+(v>=0?'pos':'neg')+'">'+pct(v)+'</td>'}).join('')+'</tr>'});
+  document.getElementById('mtable').innerHTML=h+'</table>'}
+
+function kpis(){
+  const k=R(sel).kpi;
+  const items=[['Ending capital',fmt$(k.final)],['Total return',pct(k.total_pct)],['Max drawdown',k.max_dd_pct.toFixed(1)+'%'],
+    ['Trades',k.trades],['Win rate',k.win_pct+'%'],['Avg per trade',pct(k.avg_pct,2)]];
+  document.getElementById('kpis').innerHTML=items.map(([l,v])=>'<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>').join('')}
+
+function trades(){
+  const t=R(sel).trades;document.getElementById('tr-tag').textContent=sel+' · '+t.length;
+  let h='<tr><th class="l">Symbol</th><th>Entry</th><th>Exit</th><th>Entry px</th><th>Exit px</th><th>Notional</th><th>Return</th><th>P&amp;L</th></tr>';
+  t.forEach(x=>{h+='<tr><td class="l">'+x.symbol+'</td><td>'+x.entry_date+'</td><td>'+x.exit_date+'</td><td>'+x.entry_px+'</td><td>'+x.exit_px+
+    '</td><td>'+fmt$(x.notional)+'</td><td class="'+(x.ret>=0?'pos':'neg')+'">'+pct(x.ret,2)+'</td><td class="'+(x.pnl>=0?'pos':'neg')+'">'+fmt$(x.pnl)+'</td></tr>'});
+  document.getElementById('trades').innerHTML=h}
+
+function live(){
+  let h='<tr><th class="l">Date</th><th class="l">Rule</th><th class="l">Symbol</th><th>Hype rank</th><th>3-day vs SPY</th><th>vs 60-day high</th><th>Result</th></tr>';
+  if(!D.live.length)h+='<tr><td class="l" colspan="7">No live signals yet.</td></tr>';
+  D.live.forEach(x=>{h+='<tr><td class="l">'+x.entry_date+'</td><td class="l">'+x.rule+'</td><td class="l">'+x.symbol+'</td><td>'+(x.hype_rank??'')+
+    '</td><td>'+pct(x.run3)+'</td><td>'+(x.dist_hi60==null?'':x.dist_hi60+'%')+'</td><td>'+x.status+'</td></tr>'});
+  document.getElementById('live').innerHTML=h}
+
+function render(){document.querySelectorAll('.chip.rl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rule===sel));document.querySelectorAll('.chip.lev').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lev===lev));
+  kpis();equity();dd();expo();monthly();trades()}
+document.querySelectorAll('.chip.rl').forEach(b=>b.onclick=()=>{sel=b.dataset.rule;render()});document.querySelectorAll('.chip.lev').forEach(b=>b.onclick=()=>{lev=b.dataset.lev;render()});
+document.getElementById('mtoggle').onclick=e=>{const t=document.getElementById('mtable'),m=document.getElementById('monthly');
+  const show=t.hidden;t.hidden=!show;m.style.display=show?'none':'';e.target.textContent=show?'View as chart':'View as table';if(!show)charts.monthly.resize()};
+live();render();
+window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+</script>
+</body>
+</html>

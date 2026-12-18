@@ -4,13 +4,14 @@
 Model: sentence-transformers/all-MiniLM-L6-v2 (384-d). Run with ~/.venvs/news-alpha/bin/python.
 """
 import sys
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import torch
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(os.getenv("NEWS_ALPHA_DATA", Path.home() / "QuantLocal" / "news_alpha_data"))  # outside iCloud-synced folders
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 

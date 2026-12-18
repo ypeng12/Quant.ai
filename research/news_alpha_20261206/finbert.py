@@ -13,7 +13,8 @@ DATA = Path(os.getenv("NEWS_ALPHA_DATA", Path.home() / "QuantLocal" / "news_alph
 def main():
     torch.set_num_threads(6)
     df = pd.read_parquet(DATA / "events.parquet", columns=["text"])
-    head = df.text.str.split(" \\| ").str[-1].str.split(". ").str[0].str[:200]  # latest headline
+    # latest headline; regex=False matters: pandas treats multi-character patterns as regex, and "." matched any character
+    head = df.text.str.split(" | ", regex=False).str[-1].str.split(". ", regex=False).str[0].str[:200]
     codes, texts = pd.factorize(head)
     tok = AutoTokenizer.from_pretrained("ProsusAI/finbert")
     model = AutoModelForSequenceClassification.from_pretrained("ProsusAI/finbert").eval()

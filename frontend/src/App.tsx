@@ -151,7 +151,7 @@ const INTERVAL_LABELS: Record<string, string> = {
   "1d": "Daily"
 };
 
-type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave';
+type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave' | 's610_signal';
 
 function App() {
   // Presentation only; the API middleware enforces public read-only access.
@@ -189,10 +189,12 @@ function App() {
   const [activeTicker, setActiveTicker] = useState<string>('TSLA');
   const [activeInterval, setActiveInterval] = useState<string>('1d');
   const [strategyParams, setStrategyParams] = useState<StrategyParams>(DEFAULT_STRATEGY_PARAMS);
-  const [activeTab, setActiveTab] = useState<ActiveTab>(() =>
-    new URLSearchParams(window.location.search).get('tab') === 'financial_sentiment'
-      ? 'financial_sentiment' : 'broker'
-  );
+  const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
+    const tab = new URLSearchParams(window.location.search).get('tab');
+    if (tab === 'financial_sentiment') return 'financial_sentiment';
+    if (tab === 'broker') return 'broker';
+    return 's610_signal';
+  });
   
   const [loading, setLoading] = useState<boolean>(true);
   const [data, setData] = useState<BacktestResponse | null>(null);
@@ -663,6 +665,24 @@ function App() {
         {/* Core Modes Navigation */}
         <div className="nav-tabs" style={{ background: '#09090b', padding: '4px', borderRadius: '8px', border: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: '4px' }}>
           <button
+            className={`nav-tab ${activeTab === 's610_signal' ? 'active' : ''}`}
+            onClick={() => setActiveTab('s610_signal')}
+            style={{
+              padding: '8px 18px',
+              fontSize: '0.9rem',
+              fontWeight: 800,
+              background: activeTab === 's610_signal' ? 'linear-gradient(135deg, #257de0, #1b64be)' : 'transparent',
+              color: '#ffffff',
+              borderRadius: '6px',
+              border: activeTab === 's610_signal' ? 'none' : '1px solid rgba(37, 125, 224, 0.5)',
+              cursor: 'pointer',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            610 Signal
+          </button>
+
+          <button
             className={`nav-tab ${activeTab === 'financial_sentiment' ? 'active' : ''}`}
             onClick={() => setActiveTab('financial_sentiment')}
             style={{
@@ -754,7 +774,7 @@ function App() {
 
           {/* Optional Advanced Tools */}
           <select
-            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'institutional', 'saggese_wave', 'financial_sentiment'].includes(activeTab) ? '' : activeTab}
+            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'institutional', 'saggese_wave', 'financial_sentiment', 's610_signal'].includes(activeTab) ? '' : activeTab}
             onChange={(e) => {
               if (e.target.value) setActiveTab(e.target.value as ActiveTab);
             }}
@@ -860,6 +880,17 @@ function App() {
             <ErrorBoundary fallbackTitle="Live Account and Fill Log">
               <BrokerPanel watchlist={watchlist} runtime={runtime} onRuntimeChange={setRuntime} />
             </ErrorBoundary>
+          )}
+
+          {/* 610 news-hype fade: recursive replay, capital simulation and live shadow signals */}
+          {activeTab === 's610_signal' && (
+            <div style={{ width: '100%', height: 'calc(100vh - 120px)', borderRadius: '8px', overflow: 'hidden' }}>
+              <iframe
+                src="/charts/s610_signal_dashboard.html"
+                title="610 News-Hype Fade: Signal, Replay and Capital Simulation"
+                style={{ width: '100%', height: '100%', border: 'none' }}
+              />
+            </div>
           )}
 
           {/* Saggese Microstructure Wave Dashboard Tab */}

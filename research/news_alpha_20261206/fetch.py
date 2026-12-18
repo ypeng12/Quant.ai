@@ -11,6 +11,7 @@ bars:  daily OHLCV (split/dividend adjusted, SIP) for every symbol that appears,
 """
 from __future__ import annotations
 
+import os
 import sys
 import threading
 import time
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 from app.market_data.history import credentials  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "data"
+OUT = Path(os.getenv("NEWS_ALPHA_DATA", Path.home() / "QuantLocal" / "news_alpha_data"))  # outside iCloud-synced folders
 NY = ZoneInfo("America/New_York")
 FIRST, LAST = "2026-04-29", "2026-12-04"
 
