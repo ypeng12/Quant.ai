@@ -1,0 +1,126 @@
+"""610 news-hype fade, rule S10R, on the Paper account (strategy s610_s10r_v1).
+
+Research: research/s610_search_20261218/ (replay_shadow.py, alloc_study.py, make_dashboard.py).
+
+Signals are computed inside the app by app/broker/s610_live.py (same rule as the local shadow job
+app/research/s610_shadow.py), once per session after the 09:25 ET news cut.
+
+Rule S10R: liquid stock (>= $300M/day), news this morning, 610 hype rank >= 0.5, beat SPY by >= 10% over 3 sessions,
+no earnings in 5 sessions, previous close >= 7% below the 60-session high -> short, cover at the close of the
+5th session. Money management (alloc_study.py, chosen on Jul-Sep 2026, held on Jun and Oct-Dec): 20% of equity per
+trade, total short exposure <= 100% of equity; when money is short, the stock farthest below its 60-day high first.
+
+Execution contract:
+- new shorts only on the signal session and only before ENTRY_DEADLINE; a missed signal is skipped, never chased
+- a held short keeps its shares until the last EXIT_MINUTES of the 5th session counted from its entry fill
+  (entry date = the broker's latest filled sell for that symbol), then it is covered
+- anything else is closed: longs, shorts entered before GO_LIVE (older strategies), shorts without a known entry
+- if today's signals are not available (history still warming, data error), nothing new is opened and held shorts
+  follow their own exit dates
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+from datetime import date
+
+import pandas as pd
+
+from app.broker.gap_continuation import AlpacaData, NY
+
+RULE = "S10R"
+HOLD = 5                 # sessions, entry session included
+PER_TRADE = 0.20         # of equity
+GROSS = 1.00             # total short exposure, of equity
+MIN_TRADE = 0.02
+ENTRY_DEADLINE = (10, 30)   # ET
+EXIT_MINUTES = 10           # before the close of the 5th session
+COST_BPS = 5.0
+GO_LIVE = "2026-12-21"      # first session of S10R on Paper; older shorts are not ours
+
+
+@lru_cache(maxsize=16)
+def _sessions_around(day: date) -> tuple:
+    import exchange_calendars as xcals
+    cal = xcals.get_calendar("XNYS", start=pd.Timestamp(day) - pd.Timedelta(days=40), end=pd.Timestamp(day) + pd.Timedelta(days=10))
+    return tuple(d.date().isoformat() for d in cal.sessions)
+
+
+def trading_sessions(day: date, back: int = 15, forward: int = 0) -> list:
+    s = list(_sessions_around(day))
+    i = s.index(day.isoformat()) if day.isoformat() in s else len([x for x in s if x < day.isoformat()])
+    return s[max(0, i - back):i + 1 + forward]
+
+
+def plan(today_signals, sessions: list, today: str, held: dict, entry_dates: dict, can_enter: bool, exiting_now: bool,
+         go_live: str = GO_LIVE) -> tuple[dict, dict]:
+    """Pure decision. today_signals: today's signal dicts (None = not available); sessions: trading days up to today
+    (enough to cover HOLD); held: {symbol: signed weight now}; entry_dates: {symbol: 'YYYY-MM-DD' of the entry fill}.
+    Returns ({symbol: target weight; 'keep' for a held short that stays}, notes)."""
+    i = sessions.index(today)
+    out, notes = {}, {"exits": [], "kept": [], "closed_unmatched": [], "entered": [], "skipped": []}
+    for sym, w in held.items():
+        e = entry_dates.get(sym)
+        if w >= 0 or not e or e < go_live:
+            out[sym] = 0.0
+            notes["closed_unmatched"].append(sym)
+            continue
+        last = (sessions.index(e) if e in sessions else -HOLD) + HOLD - 1     # index of the 5th session
+        if i > last or (i == last and exiting_now):
+            out[sym] = 0.0
+            notes["exits"].append(sym)
+        else:
+            out[sym] = "keep"
+            notes["kept"].append(sym)
+    room = GROSS - sum(-w for s, w in held.items() if out.get(s) == "keep")
+    new = sorted((x for x in (today_signals or []) if x.get("rule") == RULE and x["symbol"] not in held),
+                 key=lambda x: (x.get("dist_hi60") if x.get("dist_hi60") is not None else 0.0, x["symbol"]))
+    for x in new:
+        n = min(PER_TRADE, room)
+        if not can_enter or exiting_now or n < MIN_TRADE or today < go_live:
+            notes["skipped"].append(x["symbol"])
+            continue
+        out[x["symbol"]] = -round(n, 4)
+        room -= n
+        notes["entered"].append(x["symbol"])
+    return out, notes
+
+
+class S610Strategy:
+    name = "s610_s10r_v1"
+    gross_limit = GROSS
+    symbol_limit = PER_TRADE
+    cost_bps = COST_BPS
+
+    def __init__(self, key, secret):
+        from app.broker.s610_live import S610Live
+        self.data = AlpacaData(key, secret)
+        self.live = S610Live(key, secret)
+        self.live.start_warmup()
+        self.status = {"state": "waiting"}
+
+    def latest_prices(self, symbols) -> dict:
+        out = {}
+        for i in range(0, len(symbols), 100):
+            if symbols[i:i + 100]:
+                d = self.data.get("/v2/stocks/trades/latest", {"symbols": ",".join(symbols[i:i + 100]), "feed": "iex"})
+                out.update({s: float(t["p"]) for s, t in (d.get("trades") or {}).items()})
+        return out
+
+    def weights(self, now: pd.Timestamp, close: pd.Timestamp, held: dict, entry_dates: dict) -> dict:
+        et = now.tz_convert(NY)
+        today = et.date()
+        sessions = trading_sessions(today, back=HOLD + 5)
+        try:
+            sigs, err = self.live.signals(now.to_pydatetime()), None
+        except Exception as exc:         # held shorts still follow their exit dates
+            sigs, err = None, f"{type(exc).__name__}: {str(exc)[:200]}"
+        can_enter = (et.hour, et.minute) < ENTRY_DEADLINE
+        exiting = now >= close - pd.Timedelta(minutes=EXIT_MINUTES)
+        out, notes = plan(sigs, sessions, today.isoformat(), held, entry_dates, can_enter, exiting)
+        self.status = {"state": "holding" if any(v == "keep" or (isinstance(v, float) and v < 0) for v in out.values()) else "flat",
+                       "session": today.isoformat(), "rule": RULE, "go_live": GO_LIVE,
+                       "signals_ready": sigs is not None, "signal_error": err,
+                       "today_signals": [x["symbol"] for x in (sigs or []) if x.get("rule") == RULE],
+                       "today_signals_detail": [x for x in (sigs or []) if x.get("rule") == RULE],
+                       "entry_dates": {s: entry_dates.get(s) for s in held}, "engine": dict(self.live.status), **notes}
+        return out
