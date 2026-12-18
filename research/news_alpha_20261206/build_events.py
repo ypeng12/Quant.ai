@@ -8,12 +8,13 @@ market-on-open buy and market-on-close sell would earn.
 `make_events` is shared by the research backtest and the live daily forecast
 (daily_inplay.py), so both compute features identically.
 """
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = Path(os.getenv("NEWS_ALPHA_DATA", Path.home() / "QuantLocal" / "news_alpha_data"))  # outside iCloud-synced folders
 MIN_PRICE, MIN_ADV = 5.0, 20e6
 PRICE_FEATURES = ["ret1", "ret5", "ret20", "vol20", "log_adv", "vol_ratio1", "ret1_z", "n_items", "n_sources",
                   "news_surprise", "spy_ret1"]

@@ -1,22 +1,96 @@
 # Financial Sentiment：Quant.ai 信息增强与交易改进主计划
 
-## 12/1 · 用账户收益和前瞻记录评估改动
+**更新：2026-12-08；新增「系统决策逻辑重构」一节，为当前优先。此前：2026-11-06；本日新增多公司交易日切分与标签收讫边界回归验收，生产切分代码未改。11/5日历时钟及11/4研究/课程/HF记录保留。没有新增盈利或独立 Alpha 结论。当前优先级以本页为准；后面的带日期记录是历史证据，不能当作当前进度。** 中文阅读入口：[README.zh-CN.md](../research/financial_sentiment_using_prices/README.zh-CN.md)。本文件继续作为该项目唯一执行计划；原股票 Alpha 研究在 [Alpha 主计划](alpha_research_priorities_20260913.md) 保留。
 
-最近 15 个交易日的模拟账户图按前一个交易日权益起算，逐日扣除外部资金流，已入账费用随权益计入。尚未收盘的交易日保留时间和浮动估值。两个新闻选股策略分别记录普通新闻与公司一手披露的首次登记、入场分钟和后续收盘结果；当日无登记时仅记录覆盖情况。[账户取数](../scripts/report_paper_account_window.py) · [收盘复核](../scripts/paper_close_review.py)
+## 12/8 系统决策逻辑重构：把论文变成可解释的信号（当前优先）
 
-同股连续两次完整持仓净亏后暂停新开仓 30 分钟，在本次高频模拟成交的历史回放中减少了损失，最差一天的改善很小。固定原单的决策时间、方向、数量及成交价格，跳过的资金留在现金中，保留实际成本。12 月 2 日起把每个新交易日的对照结果单独存档，先观察这个效果能否在规则确定之后持续。旧的 78 日历史策略同股每日最多一个完整回合，无法检验连续两次亏损后的反应。[冻结规则](../reports/strategy_completion_review/episode_cooldown_protocol.json)
+### 现在线上是怎么判断的
+只有一条规则：SNDK、NVDA、TSLA 中，开盘向下跳空、且第一根 5 分钟 K 线再跌 0.3% 以上的，10:00 做空，收盘前平仓。它不看新闻、期权、VIX，也不做多。这条规则在一大批大盘股上测出来是 +46bp/笔；但单看 TSLA 是 +3bp，单看 NVDA 是 −8bp，在这两只上没有优势。旧的 5 分钟策略 9 月亏了 $10.6k，主要是来回交易被成本磨掉。
 
-另测突破阻力或跌破支撑后，经回踩确认再加仓 25%。旧策略 78 日回放在两档成本下均有小幅增益，组合最大回撤也有所扩大。近三周以原模拟持仓为基础测试，买卖两边分别计 5 或 15 个基点成本，加仓均减少净收益。本轮保留原模拟仓位。610 新闻与披露的选股收益另按真实事前登记验证。[回踩规则](../reports/strategy_flex_20261201/retest_addon_protocol.json) · [两档成本的结果](../reports/strategy_flex_20261201/retest_addon_summary.json)
+### 股票范围（质量池）
+不限于三只，但只做客户认识、敢信的公司：S&P 500 和 Nasdaq-100 成分股，市值 ≥ $10B，20 日平均成交额 ≥ $100M，股价 ≥ $10。SNDK、NVDA、TSLA 是重点，不是上限。论文里情绪信号的效应依赖"在很多只股票之间比较"，所以信号在质量池的约 500 只上训练和验证，在信号最强的少数几只上交易。
 
-## 11 月 30 日复核与优先级
+### 五类信号，各自对应论文
 
-课程研究已经完成价格标签、冻结 FinBERT 和 Price-BERT 的实验。Price-BERT 训练 272 步，在 A、AMZN、MSFT 的 154 个留出公司日上进行了十日相对收益评价。与五分钟策略最相关的既有对照是 32 个交易日的同条件回放：单用量价净收益 +$32.61，加入文本后 −$51.46，差额 −$84.07。归因实验检测到 26 次大波动，仍缺独立人工复核的答案。[模型报告](../reports/financial_sentiment_price_bert.json) · [交易文本增量](../reports/financial_sentiment_strategy_comparison.json)
+| 信号 | 依据 | 在系统里怎么算 | 持有时间 |
+|---|---|---|---|
+| S1 新闻情绪 | Ke/Kelly/Xiu SESTM；Lopez-Lira/Tang | 用股价反应作标签训练文本模型（610 项目），给隔夜新闻打分；按"新闻后第一个交易时段"的收益验证 | 当天 |
+| S2 新闻是否推动价格 | Chan 2003；Boudoukh 等 2012；Jiang/Li/Wang | 大幅跳空或大涨大跌时，看公司专属新闻量是否比自己过去 20 天异常地多：异常多 → 跟随，平常 → 反向 | 1–3 天 |
+| S3 期权 | Pan/Poteshman；Xing/Zhang/Zhao；Cremers/Weinbaum | 看跌/看涨成交额比、偏度、看涨看跌隐含波动率差，在 500 只里排名 | 约 1 周 |
+| S4 市场状态 | Nagel 2012；Lou/Polk/Skouras 2019 | VIX 恐慌升温时，盘中做反转的权重加大；顺势信号放在隔夜持有，反转信号放在盘中 | 决定用哪类逻辑 |
+| S5 财报 | Martineau 2021 | 大盘股财报后基本没有漂移，不单独做财报漂移；财报当作一次新闻事件，交给 S1/S2 判断 | 当天 |
 
-现有三股研究观察器可用一次请求流程完成新闻分页、收件留档、FinBERT 打分和公司事件分类。语气和事件各有完成状态。11 月 23 日至本次人工复核之间，本地归档缺乏新运行记录，同供应商回查有 26 个不同新闻 ID。11 月 30 日的首轮采集取得两个版本，一个打分、一个按主体规则排除。新入口在实际收件后重用同批数据；早于收件的观察时点仍使用当时的证据。线上模拟账户使用五分钟量价策略。[操作说明](../research/financial_sentiment_using_prices/README.md) · [本轮汇总](../reports/strategy_research_20261130/review_summary.json)
+### 每天只在固定时间点做决定
+1. 9:26：整理隔夜新闻、期权、VIX，算出 S1–S5，得出候选名单和方向。
+2. 10:00：用第一根 K 线确认（方向一致才进场），定止损。10:15 后不再开新仓。
+3. 盘中：只检查止损，不调仓。
+4. 15:50：顺势类信号可以拿隔夜，反转类信号平仓。
 
-接下来先把研究采集接入有持久存储的定时任务，记录每次成功时间、延迟、覆盖股票与漏跑区间。其后在三个股票和相同单股 70%、组合 95% 约束下冻结价格版本与价格加文本版本，逐日检验扣除交易成本后的差额；半日市按交易所收盘时间单独验收。课程归因部分优先为已固定的 26 个波动事件做独立盲审，保留证据不足和无法判断的结果。模型扩容和扩大股票池排在这些验证之后。
+### 信号怎么合成
+每个信号先在 500 只里转成排名分数，再用过去一年的数据做滚动回归（只用过去）来定各信号权重。每天记录每个信号的预测相关性（IC）。连续 3 个月 IC 为负的信号自动降权。仓位按波动率目标定，单只上限，权益复利。
 
-**更新：2026-11-04；已继续执行真实基线复现、归因检测、课程容器验收和 HF 启动修复。没有新增盈利或独立 Alpha 结论。当前优先级以本页为准；后面的带日期记录是历史证据，不能当作当前进度。** 中文阅读入口：[README.zh-CN.md](../research/financial_sentiment_using_prices/README.zh-CN.md)。本文件继续作为该项目唯一执行计划；原股票 Alpha 研究在 [Alpha 主计划](alpha_research_priorities_20260913.md) 保留。
+### 推给客户的解释
+每笔交易都附上一句话说明：例如"做空 TSLA：隔夜新闻偏负面（模型分 −1.8），看跌期权成交在 500 只中排前 5%，VIX 恐慌升温；止损 362.4"。客户看到的是理由和止损，不是黑箱。
+
+### 上线前的验收门槛
+1. 先回放：逐日、只用过去的数据，扣成本。
+2. 一致性：2024、2025、2026 三段同号，合并 |t| ≥ 2；记录试过多少种变体，按变体数提高门槛。
+3. 实盘纸面账户先跑 4 周，与回放差距可以解释。
+4. 每个新信号单独验收，通过才加入合成。
+
+### 执行顺序
+1. 质量池数据：约 500 只的日线、5 分钟线、新闻（Alpaca/Benzinga）、财报日。
+2. S2 和 S4（数据现成、最容易验证）→ S1（复用 610 模型，换成质量池）→ S3（期权数据量最大，先做近月平值）。
+3. 合成、回放、纸面账户 4 周，再推给客户。
+
+## 11/6 每日研究验收：多公司交易日切分与成熟时间边界
+
+- **当前状态与并发核查**：11/6纽约时间10:46重新读取桌面Quant、当前规则和原计划，HEAD仍为`72c1985c2eb7312cbaa9b0fb7fa4699abe2fba76`。11/5计划/归因代码/归因测试的三项未提交改动均作为当前基线保留；没有重跑或把昨日22项算作今天成果。可见最近50项任务中，其他相关Quant任务为idle或notLoaded，未见另一个活跃Quant写任务；这不证明编辑器中没有未保存内容，实际写前/后仍用文件SHA核对。
+- **风险核实与假设**：实际`make_time_split()`已经按`label_available_at < training_cutoff`及完整来源/事件连通图purge，未使用`TimeSeriesSplit(gap=10)`。原测试已有成熟时间恰等于cutoff的单样本检查。因此本轮没有复现生产缺陷，**不修改`price_labels.py`或人为制造修复**。新增验收假设是：同一日期有更多公司或反转输入顺序，不应移动日级训练/测试成员；十交易日标签须等公司与SPY端点真正可用，收讫等于边界仍不进入训练。
+- **唯一源码增量**：新增`research/financial_sentiment_using_prices/tests/test_time_split_session_boundaries.py`，直接调用现有十交易日`build_labels()`与`make_time_split()`。仅复用既有标准库人工fixture，无网络、模型拟合或交易执行模块导入；未触碰做空、HF、服务及安全配置。
+- **三个新测试、15个子场景**：①1/2/7家公司、正常/反转行序的6种组合，均每家公司12个训练session、10个未成熟排除session、3个测试session；7公司175行不会将行数误作日数。②跨10/29 EDT—11/2 EST，单公司端点收讫在cutoff前1微秒/恰等于/后1微秒，纽约及UTC两种等价边界表示，共6例：前者纳入，等于/之后仅排除受影响公司；③共同SPY端点的同三种延迟，共3例：等于/之后同时排除两家公司的旧标签。新闻/事件隔离仍由既有测试覆盖，未改规则。
+- **实际测试结果**：本轮只运行10项既有`TimeSplitTests`与上述3项新测试，合计**13项通过、0失败、0错误、0跳过**，新增15子场景均通过。unittest本体0.322秒，含导入的驱动0.448秒，外层0.823秒，小于15秒预算。15是新测试内部的子场景，不能加成15个独立测试。本轮没有声称额外固定10日embargo；10个排除session是本fixture成熟度purge的结果，不是通用训练参数。
+- **证据与保全**：新私有回执目录`reports/financial_sentiment_runs/session_split_acceptance_20261106/`保存实际命令/环境、逐项日志、15子场景原始判定、源码执行前后SHA、原计划快照及`final_delivery_receipt.json`。操作前保护113个现有文件；除本次有意更新原计划外，其余112个核验不变，包括生产标签源码、昨天两项归因修改、历史报告及交易/公共控制代码。生产`price_labels.py`仍为SHA-256 `0331ce178a6237b127d1b2f82ed8a9593c074a8bdc1959d82ec11992a2e594fc`。临时驱动位于`/tmp/msml610-session-split-20261106-djdyqbxi/`，没有创建替代每日计划。
+- **范围与未运行**：所有输入明确是合成total-return-index工程fixture，不能认证真实公司行动、历史文本可得性、未来样本独立性、真实标签数或交易Alpha。未跑全项目测试、昨日22项归因套件、真实归档回放、NLP/训练/成本实验、任何交易/模拟订单、HF或服务控制；无安装、下载、推送、PR、凭据或清理。当前实际基线入口`price_baselines.py`使用该split，但本轮没有运行模型拟合或证明其他回放入口也都遵循本契约。
+- **阻塞与唯一下步**：本轮无技术/依赖阻塞，无在途或不确定命令。项目仍缺独立人工归因gold及经核验的新时期文本证据；下一步由独立人工对已固定26个事件完成模型盲审，带来源证据填回评估器，保持缺证据指标为null。今天没有联系审阅人、生成gold或用助手判断替代独立人工。
+
+本轮实际执行为保存的`run_focused.py`，精确解释器/路径/环境及15秒预算见`execution_receipt.json`。可在仓库根直接复现同一suite（不改项目文件）：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11 \
+  -m unittest \
+  research.financial_sentiment_using_prices.tests.test_price_labels.TimeSplitTests \
+  research.financial_sentiment_using_prices.tests.test_time_split_session_boundaries -v
+```
+
+本轮完成验收、文件保全与原计划更新后收束，未扩展到其他研究或执行任务。
+
+## 11/5 每日研究验收：日历开盘时间与交易日期一致性
+
+- **当前源码已恢复并重新核验**：本轮于11/5纽约时间10:07检查桌面`Quant`，原计划及研究代码均恢复、Git有效，HEAD为`72c1985c2eb7312cbaa9b0fb7fa4699abe2fba76`。`Quant 2`当前解析到同一主目录；不能再沿用11/1—11/4较早的缺目录结论。研究范围开始时Git干净；最新11/4用户改动保留。今天只做研究输入验收，不启动/停止任何执行器、不下单、不修改Paper或公开控制逻辑。
+- **先明确假设并复现**：哈希一致不保证日历语义正确。原`capture_inputs()`验证价格与calendar date，但没有验证`open_at`属于声明的纽约交易日期。三个标准库人工捕获在旧代码中被接受：声明1/3却给1/4开盘、给UTC1/3但纽约仍属1/2的时钟、开盘时间为null。这是人工缺陷复现，不表示真实归档含有这些错误。
+- **最小修复**：`move_attribution.py`在价格归一化之前要求每个日历`open_at`为精确有时区时间，且转`America/New_York`后的日期等于该行`date`。不硬编码普通开盘/收盘小时，不改波动率窗口、新闻排序、模型、费用或交易逻辑。该检查不认证提供商日线`o`为真实09:30成交/拍卖价，也不增加分红总回报证据。
+- **专项验证**：新增3项回归测试，覆盖错日期、UTC/纽约日期差、空/日期型/无时区时钟、DST切换、纽约显式offset及提前收盘日期。原19项加新增3项，**22项通过、0失败、0跳过**；单测本体0.196秒，含启动外层0.373秒。修复后三个人工缺陷输入全部明确拒绝。没有把专项测试计数冒充全项目复测。
+- **现有归档离线验收**：只读取`course_recovery_20261104/capture`，既有20区间、3σ、72小时参数不变，无网络/训练。1,144个配对价格观察、356条新闻；1,123个测试区间、26个大变动、合格新闻候选0，与11/4摘要的输入SHA和计数一致。含启动0.262秒；这是新校验对合法档案的兼容验收，不是新盲测或字节级旧报告复现。`awaiting_predictions`、人审覆盖0、指标null保持原样，不能把缺独立gold写成零错误率或证明所有事件无法解释。
+- **保全与证据**：操作前对109个当前源码/计划文件取哈希；除本次两个代码/测试文件及本计划外，其余106个核验不变，含`live_runner.py`和公开控制模块。归档输入、11/4摘要与历史结果未覆盖。新私有结果位于`reports/financial_sentiment_runs/calendar_clock_acceptance_20261105/`，包括归因packet、原生evaluation receipt及`delivery/final_delivery_receipt.json`；测试日志、修复前/后人工回执、原计划快照和Git核对均保存。临时驱动及实施证据在`/tmp/msml610-calendar-20261105-qbvf8fcy/`，不作为替代每日计划。
+- **未运行与剩余限制**：未跑全套、重训、分词、旧模型收益比较、券商/交易API、模拟订单或HF控制；无依赖安装、权重下载、推送、PR、新凭据或清理。没有新增盈利/Alpha或独立因果归因结论。本轮无执行/依赖阻塞；缺独立人工gold和可核验历史文本的研究限制仍在。
+- **唯一下一步**：由独立人工对固定26个事件完成模型盲审，提供归因/无法解释/不确定的结论与来源证据，再填回既有评估器。当前packet不含模型归因预测；助手生成标签不能替代独立人工gold。今天没有联系审阅人或填造gold。
+
+实际命令（仓库根；再次验收使用新的输出路径）：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11 \
+  -m unittest discover -s research/financial_sentiment_using_prices/tests \
+  -p test_move_attribution.py -v
+
+PYTHONDONTWRITEBYTECODE=1 /Library/Frameworks/Python.framework/Versions/3.11/bin/python3.11 \
+  research/financial_sentiment_using_prices/move_attribution.py \
+  --capture reports/financial_sentiment_runs/course_recovery_20261104/capture \
+  --output reports/financial_sentiment_runs/calendar_clock_acceptance_20261105 \
+  --lookback 20 --sigma-threshold 3 --preceding-hours 72
+```
+
+本轮完成相关验证、保全和原计划更新后停止；以下11/4及更早记录不覆盖本日验收范围。
 
 ## 11/4 继续开发：实际交付与剩余验收
 
@@ -1980,3 +2054,126 @@ PYTHONDONTWRITEBYTECODE=1 "$RESEARCH_PYTHON" \
 各组使用相同的 C 预测、公司池、决策时间、目标期限、可用行、缺失回退、初始资金、风险约束、手续费／借券和成交假设。训练预处理与校准只看更早已成熟结果；分割按事件、版本和响应批次跨公司分组，清除重叠标签窗口。报告全部组的预测误差、方向、B−C 收益、成本、暴露与换手，并按事件／批次／交易日处理依赖性。不能只展示某个表现最好的公司或收益场景，也不能用这两个旧批次声称显著性。
 
 接下来的实质任务是：连续取得新批次；建立事件实体、关系、语气与期限标注；检验这些标签的正确率；积累足够独立信息后再校准。富途反向只是其中一个待证伪的条件假设，必须与顺势解释在同一规则下比较。
+
+
+## 2026-11-09：固定 26 个事件的保留来源投影冻结
+
+**本轮假设与范围。** 固定 Nov4 已保存的 26 个 A/Agilent 事件，不重跑检测器、不以候选、排名、收益或标签筛选文本。来源范围独立按已保留 CSV 前缀内所有完整且 ticker 精确等于 `A` 的记录界定；不沿用旧 2016–2020 日期过滤、不按相同标题去重。这是已查看过的回溯开发资料，不是新的盲测。
+
+**实际结果。** 新增标准库离线模块 `retained_source_projection.py` 和对应测试。新私有目录 `reports/financial_sentiment_runs/source_projection_20261109/` 已冻结 1,433 行 A 来源（2009-04-29 至 2020-06-05），而不只旧窗口的 356 行。保留前缀共 8,922 条完整记录，另有一个截断尾记录；其他 ticker 不在本次公司范围内。`source_rows.json` 保留零基 CSV 记录序号、原始供应商 Date 字符串、原始前缀/解码行/标题哈希和来源 revision；序号不是物理行号或字节偏移。8 个原始来源/事件产物按原哈希复制保全。固定 packet SHA-256 仍是 `13026718f4ca14c5b46c1928de2694194414a97a81fcc753cfc05f2c145b4d2c`。
+
+`source_evidence.json` 的精确发布时间和版本时钟全部为 null；实际 received_at 全部保留 `2026-11-04T19:17:55.267388+00:00`，不回填到历史日期。历史可获取性及独立实体关系均为 false（未验证），只有标题，不补造正文。范围只对这段保留前缀中的精确 A 记录完整；公司新闻全集、其他公司外溢、市场事件与历史版本覆盖仍不完整。零合格候选不是“没有新闻原因”。
+
+**本轮验收。** Python 3.11，`PYTHONDONTWRITEBYTECODE=1`，运行 `python3.11 -m unittest research.financial_sentiment_using_prices.tests.test_retained_source_projection research.financial_sentiment_using_prices.tests.test_blinded_move_review research.financial_sentiment_using_prices.tests.test_move_attribution -v`：58 项通过（16 项新投影测试＋42 项现有盲审/归因测试），失败/错误/跳过均 0。另一个独立标准库脚本逐行对照原 CSV，核对全部 1,433 行、旧 356 行映射、原 26 事件、8 输入及 14 核心输出哈希、700/600 私有权限和纯投影确定性，实际通过；未运行全套测试。精确解释器、命令、耗时、日志见新目录的 `verification/` 和 `validation_receipt.json`。这些是工程/数据验收，不是模型训练、收益或 alpha。
+
+**保全及阻塞。** 原有计划内容逐字节保留后追加本节；其余 122 个已登记保护文件（包含 11 个原始归档/事件产物）哈希不变。Git 只读 HEAD 查询 4 秒超时，已终止且未重复；当前 HEAD、完整修改/索引状态未新核实，不能把 Nov6 的记录冒充今天 Git 状态。没有操作 Git 索引、提交、推送、交易、部署或安装。没有生成真实审阅包、归因预测或人工金标。严格总收益轨道未因此获得新标签；没有新成本估计，更未将假设 bps 当作真实借券或冲击成本。
+
+**下一可执行目标。** 在人工审阅前另行声明并冻结覆盖全部固定 26 事件的归因预测方法/输出及摘要，保留证据不足时的弃权；旧价格基线预测不能替代归因预测。之后才能组织真正独立的人类审阅，仅发 reviewer 子目录，明确当前来源覆盖和时钟缺口；由人类填写不确定性和独立声明，不制造 gold。本轮在来源冻结与验收后停止。
+
+
+## 2026-11-10：显式弃权契约修复（未生成真实预测）
+
+**核查与复现。** 已核对项目规则、Nov9 来源冻结回执及其 24 个交付文件、1,433 行来源投影和旧 356 行映射证据；原固定 26 个 A/Agilent 事件及 packet 哈希未变。发现现有 evaluator 虽用文字称“attribute or abstain”，实际只接受 `attributed` / `unexplained`；合成输入的明确 `decision=abstain` 会抛 ValueError。这使缺证弃权不能与“无新闻原因”的判断诚实区分。本轮因此按契约受阻的授权分支，只做最小接口修复与方法/输出协议，不生成真实26事件预测。
+
+**实际改动。** 仅修改 `move_attribution.py` 的 `evaluate_attributions`，新增 `tests/test_explicit_abstention_contract.py`。新 `abstain` 行要求六个明确字段：move_id、decision、news_id、method、frozen_at、abstention_reason；news_id 必须为 null，拒绝结果标签等额外字段。新增独立弃权比例；弃权不会匹配 `unexplained` 人工结论。原有全体已审阅确定样本准确率分母保持不变，同时新增明确作出判断的覆盖率和选择性准确率；全部弃权时选择性准确率为 null。没有人工金标时 metrics 仍为 null，旧 attributed/unexplained 输入保持兼容。AST 比较确认其余8个函数（含 detect_moves、prepare_review、aware、capture_inputs）未改变，严格时钟资格未放宽。
+
+**冻结协议。** 新私有目录 `reports/financial_sentiment_runs/abstention_contract_20261110/` 保存 `method_protocol.json`、声明性的 `output_contract.json`、实现前后快照、输入/输出哈希和验收证据。方法 ID 为 `strict-clock-abstention-control-v1`，用途是非因果弃权对照：未来生成器只读取身份/时间/已声明来源资格字段，不看收益、排名、选中解释、人工结果或模型表现；严格复用原资格筛选；无合格来源时缺证弃权，有候选但没有因果模型时仍弃权。两者都不能改写为 unexplained。真实 frozen_at 只能是实际准备时间，不能回填历史。协议绑定原 packet `13026718f4ca14c5b46c1928de2694194414a97a81fcc753cfc05f2c145b4d2c` 和 Nov9 evidence `1c46f864be363f7ddd63c0a6bbaad8c8ba315fc6d91700b8ae3be512465e32c8`；不是预测文件。
+
+**本轮验证。** 使用现有 Python 3.11，`PYTHONDONTWRITEBYTECODE=1`，运行 `python3.11 -m unittest research.financial_sentiment_using_prices.tests.test_explicit_abstention_contract research.financial_sentiment_using_prices.tests.test_move_attribution research.financial_sentiment_using_prices.tests.test_blinded_move_review -v`：60项通过（18项新增＋42项现有回归），失败/错误/跳过均0。覆盖缺失/日期级时钟、严格收讫边界、完整事件ID、重复/漏失/未知ID、标签字段误入、无金标与弃权计分及历史兼容；全部是合成工程测试。另一个只读结构验收核实协议、26事件身份/顺序、1,433行时钟/标志、8个未改函数和私有权限，实际通过。精确解释器、命令、耗时与日志在新目录 `validation_receipt.json` 和 `verification/`。
+
+**保全与限制。** 150个登记文件中仅 evaluator 和本计划按授权修改；其余148个哈希不变（包括全部Nov9产物及原始capture/cohort）。原计划旧内容逐字节保留后追加本节，未覆写旧回执。Git status 的一次只读查询4秒超时后已终止，未重试；今天的完整修改/索引/HEAD状态未核实。未运行全项目测试、真实预测生成器、真实审阅包、训练、收益或成本实验，也未制造独立人类声明/金标；没有网络、安装、交易、提交、推送或部署。严格总收益轨道未新增标签；假设成本不等于实际借券或冲击成本。已看过的数据不是盲测，测试通过不是alpha。
+
+**下一可执行目标。** 在这个已明确的契约上另做一个白名单输入生成器，针对原固定26事件逐行验证覆盖、顺序、实际时钟和弃权原因，再冻结真实全事件弃权输出；同时记录它是无因果判断能力的对照，不能当作归因模型完成。其后组织独立人工审阅，保留证据不足与 uncertain，不从零候选制造 unexplained。本轮到契约和回执验收即止。
+
+
+## 2026-11-15：固定26事件的白名单输入与弃权对照冻结
+
+**假设与实际状态。** 已读取当前规则、原计划和Nov10回执；此前 evaluator 的显式 abstain 修复保持原哈希，未重复改写。未发现新生成器。今天假设是：递归构造仅含已声明标量字段的输入，可以阻止未来收益、结果标签和人工gold经嵌套元数据混入，同时保持原事件、来源身份/顺序及未知时钟；确定性内容哈希应独立于每次实际运行时间。该历史资料已经看过，不是新的盲测。
+
+**实际改动与协议。** 新增 `research/financial_sentiment_using_prices/whitelist_abstention.py` 和 `tests/test_whitelist_abstention.py`，不改Nov10 evaluator或严格来源筛选。生成器只重建case的身份、公司、窗口以及source的身份、供应商公司范围、引用、验证标志与三个时钟；嵌套未知字段丢弃，标量槽位中的对象/列表拒绝。固定ID集合与原顺序均验证，缺失、重复、额外或乱序直接报错；不读取原始收益、候选排名、选中解释或人工结果。直接调用原 `prepare_review` 检查严格窗口，不调用 detector。
+
+遵循已冻结的 `strict-clock-abstention-control-v1`：空合格候选保留事件并标记 `abstain / insufficient_verified_pre_move_evidence`；即便有合格候选，该无因果模型对照仍只能 `abstain / method_cannot_make_causal_claim`。两者均不转成unexplained，也不算正确因果归因。历史未知 published_at/version_at 原样保留，实际2026归档收讫时间和今天的冻结时间都不替代历史可获取性。
+
+**本轮真实冻结。** 一次实际离线命令在新的私有目录 `reports/financial_sentiment_runs/whitelist_abstention_20261115/` 完成：原26个A/Agilent事件全部保留，1,433条来源白名单按原顺序保留，356行旧映射ID全部覆盖。26事件各有0合格来源，输出26条明确弃权；因果归因声明0、unexplained判断0。没有真实gold，`evaluation.metrics` 和错误归因率均为null（未评估），不是0。固定packet仍为 `13026718f4ca14c5b46c1928de2694194414a97a81fcc753cfc05f2c145b4d2c`。
+
+`whitelisted_inputs.json` SHA-256为 `34ac4f062bcdafea44ab93f913a9aa739cd86368eaf69a51a7cf01c003bb9f49`，`decision_payload.json` 为 `f069a88ccafcbe60100919de2e198b828c42588b08656ee5f16a86e7092c346b`。这两份确定性内容不含 frozen_at；`predictions.json` 和manifest另记录真实运行时间 `2026-11-15T15:31:54.472167+00:00`，没有回填历史。run文件哈希与content哈希分开。原协议/投影/冻结物未覆盖，私有目录700、文件600。
+
+**本轮验证。** Python3.11、`PYTHONDONTWRITEBYTECODE=1`，实际运行 `python3.11 -m unittest research.financial_sentiment_using_prices.tests.test_whitelist_abstention research.financial_sentiment_using_prices.tests.test_explicit_abstention_contract research.financial_sentiment_using_prices.tests.test_move_attribution research.financial_sentiment_using_prices.tests.test_blinded_move_review -v`：78项通过（18项新增生成器负例/往返测试＋60项相关回归），失败/错误/跳过均0。涵盖递归标签排除、标量注入、ID覆盖与顺序、缺失/日期级时钟、received等于起点排除、72小时下界、时钟顺序、双次合成运行的内容哈希稳定和时间分离、只写新目录及哈希篡改拒绝。实际数据冻结只运行一次，不重复生成。独立只读脚本从原packet/evidence逐字段重建预期白名单、核对26行输出、8输入/11核心run文件哈希及权限，实际通过。精确命令、耗时、日志和实现快照见新目录 `validation_receipt.json`、`manifest.json` 与 `verification/`。
+
+**保全与限制。** 170个原登记文件中仅本计划追加本节；其余169个保持原哈希，包括原26事件、capture、Nov9投影/356映射、Nov10协议与evaluator。原计划旧内容逐字节保留。开始时只读核查曾延迟，后已正常返回exit0；一次Git status只读查询4秒超时后终止，未重试，因此当前完整HEAD/索引/修改状态未核实，未进行Git写入。未运行全项目测试、训练、调参、收益/成本实验或人工盲审，未生成金标、调用交易、安装/下载、提交/推送/PR或发布。来源范围仍是有限前缀，历史精确时钟、独立实体关系和完整事件覆盖未验证；严格总收益轨道未增加标签，假设费用仍不是实际借券/冲击成本。测试通过和全部弃权均不是alpha或因果能力证据。
+
+**下一可执行目标。** 在不让审阅者看到本次输出、排名或custodian资料的前提下，准备独立reviewer投影与交接验收；之后由真实独立人类审阅证据和不确定性。不能把缺证批量写成unexplained，也不能把此弃权对照称为已实现因果归因模型。本轮到生成器、冻结和回执验收即止。
+
+
+## 2026-11-16：独立审阅包准备与reviewer-only交接验收
+
+**假设与核查。** 当前文件、原计划及Nov15回执/23份交付文件与登记哈希一致；未重复白名单生成器或26事件弃权冻结。今天假设：严格只导出reviewer文件、并从固定原件重新核对安全投影，可以保留完整事件/来源和未知时钟，同时阻止模型预测、排名、收益、ID映射或预填人审答案随父目录流出。
+
+**实际改动。** 新增 `review_handoff.py` 和 `tests/test_review_handoff.py`，复用现有 `blinded_move_review.py`，不改builder、evaluator、预测、原cohort或来源投影。交接层核对注册的实现/输入哈希、完整事件/来源、安全reviewer投影、空白标注以及先于交接冻结的预测；拒绝额外reviewer文件、符号链接、篡改路径、模型字段、预填人审及不完整ID。它只导出两个显式允许的文件，不遍历复制父目录；模型/基线数据和custodian映射只留私有侧。
+
+**真实本地结果。** 现有builder及新交接命令各实际运行一次，新目录 `reports/financial_sentiment_runs/independent_review_20261116/` 已准备原固定26个A/Agilent事件和全部1,433条来源。`private_bundle/` 保管原件、映射、生成源码和哈希，`handoff/reviewer_only.zip` 仅含 `REVIEW_INSTRUCTIONS.txt` 与 `review_packet.json`，后续交给审阅者只能用这个ZIP，不能提供父目录。ZIP SHA-256为 `d36a055a334f50c7445b613c55cd207f84cd0558f30dd3416ffca0f6e4be26e9`；reviewer JSON为 `e438213c2ba1e62929d0f2af49a8cc5070c049adaedf1184b41efdd0bbe2da1a`。opaque ID与原件保持双射，呈现次序按opaque ID固定，不按模型排名。
+
+所有reviewer声明字段、reviewed_at、verdict、rationale保持null，证据/答案列表为空；没有代填人审。源码报告的日期、原文标题、未知published_at/version_at和实际Nov4收讫时间保留；历史可获取性、实体关系和完整新闻覆盖未认证，范围仍为incomplete。ZIP的固定1980容器时间仅用于确定性打包，不是新闻/采集/人审时间；实际prepared_at在私有custodian回执。Nov15预测完整ID和先于交接的冻结时间已核对，但其内容/摘要/计数、排名和映射不在ZIP中。
+
+**本轮验证。** 使用现有Python3.11、`PYTHONDONTWRITEBYTECODE=1`，运行 `python3.11 -m unittest research.financial_sentiment_using_prices.tests.test_review_handoff research.financial_sentiment_using_prices.tests.test_blinded_move_review research.financial_sentiment_using_prices.tests.test_whitelist_abstention research.financial_sentiment_using_prices.tests.test_explicit_abstention_contract research.financial_sentiment_using_prices.tests.test_move_attribution -v`：93项通过（15项新增＋78项相关回归），失败/错误/跳过均0。覆盖重新签哈希后的泄漏/人审注入、事件缺失/重复/额外、未知时钟篡改、输出文件/路径、先冻预测、只写新目录、baseline变化不影响reviewer ZIP。另一个独立只读脚本逐字段核对26事件/1,433来源、标题/日期/时钟、空白表单、递归禁入字段、8份原始证据哈希、ZIP内容与私有权限，实际通过。精确命令、耗时、日志和快照见 `validation_receipt.json` 与 `verification/`。
+
+**保全与当前限制。** 196个原登记文件中只有本计划追加本节，其余195个哈希不变；旧26事件、capture、Nov9来源/356映射、Nov10协议和Nov15输出未覆盖。原计划旧字节前缀完整保留。Git status一次只读查询4秒超时后已终止、未重试，完整HEAD/索引/修改状态未新核实；没有Git写入。新目录/文件权限为700/600。包只在本机准备，未发给任何人；没有人审、gold、训练、收益/成本实证、交易、安装/下载、提交/推送/PR、部署、收费服务或外部消息。没有运行全项目测试。软件不能认证审阅者是否独立、是否以前看过模型输出；无真实独立gold时错误归因率和metrics继续为null，测试通过不是归因正确或alpha。
+
+**下一可执行目标。** 由用户安排真正未接触模型输出的独立审阅者，仅提供reviewer-only ZIP；取得其自行完成的声明和证据后，再单独导入并验证packet_id、ID恢复、预测先冻时间及覆盖分母。证据不足保留uncertain，不能把零候选或缺证变成unexplained。当前不联系审阅者、不代填标签，也不把包准备完成称为人审完成。
+
+
+## 2026-11-17：人审导入的合成身份隔离校验
+
+**核查与假设。** 当前原计划、Nov16回执/28份交付物与登记哈希一致，未重复生成reviewer-only ZIP。检查现有 `restore_review` 发现一个真实合同缺口：它只对synthetic包要求测试opt-in和synthetic:身份，在非合成包上却未拒绝显式synthetic:身份。已用完全合成夹具、但按non-synthetic包模式复现：默认allow_synthetic=False时该测试身份仍被接受，返回结果也没有synthetic标记。这个复现不是对真实26事件导入人工标签。
+
+**最小修复。** 只修改 `blinded_move_review.py` 的 `restore_review`：显式synthetic:命名空间在非合成包上一律拒绝，包括大小写和首尾空白变体，即使调用方打开allow_synthetic也不允许。合成包原有的显式opt-in/身份要求保持不变；普通声明身份保持原schema行为。这只隔离显式测试身份，不能认证某个普通ID背后是否是真人、是否独立。未新增模块；原测试文件增加2个方法。AST检查确认其他生产函数及全部原有测试函数未变化，来源资格/价格标签/时间切分/成本逻辑未改。
+
+**本轮验证。** 现有Python3.11、`PYTHONDONTWRITEBYTECODE=1`，运行 `python3.11 -m unittest research.financial_sentiment_using_prices.tests.test_blinded_move_review research.financial_sentiment_using_prices.tests.test_review_handoff research.financial_sentiment_using_prices.tests.test_whitelist_abstention research.financial_sentiment_using_prices.tests.test_explicit_abstention_contract research.financial_sentiment_using_prices.tests.test_move_attribution -v`：95项通过（2项新增＋93项相关回归），失败/错误/跳过均0。新增负例覆盖3种保留命名空间写法×2种opt-in设置；普通身份契约正例及原有合成路径回归均通过。这些都是合成工程测试，不是真实独立人审。
+
+独立验收再次确认6种负例均被拒绝、普通身份模式仍可恢复uncertain、显式启用的合成路径仍标synthetic；直接读取真实Nov16未填写模板（未代填任何字段）尝试校验时被拒绝，错误为需要独立盲审人类声明，没有产出成功导入或gold。归因错误率仍是null，不能写成0。新私有目录 `reports/financial_sentiment_runs/review_import_guard_20261117/` 保存修复前复现、登记、源码/测试前后快照、精确diff、日志、可从交付目录运行的验收脚本和最终 `validation_receipt.json`；为去掉临时路径依赖，打包后的只读验收脚本另行执行一次并通过，未重跑95项测试。
+
+**保全。** 227个登记文件中仅本模块、原测试文件及本计划按授权修改，其余224个保持原哈希；原计划旧字节前缀完整保留。固定26事件、1,433行来源/356映射、Nov15预测、Nov16审阅包均不改。旧ZIP仍为 `d36a055a334f50c7445b613c55cd207f84cd0558f30dd3416ffca0f6e4be26e9`。旧包内源码快照与生成注册保持历史原值；若未来重新生成/导出，需要另行登记当前源码版本，不能回写旧回执来掩盖版本差异。
+
+**阻塞与未运行。** 今天Git status只读查询返回128：本机 `git-lfs filter-process` 找不到git-lfs，并报remote end hung up unexpectedly；未安装、未修复索引、未重试，因此完整HEAD/索引/修改状态未核实。另一次只读线程目录查询未返回，已停止等待且未重试，不能据它判断并发状态；实际写入前后均核对文件哈希。没有在途本机命令或不确定写入。没有真实成功人审导入、gold、人审外联、发送ZIP、全项目测试、训练、收益/成本实证、交易、部署、提交/推送/PR、付费或新凭据。历史发布时间和独立实体关系仍未验证；测试通过不是归因准确或alpha。
+
+**下一可执行目标。** 仍需用户安排真正未看过输出的独立审阅者，仅提供既有reviewer-only ZIP。收到其自行填写的声明/证据后，再按packet_id、原ID映射、预测先冻时间与覆盖分母做导入预检；证据不足保留uncertain。普通reviewer_id通过schema不等于真人独立性已认证，本任务不代填声明或标签。
+
+## 2026-12-17：610 交易信号——"利好 − 炒作"，610 分数要反着用
+
+**核心发现。** 610 模型（新闻文本 → 价格反应标签，MiniLM + ridge，按月滚动，2026-07-01 起样本外）读新闻是读对的：对开盘跳空的预测 IC +0.07（t≈8）。但开盘之后它是**反向指标**：pred_gap 越高，之后 10–20 个交易日相对 SPY 越跌，前段（7/1–9/16）和后段（9/17–12/4）方向一致。原因：价格标签学到的是"市场会为什么兴奋"（炒作），兴奋过后回吐。FinBERT 衡量新闻本身语气，几周累积后是**正向**的（20 日 IC +0.02~+0.035）。
+
+**信号定义（每天收盘计算，次日开盘执行）。**
+- 每只股票分别把 FinBERT 和 610 pred_gap 按新闻日指数衰减累积（半衰期 10 个交易日），各自做当日横截面 z 分数。
+- 信号 = z(累积 FinBERT) − z(累积 pred_gap)，即"利好 − 炒作"。
+- 股票池：过去 20 日有新闻、价格 ≥ $5、20 日成交额中位数 ≥ $3 亿（大盘股，日均约 370 只）。
+- 组合：买信号最高 10%、空最低 10%，各半仓，持有 10 天（10 个重叠仓位，每份 1/10），每边成本 3 bp。
+
+**结果（7/1–12/17，按资本百分比）。** 多空 +10.9%，Sharpe 1.8，最大回撤 −3.3%；按月 7 月 +3.3%、8 月 +0.6%、9 月 −2.2%、10 月 +6.6%、11 月 +2.3%。与 SPY 相关 −0.43（部分收益可能来自对冲高 beta 炒作股，尚未拆分）。24 种设置（两个股票池 × 两种衰减 × 两种持有期 × 三种信号）中"利好 − 炒作"全部为正，非挑参数所得。
+
+**同一规律在其他地方的验证。**
+- 日内（开盘进、收盘出，新闻股）：最稳的规则都是反用 610——①大幅低开且 610 看空日内（pred_oc 排名 ≤ 20%）→ 开盘买、收盘卖（样本外留出股票 +8%，Sharpe 3.4，胜率 62%）；②高开幅度远超新闻本身（U = z(pred_gap) − z(gap) 排名 ≤ 10%）→ 做空。
+- 日线转折系统（只在其他 115 只大盘股上搜索，owner 的 9 只从未参与）：两个独立搜索收敛到同一规则，见顶做空要求 610"炒作 > 利好"（信号排名 ≤ 50%）；在 9 只上半年 +23%，回撤 −9%。
+
+**限制。** 610 预测数据只到 12/04；12/05 以后的新闻尚未打分，所以还没有完全未见过的新数据检验。日内规则的组合（R1+R3）是看过检验结果后剔除了一条，需打折扣。所有结果为研究回测，未接入实盘、未下单。
+
+**代码。** `research/market_regime_20261217/lab_610.py`（各分数在不同期限的 IC）、`lab_610_combo.py`（多空组合）；日内 `research/intraday_bias_20261217/lab_oc2.py`、`ib_search.py`；日线 `research/market_regime_20261217/lab_turn_search.py`。
+
+**下一步。** 补算 12/05 以后新闻的 610 分数，在新数据上检验；然后以影子模式（只记录不下单）运行两到三周。
+
+## 2026-12-18 更正与新结论：610 炒作做空
+
+- **更正**：12/18 之前所有 FinBERT 分数都无效。截取标题时 pandas 把 `". "` 当成了正则表达式，FinBERT 实际只读到标题的第一个词。上一节“利好 − 炒作”里 FinBERT 那一半的结论作废；`research/news_alpha_20261206/finbert.py` 已修好。610 自己的分数（pred_gap，用全文）不受影响。
+- **610 重新打分**：逐月滚动训练，覆盖 7/1–12/17 全部成交额 2000 万美元以上的股票。对开盘跳空的相关性 +0.078（t = 7.9）；12/5–12/17 全新数据上 +0.117。
+- **GPU 搜索**（Zaratan A100，8 个独立搜索，约 760 万种规则）：只用 70% 的股票、7–11 月挑选，30% 的股票和 12/5 以后的数据最后才打开。8 个搜索都找到同一条做空规则；做多一侧没有稳定规律。
+- **信号**：大盘股（每天成交 3 亿美元以上），当天早上有新新闻，610 炒作分在中位数以上，过去 3 天跑赢大盘 10% 以上，今天和过去 5 天都没有发财报 → 开盘做空，5 个交易日后收盘平仓。
+  - 没参与搜索的股票：41 笔，胜率 78%，平均每笔 +7.1%。
+  - 12/5–12/17 新数据：13 笔，胜率 69%，平均每笔 +1.9%。
+- **限制**：Alpaca 新闻只能拿到 4/29 以后的；利润有不少集中在 7 月；实盘前需要每天给新新闻打 610 分，并先在影子模式里记录。
+- 代码：`research/s610_search_20261218/`（`build_panel.py`、`s610_gpu.py`、`analyze.py`、`consensus.py`）。
+
+### 2026-12-18 下午：影子模式上线 + 第二轮优化
+- 影子任务 `com.quantai.s610-shadow`（冻结规则 s610_short_v1，只记录）：每个交易日 06:27 PT 给信号，13:40 PT 记分。账本 `~/QuantLocal/s610_shadow/ledger.jsonl`。12/18 首日 S10：AMD、MRVL、QCOM、WULF。
+- 第二轮 GPU 搜索（`research/s610_search_20261218/s610_short_gpu.py`、`roll_report.py`、`exit_check.py`）：
+  - 滚动前推（每个月只用之前的数据搜索）：9–12 月每月都赚，合计约 +21%。只用 7–8 月数据也能自己找回同一条规则。
+  - 1×ATR 止盈：胜率更高，但总收益更低（+130% 对比冻结规则的 +229%）。决定不改规则。
+- 计划：冻结规则不动，靠影子账本积累前瞻记录；每周复查一次。
