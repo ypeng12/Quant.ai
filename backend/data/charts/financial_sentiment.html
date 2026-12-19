@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Sentiment · Quant.ai</title>
+<script src="echarts.min.js"></script>
+<style>
+.viz-root{color-scheme:dark;--surface-0:#0b0f17;--surface-1:#101826;--border:#2a3a4d;--text-primary:#efefef;
+  --text-secondary:#9db0c1;--grid:#223041;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--ref:#7a7a7a;--good:#3ccf5a;--bad:#ff6b6b;--accent-bg:#16263a}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:28px 20px 60px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:18px;margin:0 0 4px} h3{font-size:15px;margin:16px 0 4px}
+.sub{color:var(--text-secondary);margin:0 0 18px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 18px 12px;margin:0 0 16px}
+.note{color:var(--text-secondary);font-size:13px;margin:2px 0 10px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>.card{flex:1 1 420px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--text-primary)}
+.dot{width:10px;height:10px;border-radius:50%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .l{color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:26px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.chart{width:100%;height:340px}.chart.s{height:240px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)} th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}
+td:first-child,th:first-child,td.l,th.l{text-align:left}
+.scroll{max-height:420px;overflow:auto}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.rule{background:var(--accent-bg);border-radius:10px;padding:12px 14px;margin:8px 0}
+.rule code{font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-secondary)}
+button.link{background:none;border:none;color:var(--series-1);cursor:pointer;font:inherit;padding:0}
+ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
+.hero{background:linear-gradient(120deg,#12263f,#0f1b2c 60%);border:1px solid var(--border);border-radius:14px;padding:22px 24px 8px;margin:14px 0 16px}
+.eyebrow{color:var(--text-secondary);font-size:13px;margin:0 0 4px}
+.lead{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+@media(max-width:600px){.lead{font-size:25px}}
+</style>
+<style>
+h2.sec{font-size:22px;margin:34px 0 4px}h2.sec i{font-style:normal;color:var(--series-1);margin-right:10px}
+p.secnote{color:var(--text-secondary);margin:0 0 14px;max-width:840px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.flow .card{margin:0;position:relative}.flow b{display:block;font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.flow p{margin:4px 0 6px;color:var(--text-secondary);font-size:14px}
+.clock{display:grid;grid-template-columns:1fr 2.4fr 1.6fr 2fr;gap:4px;margin:12px 0 6px;font-size:13px}
+.clock div{padding:12px 10px;background:#15202f;border-radius:6px;color:var(--text-secondary)}.clock div b{display:block;color:var(--text-primary);font-size:14px}
+.clock .on{background:#1d4f86;color:#dbe9f8}
+.eq{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:17px;margin:12px 0 10px}.eq span{background:#15202f;border-radius:8px;padding:10px 14px}.eq small{display:block;color:var(--text-secondary);font-size:12px}.eq .r{background:#1d4f86}
+table.t td{vertical-align:top;text-align:left;font-size:14px;padding:10px 8px}table.t th{text-align:left}
+.find{font-size:17px;font-weight:600;margin:0 0 2px}
+@media(max-width:760px){.flow,.clock{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1>Financial Sentiment</h1>
+  <div class="hero">
+    <p class="eyebrow">Research question</p>
+    <p class="lead">Can stock prices teach a model to read the news?</p>
+    <p class="sub">Yes. A model trained only on price reactions reads news about as well as models trained on human labels. The news of one morning is priced in by the open,
+      but excitement that builds up for two weeks tends to reverse. That pattern became our trading signal.</p>
+  </div>
+
+  <h2 class="sec"><i>1</i>How we get the data</h2>
+  <p class="secnote">We collect US company news and match every story with the price of the stock it is about.</p>
+  <div class="flow">
+    <div class="card"><b>220,169</b><p>News articles from the Alpaca news service, April 29 to December 4, 2026</p></div>
+    <div class="card"><b>66,361</b><p>Stock mornings with news, after removing small stocks and stories about more than two companies</p></div>
+    <div class="card"><b>2,613</b><p>Companies, each with a price of at least $5 and $20 million in daily trading</p></div>
+    <div class="card"><b>42,988</b><p>Stock mornings kept for testing, July 1 to December 4. Every day was scored by a model that had only seen earlier days</p></div>
+  </div>
+  <div class="card"><h2>Only news that was public before the open</h2>
+    <div class="clock">
+      <div><b>16:00</b>Market closes</div><div class="on"><b>16:00 to 09:25</b>We collect the overnight news</div>
+      <div><b>09:30</b>Market opens. The first price reacts</div><div><b>After 09:30</b>What we can still trade</div></div>
+    <p class="note">The cutoff at 09:25 Eastern Time keeps future information out of the model.</p></div>
+
+  <h2 class="sec"><i>2</i>How we label it</h2>
+  <p class="secnote">Usually, people read each story and mark it positive or negative. We let the market do it: the label is how much the stock moved at the open, compared with the whole market.</p>
+  <div class="card"><h2>One label, step by step</h2>
+    <div class="eq"><span>+5.0%<small>Stock, close to open</small></span>minus<span>+1.0%<small>SPY, close to open</small></span>equals<span class="r">+4.0%<small>Label: good news</small></span></div>
+    <p class="note">Example numbers. "Record profit" sounds positive, but if investors expected more, the stock falls and the label is negative. Prices capture what the news meant, not how it sounded.</p></div>
+
+  <h2 class="sec"><i>3</i>How the model learns</h2>
+  <div class="flow">
+    <div class="card"><h3 style="margin-top:0">Read</h3><p>Join up to six stories about one stock: headline and summary.</p></div>
+    <div class="card"><h3 style="margin-top:0">Translate</h3><p>A small language model, MiniLM, turns the text into 384 numbers that capture its meaning.</p></div>
+    <div class="card"><h3 style="margin-top:0">Learn</h3><p>A ridge regression learns which meanings came before a rise and which came before a fall.</p></div>
+    <div class="card"><h3 style="margin-top:0">Test forward</h3><p>Retrain on past data only, score the next period, and repeat through the year.</p></div>
+  </div>
+
+  <h2 class="sec"><i>4</i>What we tried</h2>
+  <p class="secnote">We compared several ways to measure sentiment, then several ways to use it. All of them use the 2026 news except BERT, which we fine-tuned on an earlier 2023 sample.</p>
+  <div class="card"><div class="scroll" style="max-height:none"><table class="t">
+    <tr><th>Approach</th><th>Idea</th><th>What we learned</th></tr>
+    <tr><td><b>Word list</b><br>Loughran-McDonald</td><td>Count positive and negative finance words</td><td>Simple and useful, but 61% of news contains none of its words</td></tr>
+    <tr><td><b>FinBERT</b></td><td>A language model trained on sentences labeled by people</td><td>Strong. It reads the opening move on 85% of days</td></tr>
+    <tr><td><b>Fine-tuned BERT</b></td><td>Train a large model directly on 10-day returns</td><td>272 examples were too few. It helped for one company out of three</td></tr>
+    <tr><td><b>Price-label model</b></td><td>Learn from the opening move of thousands of stocks</td><td>The highest score, with no human labels. This is the model we use</td></tr>
+    <tr><td><b>Trade every signal at once</b></td><td>Buy good news and sell bad news at the open</td><td>No reliable profit: the open already includes the news. Our early intraday systems also lost money</td></tr>
+    <tr><td><b>Accumulate, then fade</b></td><td>Add up two weeks of scores and trade against the hype</td><td>It works in simulation. This is our signal</td></tr>
+  </table></div></div>
+  <div class="card"><h2>Which model reads the news best?</h2>
+    <p class="note">Average daily rank correlation between the score and the stock's move. Zero means no skill. The lines show 95% intervals. The lead over FinBERT is not statistically significant.</p>
+    <div id="models" class="chart" role="img" aria-label="Rank correlation of three models before and after the open"></div></div>
+
+  <h2 class="sec"><i>5</i>What we found</h2>
+  <div class="row">
+    <div class="card"><p class="find">Good news lifts the open</p><p class="note">Average opening move compared with SPY. Stocks sorted by that morning's score.</p><div id="gap" class="chart s"></div></div>
+    <div class="card"><p class="find">Two weeks of hype then fades</p><p class="note">Average return over the next five sessions compared with SPY. Large stocks sorted by accumulated score. Highest minus lowest: <span id="aft"></span>.</p><div id="after" class="chart s"></div></div>
+  </div>
+  <div class="card"><p class="find">The model worked in every month</p><p class="note">Average daily rank correlation with the opening move, June 1 to December 17, 2026. Here the model was refit every morning. <span id="icn"></span></p><div id="ic" class="chart s"></div></div>
+
+  <h2 class="sec"><i>6</i>How sentiment becomes a signal</h2>
+  <p class="secnote">The strategy looks for stocks that jumped at least 10% more than SPY in three days but are still well below their recent high, then sells them short for five sessions.
+    We add one sentiment condition at a time. Capital, trade size, costs and dates stay the same.</p>
+  <div class="card"><h2 id="stephead"></h2><p class="note">Simulated capital from $100,000, June 1 to December 17, 2026.</p>
+    <div id="ladder" class="chart" role="img" aria-label="Simulated capital for three versions of the strategy"></div>
+    <div class="scroll"><table id="stept"></table></div>
+    <p class="note" style="margin-top:12px">The last column covers June and October to December, the months not used to tune the sentiment conditions.</p></div>
+
+  <h2 class="sec"><i>7</i>Wins and losses</h2>
+  <div class="card"><h2 id="winhead"></h2><p class="note">One point per simulated trade, on its entry date. Above zero made money. Point to one to see the stock, or open Trade Replay for the chart and the reasons.</p>
+    <div id="dots" class="chart" role="img" aria-label="Return of every trade by entry date"></div></div>
+  <div class="card"><h2>Stocks that helped and hurt most</h2><p class="note">Simulated profit or loss from $100,000 on June 1, in dollars.</p><div id="sym" class="chart"></div></div>
+
+  <h2 class="sec"><i>8</i>How far to trust it</h2>
+  <div class="card"><ul>
+    <li><b>The stricter test is smaller.</b> Repeating the whole rule search each month on past data only gained <span id="walk"></span> from September to December. All four months were positive.</li>
+    <li><b>The price jump matters most.</b> Sentiment decides which jumps are worth trading.</li>
+    <li><b>These are simulations</b> over half a year, without borrow fees. The Paper account starts trading the strategy on December 21, 2026.</li>
+  </ul>
+  <p class="note">Full method: <a style="color:var(--series-1)" target="_blank" rel="noopener" href="https://github.com/gpsaggese/gpsaggese.github.io/pull/1180">paper, blog post and notebooks</a>.</p></div>
+</div></div>
+<script>
+const D={"models":[{"name":"Price-label model","react":[0.0715,8.61],"after":[-0.0014,-0.21]},{"name":"FinBERT","react":[0.056,9.02],"after":[-0.0005,-0.09]},{"name":"Word list","react":[0.0455,8.44],"after":[-0.0019,-0.42]}],"evidence":{"from":"2026-06-01","to":"2026-12-17","mornings":140,"scored":46945,"ic":0.078,"ic_t":8.6,"ic_positive_days":75,"ic_monthly":{"2026-06":0.076,"2026-07":0.034,"2026-08":0.086,"2026-09":0.126,"2026-10":0.058,"2026-11":0.065,"2026-12":0.123},"gap_by_quintile":[-0.251,-0.013,0.124,0.132,0.241],"gap_spread":0.49,"gap_spread_t":8.4,"after_by_quintile":[0.53,0.2,0.0,-0.21,-0.66],"after_spread":-1.19,"after_spread_t":-2.5,"ablation":[{"label":"With sentiment filter","signals":153,"win":83,"avg":7.1,"avg_untuned":7.0},{"label":"Without news and sentiment","signals":881,"win":72,"avg":5.7,"avg_untuned":6.6}]},"steps":[{"label":"Price rules only","total_pct":67.3,"max_dd_pct":-20.9,"trades":127,"win_pct":59,"avg_pct":2.79,"untuned_pct":30,"equity":[94996,100660,105316,103690,107527,107527,108007,107807,100780,103460,99809,106924,109116,104974,109943,116958,119867,120358,120061,120160,118639,118887,117954,118549,120453,123439,125131,126601,129418,131104,133348,138828,139366,140964,139060,141550,141156,150765,149120,156667,162385,163888,163551,159255,158869,158724,157459,145917,152443,150014,149877,153207,152130,152105,158414,161303,159979,155394,157539,150361,157520,154419,161946,161157,164468,164248,165180,157794,150671,156753,165116,157495,161431,161494,165154,164028,163346,154717,150070,151511,150836,147680,153599,152440,152474,151915,148524,148264,136187,138909,146132,145691,146119,145902,147558,147558,147558,147161,147135,146982,150754,150847,146820,138611,130587,134585,147271,154494,146720,156508,157882,156286,152971,154398,152504,157874,162383,165233,165526,163207,165788,175347,162434,164155,164899,162040,160376,158734,159315,155867,155874,164183,165131,155851,166282,171512,172487,172494,171673,167268]},{"label":"+ news this morning","total_pct":123.1,"max_dd_pct":-11.0,"trades":95,"win_pct":71,"avg_pct":4.55,"untuned_pct":55,"equity":[97737,102083,104509,105186,109890,109829,109829,109829,106593,105011,102963,107761,105746,106419,107204,108753,112344,112339,113360,113707,112586,112977,113427,113997,115134,116328,117965,117531,119785,119241,120002,122554,122396,123000,120899,114628,113801,126629,129419,138398,137028,138685,138244,133987,127725,131595,137786,134657,135596,135747,133522,139082,137640,134822,142446,146005,145774,141940,145277,134428,140009,141311,146162,145563,146951,146902,147576,147576,146817,149451,156301,155644,163357,164126,165006,165244,163816,153262,150370,155056,159098,159649,161581,162050,162086,161994,161004,159858,158704,164501,172132,173637,170764,170764,170764,170764,170764,170764,170764,170764,170764,170764,170398,169064,169640,170527,183085,189824,186854,185114,184966,184367,185752,188443,190002,197238,199289,202645,202703,200941,203603,204964,209883,209935,208809,203828,203386,196075,195742,186789,198706,215982,212258,209790,220641,220740,222749,223112,223112,223112]},{"label":"+ accumulated sentiment","total_pct":206.0,"max_dd_pct":-8.3,"trades":78,"win_pct":86,"avg_pct":7.64,"untuned_pct":65,"equity":[100000,100790,104770,102884,107739,107194,109870,109150,105934,104004,103084,110544,110097,109248,105274,107612,110051,108553,110535,112814,110828,112169,119207,118003,122733,124826,123177,123602,125754,122948,128651,134340,134588,135245,132959,128596,124881,139812,142788,153764,156733,156733,156733,151880,144577,150655,161616,160555,163688,163887,161220,167920,167024,160784,172022,176620,175521,172983,177016,166950,171580,175023,177889,177155,178858,178797,179625,179625,177612,180434,188138,185315,198189,199014,199014,199014,197933,192626,194547,201290,202663,203953,204901,205500,205544,205428,205584,204519,201817,206259,213500,213050,213733,213733,213733,213733,213733,213733,213733,213733,213733,213733,213733,213733,214529,217742,234700,253932,247698,252566,252566,250637,249743,256187,258512,265679,273824,285255,283774,281376,284999,284999,286970,287496,285544,281291,279405,266813,271238,263621,270767,295733,290138,288468,303087,302591,305674,306032,306032,306032]}],"dates":["2026-06-01","2026-06-02","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17","2026-06-18","2026-06-22","2026-06-23","2026-06-24","2026-06-25","2026-06-26","2026-06-29","2026-06-30","2026-07-01","2026-07-02","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25","2026-09-28","2026-09-29","2026-09-30","2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"trades":[{"symbol":"AKAM","entry_date":"2026-12-09","exit_date":"2026-12-15","ret":3.31,"pnl":1942},{"symbol":"DXCM","entry_date":"2026-12-09","exit_date":"2026-12-15","ret":1.67,"pnl":976},{"symbol":"FTNT","entry_date":"2026-12-08","exit_date":"2026-12-14","ret":0.79,"pnl":463},{"symbol":"IONQ","entry_date":"2026-12-08","exit_date":"2026-12-14","ret":5.49,"pnl":3219},{"symbol":"SNDK","entry_date":"2026-12-04","exit_date":"2026-12-10","ret":11.53,"pnl":6380},{"symbol":"SNDK","entry_date":"2026-12-02","exit_date":"2026-12-08","ret":-0.77,"pnl":-400},{"symbol":"STX","entry_date":"2026-12-01","exit_date":"2026-12-07","ret":12.39,"pnl":6975},{"symbol":"BE","entry_date":"2026-12-01","exit_date":"2026-12-07","ret":7.39,"pnl":4057},{"symbol":"FLEX","entry_date":"2026-12-01","exit_date":"2026-12-07","ret":10.3,"pnl":5798},{"symbol":"NVDA","entry_date":"2026-11-27","exit_date":"2026-12-03","ret":0.61,"pnl":349},{"symbol":"INTC","entry_date":"2026-11-24","exit_date":"2026-12-01","ret":-9.24,"pnl":-5270},{"symbol":"RBLX","entry_date":"2026-11-23","exit_date":"2026-11-30","ret":-6.06,"pnl":-3456},{"symbol":"AMD","entry_date":"2026-11-13","exit_date":"2026-11-19","ret":13.59,"pnl":6909},{"symbol":"TER","entry_date":"2026-11-11","exit_date":"2026-11-17","ret":11.3,"pnl":5708},{"symbol":"MRVL","entry_date":"2026-11-11","exit_date":"2026-11-17","ret":10.86,"pnl":5485},{"symbol":"AEM","entry_date":"2026-11-10","exit_date":"2026-11-16","ret":11.81,"pnl":5967},{"symbol":"FSLR","entry_date":"2026-11-09","exit_date":"2026-11-13","ret":13.34,"pnl":6740},{"symbol":"AEM","entry_date":"2026-11-06","exit_date":"2026-11-12","ret":3.21,"pnl":1623},{"symbol":"ORCL","entry_date":"2026-10-29","exit_date":"2026-11-04","ret":14.06,"pnl":6009},{"symbol":"LITE","entry_date":"2026-10-29","exit_date":"2026-11-04","ret":33.78,"pnl":14439},{"symbol":"P","entry_date":"2026-10-29","exit_date":"2026-11-04","ret":17.28,"pnl":7386},{"symbol":"RKLB","entry_date":"2026-10-28","exit_date":"2026-11-03","ret":6.85,"pnl":2928},{"symbol":"DELL","entry_date":"2026-10-28","exit_date":"2026-11-03","ret":18.88,"pnl":8071},{"symbol":"ON","entry_date":"2026-10-06","exit_date":"2026-10-12","ret":12.44,"pnl":5116},{"symbol":"AAOI","entry_date":"2026-10-05","exit_date":"2026-10-09","ret":7.38,"pnl":3033},{"symbol":"IONQ","entry_date":"2026-09-28","exit_date":"2026-10-02","ret":4.0,"pnl":1631},{"symbol":"WULF","entry_date":"2026-09-21","exit_date":"2026-09-25","ret":9.49,"pnl":3778},{"symbol":"COHR","entry_date":"2026-09-21","exit_date":"2026-09-25","ret":9.29,"pnl":3697},{"symbol":"CIFR","entry_date":"2026-09-21","exit_date":"2026-09-25","ret":4.91,"pnl":1954},{"symbol":"INTC","entry_date":"2026-09-18","exit_date":"2026-09-24","ret":-16.13,"pnl":-6418},{"symbol":"COHR","entry_date":"2026-09-18","exit_date":"2026-09-24","ret":4.85,"pnl":1929},{"symbol":"COHR","entry_date":"2026-09-09","exit_date":"2026-09-15","ret":10.07,"pnl":3617},{"symbol":"APLD","entry_date":"2026-09-09","exit_date":"2026-09-15","ret":18.27,"pnl":6563},{"symbol":"BE","entry_date":"2026-09-08","exit_date":"2026-09-14","ret":3.9,"pnl":1401},{"symbol":"NBIS","entry_date":"2026-09-08","exit_date":"2026-09-14","ret":9.55,"pnl":3430},{"symbol":"SNDK","entry_date":"2026-09-08","exit_date":"2026-09-14","ret":12.19,"pnl":4379},{"symbol":"LITE","entry_date":"2026-08-28","exit_date":"2026-09-03","ret":9.92,"pnl":3472},{"symbol":"MRNA","entry_date":"2026-08-24","exit_date":"2026-08-28","ret":3.2,"pnl":1113},{"symbol":"MRNA","entry_date":"2026-08-21","exit_date":"2026-08-27","ret":-7.36,"pnl":-2558},{"symbol":"WDC","entry_date":"2026-08-18","exit_date":"2026-08-24","ret":12.13,"pnl":3769},{"symbol":"SNDK","entry_date":"2026-08-14","exit_date":"2026-08-20","ret":2.71,"pnl":888},{"symbol":"HPE","entry_date":"2026-08-13","exit_date":"2026-08-19","ret":13.08,"pnl":4283},{"symbol":"TSEM","entry_date":"2026-08-12","exit_date":"2026-08-18","ret":8.83,"pnl":2890},{"symbol":"CBRS","entry_date":"2026-08-12","exit_date":"2026-08-18","ret":11.48,"pnl":3758},{"symbol":"TSEM","entry_date":"2026-08-11","exit_date":"2026-08-17","ret":-5.13,"pnl":-1678},{"symbol":"MRVL","entry_date":"2026-08-04","exit_date":"2026-08-10","ret":0.59,"pnl":185},{"symbol":"QBTS","entry_date":"2026-08-04","exit_date":"2026-08-10","ret":0.64,"pnl":200},{"symbol":"WULF","entry_date":"2026-08-04","exit_date":"2026-08-10","ret":14.41,"pnl":4518},{"symbol":"SNDK","entry_date":"2026-08-04","exit_date":"2026-08-10","ret":8.76,"pnl":2745},{"symbol":"NBIS","entry_date":"2026-08-03","exit_date":"2026-08-07","ret":-2.21,"pnl":-693},{"symbol":"AXTI","entry_date":"2026-07-23","exit_date":"2026-07-29","ret":27.98,"pnl":7440},{"symbol":"COHR","entry_date":"2026-07-22","exit_date":"2026-07-28","ret":20.56,"pnl":5466},{"symbol":"MU","entry_date":"2026-07-22","exit_date":"2026-07-28","ret":12.45,"pnl":3310},{"symbol":"CIFR","entry_date":"2026-07-22","exit_date":"2026-07-28","ret":8.94,"pnl":2378},{"symbol":"NBIS","entry_date":"2026-07-22","exit_date":"2026-07-28","ret":19.48,"pnl":5180},{"symbol":"TSEM","entry_date":"2026-07-15","exit_date":"2026-07-21","ret":2.44,"pnl":599},{"symbol":"LITE","entry_date":"2026-07-13","exit_date":"2026-07-17","ret":5.75,"pnl":1414},{"symbol":"SNDK","entry_date":"2026-07-13","exit_date":"2026-07-17","ret":24.33,"pnl":5979},{"symbol":"AKAM","entry_date":"2026-07-10","exit_date":"2026-07-16","ret":8.63,"pnl":2117},{"symbol":"NOC","entry_date":"2026-07-06","exit_date":"2026-07-10","ret":1.25,"pnl":280},{"symbol":"MXL","entry_date":"2026-07-02","exit_date":"2026-07-09","ret":15.41,"pnl":3454},{"symbol":"BE","entry_date":"2026-07-02","exit_date":"2026-07-09","ret":13.61,"pnl":3051},{"symbol":"LUNR","entry_date":"2026-07-01","exit_date":"2026-07-08","ret":22.06,"pnl":4944},{"symbol":"DDOG","entry_date":"2026-06-30","exit_date":"2026-07-07","ret":-4.28,"pnl":-938},{"symbol":"SMCI","entry_date":"2026-06-24","exit_date":"2026-06-30","ret":12.22,"pnl":2539},{"symbol":"WOLF","entry_date":"2026-06-23","exit_date":"2026-06-29","ret":6.57,"pnl":1365},{"symbol":"WOLF","entry_date":"2026-06-22","exit_date":"2026-06-26","ret":23.03,"pnl":4161},{"symbol":"GEV","entry_date":"2026-06-18","exit_date":"2026-06-25","ret":0.41,"pnl":85},{"symbol":"VIAV","entry_date":"2026-06-15","exit_date":"2026-06-22","ret":5.18,"pnl":1130},{"symbol":"TSEM","entry_date":"2026-06-15","exit_date":"2026-06-22","ret":-15.0,"pnl":-3274},{"symbol":"LITE","entry_date":"2026-06-15","exit_date":"2026-06-22","ret":7.36,"pnl":1606},{"symbol":"AMAT","entry_date":"2026-06-11","exit_date":"2026-06-17","ret":-13.58,"pnl":-2965},{"symbol":"KLAC","entry_date":"2026-06-11","exit_date":"2026-06-17","ret":-7.96,"pnl":-1738},{"symbol":"LITE","entry_date":"2026-06-04","exit_date":"2026-06-10","ret":5.1,"pnl":1021},{"symbol":"NOW","entry_date":"2026-06-03","exit_date":"2026-06-09","ret":16.32,"pnl":3265},{"symbol":"VEEV","entry_date":"2026-06-03","exit_date":"2026-06-09","ret":7.51,"pnl":1502},{"symbol":"SOFI","entry_date":"2026-06-02","exit_date":"2026-06-08","ret":8.39,"pnl":1677},{"symbol":"ACN","entry_date":"2026-06-02","exit_date":"2026-06-08","ret":8.43,"pnl":1686}],"by_symbol":[["INTC",-11688],["RBLX",-3456],["AMAT",-2965],["KLAC",-1738],["TSEM",-1463],["MRNA",-1445],["DELL",8071],["WULF",8296],["BE",8509],["COHR",14709],["SNDK",19971],["LITE",21952]],"walk":{"months":["Sep","Oct","Nov","Dec"],"search":[7.8,3.5,2.1,6.7],"total":21.7}};
+const css=n=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const pct=(v,d=1)=>(v>0?'+':'')+v.toFixed(d)+'%',usd=v=>(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+const nice=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});
+const el=id=>document.getElementById(id),charts=[];
+const T1=css('--text-primary'),T2=css('--text-secondary'),G=css('--grid'),BLUE=css('--series-1'),ORANGE=css('--series-2'),GOOD=css('--good'),BAD=css('--bad');
+const ax=o=>Object.assign({axisLine:{lineStyle:{color:G}},axisTick:{show:false},splitLine:{lineStyle:{color:G}},axisLabel:{color:T2}},o);
+const tip=o=>Object.assign({backgroundColor:css('--surface-1'),borderColor:css('--border'),textStyle:{color:T1}},o);
+function mk(id,o){const c=echarts.init(el(id),null,{renderer:'svg'});c.setOption(Object.assign({animation:false,textStyle:{color:T2,fontFamily:'Helvetica, Arial, sans-serif'}},o));charts.push(c)}
+// model comparison: dot and 95% interval
+const names=D.models.map(m=>m.name).reverse(),MR=D.models.slice().reverse();
+const dot=(name,k,color,dy,symbol)=>[{name,type:'custom',itemStyle:{color},data:MR.map((m,i)=>[m[k][0],i,m[k][0]-1.96*m[k][0]/m[k][1],m[k][0]+1.96*m[k][0]/m[k][1]]),encode:{x:[2,3],y:1},
+  renderItem:(p,a)=>{const x=a.coord([a.value(0),a.value(1)]),l=a.coord([a.value(2),a.value(1)]),h=a.coord([a.value(3),a.value(1)]),y=x[1]+dy;
+    return{type:'group',children:[{type:'line',shape:{x1:l[0],y1:y,x2:h[0],y2:y},style:{stroke:color,lineWidth:2}},
+      symbol==='c'?{type:'circle',shape:{cx:x[0],cy:y,r:6},style:{fill:color}}:{type:'rect',shape:{x:x[0]-5,y:y-5,width:10,height:10},style:{fill:color}},
+      {type:'text',style:{text:a.value(0).toFixed(4),x:Math.max(l[0],h[0])+8,y:y-6,fill:T1,fontSize:12}}]}}}][0];
+mk('models',{grid:{left:150,right:60,top:40,bottom:30},legend:{top:0,right:0,itemGap:24,textStyle:{color:T2}},tooltip:tip({trigger:'item',formatter:p=>MR[p.value[1]].name+'<br>'+p.seriesName+': '+p.value[0].toFixed(4)}),
+  xAxis:ax({type:'value',min:-.02,max:.1,axisLabel:{color:T2,formatter:v=>v.toFixed(2)}}),yAxis:ax({type:'category',data:names,splitLine:{show:false},axisLine:{show:false},axisLabel:{color:T1,fontSize:13}}),
+  series:[dot('Opening move','react',BLUE,-11,'c'),dot('Rest of the day','after',ORANGE,11,'r')]});
+const vbar=(id,labels,vals,f)=>mk(id,{grid:{left:8,right:8,top:24,bottom:28},tooltip:tip({trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:f}),xAxis:ax({type:'category',data:labels,splitLine:{show:false},axisLine:{onZero:false,lineStyle:{color:G}}}),
+  yAxis:{type:'value',show:false,min:v=>v.min<0?v.min*1.25:0,max:v=>v.max*1.2},series:[{type:'bar',barMaxWidth:58,itemStyle:{color:BLUE,borderRadius:4},data:vals.map(v=>({value:v,label:{position:v>=0?'top':'bottom'}})),label:{show:true,color:T1,formatter:p=>f(p.value)},
+  markLine:{silent:true,symbol:'none',label:{show:false},lineStyle:{color:T2,type:'solid',width:1},data:[{yAxis:0}]}}]});
+const Qn=['Lowest','2','3','4','Highest'],E=D.evidence;
+vbar('gap',Qn,E.gap_by_quintile,v=>pct(v,2));vbar('after',Qn,E.after_by_quintile,v=>pct(v,2));
+el('aft').textContent=pct(E.after_spread,2)+', t = '+E.after_spread_t;
+const im=Object.keys(E.ic_monthly);vbar('ic',im.map(m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'})),im.map(m=>E.ic_monthly[m]),v=>(v>0?'+':'')+v.toFixed(3));
+el('icn').textContent='Over all '+E.mornings+' days the average is +'+E.ic.toFixed(3)+' (t = '+E.ic_t+'), and '+E.ic_positive_days+'% of days were positive.';
+const S=D.steps,shade=['#8a97a5','#7fb8f2',BLUE];
+el('stephead').textContent='News and sentiment raise the result from '+pct(S[0].total_pct,0)+' to '+pct(S[2].total_pct,0);
+mk('ladder',{grid:{left:64,right:230,top:16,bottom:28},tooltip:tip({trigger:'axis',valueFormatter:usd}),
+  xAxis:ax({type:'category',boundaryGap:false,data:D.dates,splitLine:{show:false},axisLabel:{color:T2,formatter:v=>v.slice(5),interval:14,hideOverlap:true}}),
+  yAxis:ax({type:'value',scale:true,axisLabel:{color:T2,formatter:v=>'$'+v/1000+'k'}}),
+  series:S.map((s,i)=>({name:s.label,type:'line',showSymbol:false,data:s.equity,lineStyle:{width:2.4,color:shade[i],type:i?'solid':'dashed'},itemStyle:{color:shade[i]},labelLayout:{moveOverlap:'shiftY'},
+    endLabel:{show:true,color:T1,fontSize:12,formatter:()=>s.label+' '+pct(s.total_pct,0)}}))});
+el('stept').innerHTML='<tr><th class="l">Version</th><th>Total return</th><th>Largest drop</th><th>Trades</th><th>Profitable</th><th>Average per trade</th><th>Return, untuned months</th></tr>'+
+  S.map(s=>'<tr><td class="l">'+s.label+'</td><td>'+pct(s.total_pct,0)+'</td><td>'+pct(s.max_dd_pct)+'</td><td>'+s.trades+'</td><td>'+s.win_pct+'%</td><td>'+pct(s.avg_pct)+'</td><td>'+pct(s.untuned_pct,0)+'</td></tr>').join('');
+const win=D.trades.filter(t=>t.ret>0),loss=D.trades.filter(t=>t.ret<=0);
+el('winhead').textContent=win.length+' winning trades, '+loss.length+' losing trades';
+const pts=(name,a,color,symbol)=>({name,type:'scatter',symbol,symbolSize:11,data:a.map(t=>({value:[t.entry_date,t.ret],t})),itemStyle:{color,borderColor:css('--surface-1'),borderWidth:1.5},
+  label:{show:true,position:'top',color:T2,fontSize:10,formatter:p=>p.data.t.ret>=14||p.data.t.ret<=-5?p.data.t.symbol:''},labelLayout:{hideOverlap:true}});
+mk('dots',{grid:{left:54,right:20,top:40,bottom:28},legend:{top:0,right:0,textStyle:{color:T2}},tooltip:tip({trigger:'item',formatter:p=>{const t=p.data.t;return '<b>'+t.symbol+'</b> '+pct(t.ret)+'<br>'+nice(t.entry_date)+' to '+nice(t.exit_date)+'<br>'+usd(t.pnl)}}),
+  xAxis:ax({type:'time',min:D.dates[0],splitLine:{show:false},axisLabel:{color:T2,formatter:'{MMM}'}}),yAxis:ax({type:'value',axisLabel:{color:T2,formatter:'{value}%'}}),series:[pts('Win',win,GOOD,'circle'),pts('Loss',loss,BAD,'diamond')]});
+mk('sym',{grid:{left:60,right:70,top:6,bottom:26},tooltip:tip({trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:usd}),xAxis:ax({type:'value',axisLabel:{color:T2,formatter:v=>(v<0?'-$':'$')+Math.abs(v)/1000+'k'}}),
+  yAxis:ax({type:'category',data:D.by_symbol.map(x=>x[0]),splitLine:{show:false},axisLine:{show:false},axisLabel:{color:T1}}),series:[{type:'bar',barMaxWidth:18,data:D.by_symbol.map(x=>({value:x[1],itemStyle:{color:x[1]>=0?GOOD:BAD,borderRadius:3},label:{position:x[1]>=0?'right':'left'}})),label:{show:true,color:T2,fontSize:11,formatter:p=>usd(p.value)}}]});
+el('walk').textContent=pct(D.walk.total);
+addEventListener('resize',()=>charts.forEach(c=>c.resize()));
+</script>
+</body>
+</html>

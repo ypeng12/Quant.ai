@@ -16,12 +16,16 @@ bars = pd.read_parquet(Path.home() / "QuantLocal/long_daily/daily.parquet", colu
 bars["date"] = pd.to_datetime(bars.date).dt.strftime("%Y-%m-%d")
 trades = data["best"]["trades"]
 by = {s: g.sort_values("date").reset_index(drop=True) for s, g in bars[bars.symbol.isin({t["symbol"] for t in trades})].groupby("symbol")}
+led = pd.read_parquet(Path.home() / "QuantLocal/s610_search/replay_ledger.parquet")
+led = led[led.rule == "S10R"].set_index(["symbol", "entry_date"])        # what the rule saw before the open
 out = []
 for t in trades:
     g = by[t["symbol"]]
     i, j = g.index[g.date == t["entry_date"]][0], g.index[g.date == t["exit_date"]][0]
     w = g.iloc[max(0, i - 40):j + 6]
-    out.append({**t, "bars": [[r.date, *(round(float(v), 2) for v in (r.open, r.high, r.low, r.close))] for r in w.itertuples()]})
+    r = led.loc[(t["symbol"], t["entry_date"])]
+    why = {"run3": round(float(r.run3_rel) * 100, 1), "rank": round(float(r.hype_rank) * 100), "below_high": round(-float(r.dist_hi60) * 100, 1)}
+    out.append({**t, "why": why, "bars": [[r.date, *(round(float(v), 2) for v in (r.open, r.high, r.low, r.close))] for r in w.itertuples()]})
 p = CH / "strategy_trades.json"
 p.write_text(json.dumps({"from": data["dates"][0], "to": data["dates"][-1], "trades": out}, separators=(",", ":")))
 print(p, f"{p.stat().st_size / 1e3:.0f} kB", len(out))

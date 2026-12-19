@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Sentiment · Quant.ai</title>
+<script src="echarts.min.js"></script>
+<!--STYLE-->
+<style>
+h2.sec{font-size:22px;margin:34px 0 4px}h2.sec i{font-style:normal;color:var(--series-1);margin-right:10px}
+p.secnote{color:var(--text-secondary);margin:0 0 14px;max-width:840px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.flow .card{margin:0;position:relative}.flow b{display:block;font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.flow p{margin:4px 0 6px;color:var(--text-secondary);font-size:14px}
+.clock{display:grid;grid-template-columns:1fr 2.4fr 1.6fr 2fr;gap:4px;margin:12px 0 6px;font-size:13px}
+.clock div{padding:12px 10px;background:#15202f;border-radius:6px;color:var(--text-secondary)}.clock div b{display:block;color:var(--text-primary);font-size:14px}
+.clock .on{background:#1d4f86;color:#dbe9f8}
+.eq{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:17px;margin:12px 0 10px}.eq span{background:#15202f;border-radius:8px;padding:10px 14px}.eq small{display:block;color:var(--text-secondary);font-size:12px}.eq .r{background:#1d4f86}
+table.t td{vertical-align:top;text-align:left;font-size:14px;padding:10px 8px}table.t th{text-align:left}
+.find{font-size:17px;font-weight:600;margin:0 0 2px}
+@media(max-width:760px){.flow,.clock{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1>Financial Sentiment</h1>
+  <div class="hero">
+    <p class="eyebrow">Research question</p>
+    <p class="lead">Can stock prices teach a model to read the news?</p>
+    <p class="sub">Yes. A model trained only on price reactions reads news about as well as models trained on human labels. The news of one morning is priced in by the open,
+      but excitement that builds up for two weeks tends to reverse. That pattern became our trading signal.</p>
+  </div>
+
+  <h2 class="sec"><i>1</i>How we get the data</h2>
+  <p class="secnote">We collect US company news and match every story with the price of the stock it is about.</p>
+  <div class="flow">
+    <div class="card"><b>220,169</b><p>News articles from the Alpaca news service, April 29 to December 4, 2026</p></div>
+    <div class="card"><b>66,361</b><p>Stock mornings with news, after removing small stocks and stories about more than two companies</p></div>
+    <div class="card"><b>2,613</b><p>Companies, each with a price of at least $5 and $20 million in daily trading</p></div>
+    <div class="card"><b>42,988</b><p>Stock mornings kept for testing, July 1 to December 4. Every day was scored by a model that had only seen earlier days</p></div>
+  </div>
+  <div class="card"><h2>Only news that was public before the open</h2>
+    <div class="clock">
+      <div><b>16:00</b>Market closes</div><div class="on"><b>16:00 to 09:25</b>We collect the overnight news</div>
+      <div><b>09:30</b>Market opens. The first price reacts</div><div><b>After 09:30</b>What we can still trade</div></div>
+    <p class="note">The cutoff at 09:25 Eastern Time keeps future information out of the model.</p></div>
+
+  <h2 class="sec"><i>2</i>How we label it</h2>
+  <p class="secnote">Usually, people read each story and mark it positive or negative. We let the market do it: the label is how much the stock moved at the open, compared with the whole market.</p>
+  <div class="card"><h2>One label, step by step</h2>
+    <div class="eq"><span>+5.0%<small>Stock, close to open</small></span>minus<span>+1.0%<small>SPY, close to open</small></span>equals<span class="r">+4.0%<small>Label: good news</small></span></div>
+    <p class="note">Example numbers. "Record profit" sounds positive, but if investors expected more, the stock falls and the label is negative. Prices capture what the news meant, not how it sounded.</p></div>
+
+  <h2 class="sec"><i>3</i>How the model learns</h2>
+  <div class="flow">
+    <div class="card"><h3 style="margin-top:0">Read</h3><p>Join up to six stories about one stock: headline and summary.</p></div>
+    <div class="card"><h3 style="margin-top:0">Translate</h3><p>A small language model, MiniLM, turns the text into 384 numbers that capture its meaning.</p></div>
+    <div class="card"><h3 style="margin-top:0">Learn</h3><p>A ridge regression learns which meanings came before a rise and which came before a fall.</p></div>
+    <div class="card"><h3 style="margin-top:0">Test forward</h3><p>Retrain on past data only, score the next period, and repeat through the year.</p></div>
+  </div>
+
+  <h2 class="sec"><i>4</i>What we tried</h2>
+  <p class="secnote">We compared several ways to measure sentiment, then several ways to use it. All of them use the 2026 news except BERT, which we fine-tuned on an earlier 2023 sample.</p>
+  <div class="card"><div class="scroll" style="max-height:none"><table class="t">
+    <tr><th>Approach</th><th>Idea</th><th>What we learned</th></tr>
+    <tr><td><b>Word list</b><br>Loughran-McDonald</td><td>Count positive and negative finance words</td><td>Simple and useful, but 61% of news contains none of its words</td></tr>
+    <tr><td><b>FinBERT</b></td><td>A language model trained on sentences labeled by people</td><td>Strong. It reads the opening move on 85% of days</td></tr>
+    <tr><td><b>Fine-tuned BERT</b></td><td>Train a large model directly on 10-day returns</td><td>272 examples were too few. It helped for one company out of three</td></tr>
+    <tr><td><b>Price-label model</b></td><td>Learn from the opening move of thousands of stocks</td><td>The highest score, with no human labels. This is the model we use</td></tr>
+    <tr><td><b>Trade every signal at once</b></td><td>Buy good news and sell bad news at the open</td><td>No reliable profit: the open already includes the news. Our early intraday systems also lost money</td></tr>
+    <tr><td><b>Accumulate, then fade</b></td><td>Add up two weeks of scores and trade against the hype</td><td>It works in simulation. This is our signal</td></tr>
+  </table></div></div>
+  <div class="card"><h2>Which model reads the news best?</h2>
+    <p class="note">Average daily rank correlation between the score and the stock's move. Zero means no skill. The lines show 95% intervals. The lead over FinBERT is not statistically significant.</p>
+    <div id="models" class="chart" role="img" aria-label="Rank correlation of three models before and after the open"></div></div>
+
+  <h2 class="sec"><i>5</i>What we found</h2>
+  <div class="row">
+    <div class="card"><p class="find">Good news lifts the open</p><p class="note">Average opening move compared with SPY. Stocks sorted by that morning's score.</p><div id="gap" class="chart s"></div></div>
+    <div class="card"><p class="find">Two weeks of hype then fades</p><p class="note">Average return over the next five sessions compared with SPY. Large stocks sorted by accumulated score. Highest minus lowest: <span id="aft"></span>.</p><div id="after" class="chart s"></div></div>
+  </div>
+  <div class="card"><p class="find">The model worked in every month</p><p class="note">Average daily rank correlation with the opening move, June 1 to December 17, 2026. Here the model was refit every morning. <span id="icn"></span></p><div id="ic" class="chart s"></div></div>
+
+  <h2 class="sec"><i>6</i>How sentiment becomes a signal</h2>
+  <p class="secnote">The strategy looks for stocks that jumped at least 10% more than SPY in three days but are still well below their recent high, then sells them short for five sessions.
+    We add one sentiment condition at a time. Capital, trade size, costs and dates stay the same.</p>
+  <div class="card"><h2 id="stephead"></h2><p class="note">Simulated capital from $100,000, June 1 to December 17, 2026.</p>
+    <div id="ladder" class="chart" role="img" aria-label="Simulated capital for three versions of the strategy"></div>
+    <div class="scroll"><table id="stept"></table></div>
+    <p class="note" style="margin-top:12px">The last column covers June and October to December, the months not used to tune the sentiment conditions.</p></div>
+
+  <h2 class="sec"><i>7</i>Wins and losses</h2>
+  <div class="card"><h2 id="winhead"></h2><p class="note">One point per simulated trade, on its entry date. Above zero made money. Point to one to see the stock, or open Trade Replay for the chart and the reasons.</p>
+    <div id="dots" class="chart" role="img" aria-label="Return of every trade by entry date"></div></div>
+  <div class="card"><h2>Stocks that helped and hurt most</h2><p class="note">Simulated profit or loss from $100,000 on June 1, in dollars.</p><div id="sym" class="chart"></div></div>
+
+  <h2 class="sec"><i>8</i>How far to trust it</h2>
+  <div class="card"><ul>
+    <li><b>The stricter test is smaller.</b> Repeating the whole rule search each month on past data only gained <span id="walk"></span> from September to December. All four months were positive.</li>
+    <li><b>The price jump matters most.</b> Sentiment decides which jumps are worth trading.</li>
+    <li><b>These are simulations</b> over half a year, without borrow fees. The Paper account starts trading the strategy on December 21, 2026.</li>
+  </ul>
+  <p class="note">Full method: <a style="color:var(--series-1)" target="_blank" rel="noopener" href="https://github.com/gpsaggese/gpsaggese.github.io/pull/1180">paper, blog post and notebooks</a>.</p></div>
+</div></div>
+<script>
+const D=/*__DATA__*/null;
+const css=n=>getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const pct=(v,d=1)=>(v>0?'+':'')+v.toFixed(d)+'%',usd=v=>(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+const nice=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});
+const el=id=>document.getElementById(id),charts=[];
+const T1=css('--text-primary'),T2=css('--text-secondary'),G=css('--grid'),BLUE=css('--series-1'),ORANGE=css('--series-2'),GOOD=css('--good'),BAD=css('--bad');
+const ax=o=>Object.assign({axisLine:{lineStyle:{color:G}},axisTick:{show:false},splitLine:{lineStyle:{color:G}},axisLabel:{color:T2}},o);
+const tip=o=>Object.assign({backgroundColor:css('--surface-1'),borderColor:css('--border'),textStyle:{color:T1}},o);
+function mk(id,o){const c=echarts.init(el(id),null,{renderer:'svg'});c.setOption(Object.assign({animation:false,textStyle:{color:T2,fontFamily:'Helvetica, Arial, sans-serif'}},o));charts.push(c)}
+// model comparison: dot and 95% interval
+const names=D.models.map(m=>m.name).reverse(),MR=D.models.slice().reverse();
+const dot=(name,k,color,dy,symbol)=>[{name,type:'custom',itemStyle:{color},data:MR.map((m,i)=>[m[k][0],i,m[k][0]-1.96*m[k][0]/m[k][1],m[k][0]+1.96*m[k][0]/m[k][1]]),encode:{x:[2,3],y:1},
+  renderItem:(p,a)=>{const x=a.coord([a.value(0),a.value(1)]),l=a.coord([a.value(2),a.value(1)]),h=a.coord([a.value(3),a.value(1)]),y=x[1]+dy;
+    return{type:'group',children:[{type:'line',shape:{x1:l[0],y1:y,x2:h[0],y2:y},style:{stroke:color,lineWidth:2}},
+      symbol==='c'?{type:'circle',shape:{cx:x[0],cy:y,r:6},style:{fill:color}}:{type:'rect',shape:{x:x[0]-5,y:y-5,width:10,height:10},style:{fill:color}},
+      {type:'text',style:{text:a.value(0).toFixed(4),x:Math.max(l[0],h[0])+8,y:y-6,fill:T1,fontSize:12}}]}}}][0];
+mk('models',{grid:{left:150,right:60,top:40,bottom:30},legend:{top:0,right:0,itemGap:24,textStyle:{color:T2}},tooltip:tip({trigger:'item',formatter:p=>MR[p.value[1]].name+'<br>'+p.seriesName+': '+p.value[0].toFixed(4)}),
+  xAxis:ax({type:'value',min:-.02,max:.1,axisLabel:{color:T2,formatter:v=>v.toFixed(2)}}),yAxis:ax({type:'category',data:names,splitLine:{show:false},axisLine:{show:false},axisLabel:{color:T1,fontSize:13}}),
+  series:[dot('Opening move','react',BLUE,-11,'c'),dot('Rest of the day','after',ORANGE,11,'r')]});
+const vbar=(id,labels,vals,f)=>mk(id,{grid:{left:8,right:8,top:24,bottom:28},tooltip:tip({trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:f}),xAxis:ax({type:'category',data:labels,splitLine:{show:false},axisLine:{onZero:false,lineStyle:{color:G}}}),
+  yAxis:{type:'value',show:false,min:v=>v.min<0?v.min*1.25:0,max:v=>v.max*1.2},series:[{type:'bar',barMaxWidth:58,itemStyle:{color:BLUE,borderRadius:4},data:vals.map(v=>({value:v,label:{position:v>=0?'top':'bottom'}})),label:{show:true,color:T1,formatter:p=>f(p.value)},
+  markLine:{silent:true,symbol:'none',label:{show:false},lineStyle:{color:T2,type:'solid',width:1},data:[{yAxis:0}]}}]});
+const Qn=['Lowest','2','3','4','Highest'],E=D.evidence;
+vbar('gap',Qn,E.gap_by_quintile,v=>pct(v,2));vbar('after',Qn,E.after_by_quintile,v=>pct(v,2));
+el('aft').textContent=pct(E.after_spread,2)+', t = '+E.after_spread_t;
+const im=Object.keys(E.ic_monthly);vbar('ic',im.map(m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'})),im.map(m=>E.ic_monthly[m]),v=>(v>0?'+':'')+v.toFixed(3));
+el('icn').textContent='Over all '+E.mornings+' days the average is +'+E.ic.toFixed(3)+' (t = '+E.ic_t+'), and '+E.ic_positive_days+'% of days were positive.';
+const S=D.steps,shade=['#8a97a5','#7fb8f2',BLUE];
+el('stephead').textContent='News and sentiment raise the result from '+pct(S[0].total_pct,0)+' to '+pct(S[2].total_pct,0);
+mk('ladder',{grid:{left:64,right:230,top:16,bottom:28},tooltip:tip({trigger:'axis',valueFormatter:usd}),
+  xAxis:ax({type:'category',boundaryGap:false,data:D.dates,splitLine:{show:false},axisLabel:{color:T2,formatter:v=>v.slice(5),interval:14,hideOverlap:true}}),
+  yAxis:ax({type:'value',scale:true,axisLabel:{color:T2,formatter:v=>'$'+v/1000+'k'}}),
+  series:S.map((s,i)=>({name:s.label,type:'line',showSymbol:false,data:s.equity,lineStyle:{width:2.4,color:shade[i],type:i?'solid':'dashed'},itemStyle:{color:shade[i]},labelLayout:{moveOverlap:'shiftY'},
+    endLabel:{show:true,color:T1,fontSize:12,formatter:()=>s.label+' '+pct(s.total_pct,0)}}))});
+el('stept').innerHTML='<tr><th class="l">Version</th><th>Total return</th><th>Largest drop</th><th>Trades</th><th>Profitable</th><th>Average per trade</th><th>Return, untuned months</th></tr>'+
+  S.map(s=>'<tr><td class="l">'+s.label+'</td><td>'+pct(s.total_pct,0)+'</td><td>'+pct(s.max_dd_pct)+'</td><td>'+s.trades+'</td><td>'+s.win_pct+'%</td><td>'+pct(s.avg_pct)+'</td><td>'+pct(s.untuned_pct,0)+'</td></tr>').join('');
+const win=D.trades.filter(t=>t.ret>0),loss=D.trades.filter(t=>t.ret<=0);
+el('winhead').textContent=win.length+' winning trades, '+loss.length+' losing trades';
+const pts=(name,a,color,symbol)=>({name,type:'scatter',symbol,symbolSize:11,data:a.map(t=>({value:[t.entry_date,t.ret],t})),itemStyle:{color,borderColor:css('--surface-1'),borderWidth:1.5},
+  label:{show:true,position:'top',color:T2,fontSize:10,formatter:p=>p.data.t.ret>=14||p.data.t.ret<=-5?p.data.t.symbol:''},labelLayout:{hideOverlap:true}});
+mk('dots',{grid:{left:54,right:20,top:40,bottom:28},legend:{top:0,right:0,textStyle:{color:T2}},tooltip:tip({trigger:'item',formatter:p=>{const t=p.data.t;return '<b>'+t.symbol+'</b> '+pct(t.ret)+'<br>'+nice(t.entry_date)+' to '+nice(t.exit_date)+'<br>'+usd(t.pnl)}}),
+  xAxis:ax({type:'time',min:D.dates[0],splitLine:{show:false},axisLabel:{color:T2,formatter:'{MMM}'}}),yAxis:ax({type:'value',axisLabel:{color:T2,formatter:'{value}%'}}),series:[pts('Win',win,GOOD,'circle'),pts('Loss',loss,BAD,'diamond')]});
+mk('sym',{grid:{left:60,right:70,top:6,bottom:26},tooltip:tip({trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:usd}),xAxis:ax({type:'value',axisLabel:{color:T2,formatter:v=>(v<0?'-$':'$')+Math.abs(v)/1000+'k'}}),
+  yAxis:ax({type:'category',data:D.by_symbol.map(x=>x[0]),splitLine:{show:false},axisLine:{show:false},axisLabel:{color:T1}}),series:[{type:'bar',barMaxWidth:18,data:D.by_symbol.map(x=>({value:x[1],itemStyle:{color:x[1]>=0?GOOD:BAD,borderRadius:3},label:{position:x[1]>=0?'right':'left'}})),label:{show:true,color:T2,fontSize:11,formatter:p=>usd(p.value)}}]});
+el('walk').textContent=pct(D.walk.total);
+addEventListener('resize',()=>charts.forEach(c=>c.resize()));
+</script>
+</body>
+</html>

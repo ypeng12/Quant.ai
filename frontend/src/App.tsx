@@ -778,10 +778,6 @@ function App() {
             <ExperimentCompare />
           )}
 
-          {/* Company news and sentiment research */}
-          {activeTab === 'financial_sentiment' && (
-            <FinancialSentimentResearchPanel symbol={activeTicker} />
-          )}
 
 
           {/* Trade Comparison & Retrospective Dashboard Tab */}
@@ -801,13 +797,19 @@ function App() {
           )}
 
           {/* News Reversal Strategy: historical replay, capital simulation and recent signals */}
-          {activeTab === 'strategy' && (
+          {(activeTab === 'strategy' || activeTab === 'financial_sentiment') && (
             <iframe
-              src="/charts/news_reversal_strategy.html"
-              title="News Reversal Strategy"
+              key={activeTab}
+              src={activeTab === 'strategy' ? '/charts/news_reversal_strategy.html' : '/charts/financial_sentiment.html'}
+              title={activeTab === 'strategy' ? 'News Reversal Strategy' : 'Financial Sentiment'}
               onLoad={fitFrameToContent}
               style={{ width: '100%', minHeight: 'calc(100vh - 120px)', border: 'none', borderRadius: '8px', display: 'block' }}
             />
+          )}
+
+          {/* Archive of earlier sentiment experiments */}
+          {activeTab === 'financial_sentiment' && (
+            <FinancialSentimentResearchPanel symbol={activeTicker} />
           )}
 
           {/* Saggese Microstructure Wave Dashboard Tab */}

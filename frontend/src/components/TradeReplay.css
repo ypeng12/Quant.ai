@@ -19,10 +19,17 @@
 .str-note, .str-message { color: #9db0c1; font-size: 0.8rem; margin: 12px 0 0; }
 .str-side { display: flex; flex-direction: column; gap: 12px; }
 .str-filter button { flex: 1; padding: 6px 4px; font-size: 0.78rem; white-space: nowrap; }
-.str-list { overflow-y: auto; max-height: 590px; }
+.str-list { overflow-y: auto; max-height: 790px; }
 .str-list button { display: grid; grid-template-columns: 1fr 1fr auto; width: 100%; align-items: center; text-align: left; font: inherit; font-size: 0.86rem; color: #efefef; background: none; border: 0; border-bottom: 1px solid #1d2a3a; padding: 9px 8px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .str-list button:hover { background: #15202f; }
 .str-list button[aria-current=true] { background: #1a3350; }
 .str-list span { color: #9db0c1; }
 .str-list b { font-weight: 600; }
 @media (max-width: 900px) { .str { grid-template-columns: minmax(0, 1fr); } .str-list { max-height: 260px; } }
+.str-why { border-top: 1px solid #2a3a4d; margin-top: 16px; padding-top: 16px; }
+.str-why h3 { margin: 0 0 12px; font-size: 1rem; }
+.str-why ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.str-why li { background: #15202f; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.str-why li span, .str-why li small { color: #9db0c1; font-size: 0.8rem; }
+.str-why li b { font-size: 0.92rem; font-weight: 600; }
+.str-why p { color: #efefef; font-size: 0.92rem; margin: 14px 0 0; }
