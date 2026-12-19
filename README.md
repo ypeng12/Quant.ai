@@ -48,6 +48,9 @@ How well does it hold up?
   Only 6 of 1,000 such runs reached +206%; the middle one gained 128%.
 - **Why only short:** The mirror image, buying stocks that fell 10% with low sentiment, gained 8% with a largest drop of
   24%, and 45% of its trades were profitable.
+- **Market direction:** Signals averaged 8.3% when SPY fell during the trade and 3.5% when it rose. The news archive
+  starts in April 2026, so the full rule is untested in a long bull market. The price conditions alone, tested back to
+  2017, lost money in strong years such as 2019 and 2023.
 - **Costs:** With a cost of 1% per trade, the simulation still gains 168%.
 
 These are simulations. They assume that every stock can be borrowed, and the main result leaves out borrow fees. The
@@ -106,6 +109,7 @@ together use at most 100%.
 | Position size, entries and exits | [`s610_strategy.py`](backend/app/broker/s610_strategy.py) |
 | Day-by-day simulation, using the live rules | [`replay_shadow.py`](research/s610_search_20261218/replay_shadow.py) |
 | Random-stock, cost and market tests | [`robustness.py`](research/s610_search_20261218/robustness.py) |
+| The price conditions alone, 2017 to 2026 | [`long_history.py`](research/s610_search_20261218/long_history.py) |
 | The same rule in reverse, buying instead of selling | [`long_side.py`](research/s610_search_20261218/long_side.py) |
 | Website | [`frontend/src/components`](frontend/src/components) |
 
