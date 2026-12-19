@@ -310,12 +310,8 @@ class LiveTradingRunner:
     def _s610_targets(self, now, close, account, positions, prices, equity):
         """Targets for the 610 news-hype fade, rule S10R (see s610_strategy.py)."""
         from types import SimpleNamespace
-        from app.broker.s610_strategy import S610Strategy
         from app.broker.decision_journal import pseudonym
-        strategy = getattr(self, "_s610_strategy", None)
-        if strategy is None:
-            key, secret, _ = self._get_alpaca_credentials()
-            strategy = self._s610_strategy = S610Strategy(key or self.adapter.api_key, secret or self.adapter.api_secret)
+        strategy = self._s610_strategy_obj()
         held_shares = {p["ticker"]: int(p["shares"]) for p in positions if int(p["shares"]) != 0}
         held_w = {p["ticker"]: p["shares"] * p["current_price"] / equity for p in positions if int(p["shares"]) != 0}
         plan = strategy.weights(now, close, held_w, self._s610_entry_dates(now, held_shares))
@@ -367,6 +363,14 @@ class LiveTradingRunner:
         model = SimpleNamespace(spec=SimpleNamespace(gross_limit=strategy.gross_limit,
                                                      symbol_limit=strategy.symbol_limit, cost_bps=strategy.cost_bps))
         return model, cycle_id, bar
+
+    def _s610_strategy_obj(self):
+        strategy = getattr(self, "_s610_strategy", None)
+        if strategy is None:
+            from app.broker.s610_strategy import S610Strategy
+            key, secret, _ = self._get_alpaca_credentials()
+            strategy = self._s610_strategy = S610Strategy(key or self.adapter.api_key, secret or self.adapter.api_secret)
+        return strategy
 
     def _s610_entry_dates(self, now, held_shares):
         """Entry session (ET date) of each held short = its most recent filled sell order. Cached per position set."""
@@ -592,6 +596,12 @@ class LiveTradingRunner:
                 # Held overnight by design; nothing is traded outside regular hours.
                 self._quant_status = {"state": "holding_overnight", "strategy": self._strategy_name(),
                                       "inventory": positions, "next_open": clock.get("next_open")}
+                if self._strategy_name() == "s610_s10r_v1":
+                    # Build the hype history and today's 09:26 signals before the open, not during it.
+                    try:
+                        self._quant_status["engine"] = self._s610_strategy_obj().prepare(now)
+                    except Exception as exc:
+                        self._quant_status["engine"] = {"state": "error", "error": f"{type(exc).__name__}: {str(exc)[:200]}"}
                 return
             self._run_intraday_cleanup(now, orders, positions)
             return

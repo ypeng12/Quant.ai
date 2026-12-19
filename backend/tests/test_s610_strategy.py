@@ -72,3 +72,19 @@ def test_runner_entry_dates_come_from_latest_filled_sell():
     assert seen[0].symbols == ["A", "B"]
     R._s610_entry_dates(fake, now, {"A": -10, "B": -5, "L": 3})
     assert len(seen) == 1                                # cached while the positions do not change
+
+
+def test_live_engine_waits_for_0926_and_throttles_retries(tmp_path, monkeypatch):
+    from datetime import datetime
+    from app.broker import s610_live
+    from app.research import s610_shadow as sh
+
+    eng = s610_live.S610Live("k", "s", cache_dir=tmp_path)
+    calls = []
+    monkeypatch.setattr(eng, "_sessions", lambda today: calls.append(today) or (_ for _ in ()).throw(RuntimeError("down")))
+    assert eng.signals(datetime(2026, 12, 21, 9, 20, tzinfo=sh.NY)) is None and calls == []   # before the news cut
+    try:
+        eng.signals(datetime(2026, 12, 21, 9, 27, tzinfo=sh.NY))
+    except RuntimeError:
+        pass
+    assert eng.signals(datetime(2026, 12, 21, 9, 27, 5, tzinfo=sh.NY)) is None and len(calls) == 1   # no retry for 60 s

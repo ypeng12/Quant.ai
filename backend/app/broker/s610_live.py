@@ -87,6 +87,7 @@ class S610Live:
         self._lock = threading.Lock()
         self._thread = None
         self._signals: dict[str, list] = {}
+        self._next_try = 0.0
         self.status = {"state": "starting", "history_sessions": 0, "history_needed": history}
 
     # ------------------------------------------------------------ helpers
@@ -183,14 +184,16 @@ class S610Live:
         if f.exists():
             self._signals[day] = json.loads(f.read_text())["signals"]
             return self._signals[day]
-        if (et.hour, et.minute) < DECIDE_AT:
+        if (et.hour, et.minute) < DECIDE_AT or time.time() < self._next_try:
             return None
+        self._next_try = time.time() + 60          # the runner cycles every 2 s; retry at most once a minute
         today = pd.Timestamp(et.date())
         sessions = self._sessions(today)
         if today not in sessions:
             self._signals[day] = []
             return []
         if not self.history_ready(today, sessions):
+            self.status["state"] = "warming"
             self.start_warmup(now)
             return None
         sigs = self.decide(today, sessions)
