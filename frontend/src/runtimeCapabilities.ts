@@ -10,7 +10,7 @@ export interface RuntimeCapabilities {
 
 export const PREVIEW_MESSAGE = 'Research preview: saved reports only. Trading and account connections are unavailable here.';
 export const PUBLIC_READ_ONLY_MESSAGE = 'Public view: sign in as the owner to use trading controls. Account and research views remain available.';
-export const OWNER_MESSAGE = 'Owner controls are unlocked for this browser. Start AI Bot sends an execution request.';
+export const OWNER_MESSAGE = 'Owner controls are unlocked for this browser. Start Trading Bot sends an execution request.';
 export const OWNER_SESSION_CHANGED_EVENT = 'quant-owner-session-changed';
 export const INITIAL_RUNTIME: RuntimeCapabilities = {
   mode: 'loading', trading_available: null, account_available: null,

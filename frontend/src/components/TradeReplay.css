@@ -1,0 +1,28 @@
+.trade-replay header h1 { margin: 0 0 12px; font-size: 1.6rem; letter-spacing: -0.01em; }
+.trade-replay header p { color: #9db0c1; font-size: 0.88rem; margin: 10px 0 16px; }
+.trade-replay-views, .str-filter { display: flex; gap: 8px; flex-wrap: wrap; }
+.trade-replay-views button, .str-filter button, .str-nav button { font: inherit; font-size: 0.85rem; color: #c3d0dc; background: #101826; border: 1px solid #2a3a4d; border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+.trade-replay-views button[aria-pressed=true], .str-filter button[aria-pressed=true] { background: #1d4f86; border-color: #338ced; color: #fff; }
+.str-nav button:disabled { opacity: 0.4; cursor: default; }
+.str { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; }
+.str-main, .str-side { background: #101826; border: 1px solid #2a3a4d; border-radius: 12px; padding: 18px; }
+.str-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.str-head h2 { margin: 0; font-size: 1.5rem; }
+.str-head p { margin: 2px 0 0; color: #9db0c1; font-size: 0.88rem; }
+.str-nav { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: #9db0c1; font-variant-numeric: tabular-nums; }
+.str-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 18px 0; }
+.str-stats dt { color: #9db0c1; font-size: 0.78rem; }
+.str-stats dd { margin: 2px 0 0; font-size: 1.2rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.trade-replay .up { color: #3ccf5a; }
+.trade-replay .down { color: #ff6b6b; }
+.str-chart { width: 100%; height: 430px; }
+.str-note, .str-message { color: #9db0c1; font-size: 0.8rem; margin: 12px 0 0; }
+.str-side { display: flex; flex-direction: column; gap: 12px; }
+.str-filter button { flex: 1; padding: 6px 4px; font-size: 0.78rem; white-space: nowrap; }
+.str-list { overflow-y: auto; max-height: 590px; }
+.str-list button { display: grid; grid-template-columns: 1fr 1fr auto; width: 100%; align-items: center; text-align: left; font: inherit; font-size: 0.86rem; color: #efefef; background: none; border: 0; border-bottom: 1px solid #1d2a3a; padding: 9px 8px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.str-list button:hover { background: #15202f; }
+.str-list button[aria-current=true] { background: #1a3350; }
+.str-list span { color: #9db0c1; }
+.str-list b { font-weight: 600; }
+@media (max-width: 900px) { .str { grid-template-columns: minmax(0, 1fr); } .str-list { max-height: 260px; } }

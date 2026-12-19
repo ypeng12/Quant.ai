@@ -1356,3 +1356,8 @@ select:focus, input[type="text"]:focus {
 .app-container.full-width { grid-template-columns: minmax(0, 1fr); }
 .app-container.full-width > .sidebar { display: none; }
 .app-container.full-width > .main-content { border-right: none; width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }
+
+.stat-card { border-radius: 10px; }
+.stat-card .stat-label, .stat-card .stat-value { display: block; }
+.stat-card .stat-value { margin-top: 4px; font-variant-numeric: tabular-nums; }
+.quiet-button { font: inherit; font-size: 0.8rem; color: #c3d0dc; background: #18181b; border: 1px solid var(--color-border); border-radius: 6px; padding: 5px 12px; cursor: pointer; }

@@ -90,6 +90,8 @@ const isMatchedClose = (trade: TradeRecord) => trade.matched_closing_qty !== und
 const hasKnownClosePnl = (trade: TradeRecord) => isMatchedClose(trade)
   && trade.pnl_complete !== false && Number.isFinite(trade.pnl);
 
+const signedUsd = (value: number) => `${value < 0 ? '-' : '+'}$${Math.abs(Number(value) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
 export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRuntimeChange }: BrokerPanelProps) {
   const [ownerSecret, setOwnerSecret] = useState('');
   const [ownerBusy, setOwnerBusy] = useState(false);
@@ -338,7 +340,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
   const handleForceLiquidate = async () => {
     const notice = runtimeActionNotice(runtime);
     if (notice) { window.alert(notice); return; }
-    if (!window.confirm('🚨 This will immediately close ALL open positions at market price! Continue?')) return;
+    if (!window.confirm('This will immediately close ALL open positions at market price! Continue?')) return;
     setActionLoading('liquidate');
     try {
       const res = await requestRuntimeAction(runtime, `${API_BASE}/api/broker/close_positions`, { method: 'POST' });
@@ -366,7 +368,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
       });
       const json = await res.json();
       if (res.ok && json.success) {
-        alert(`🌙 [Extended-Hours Order] Order submitted! ${extSymbol} ${extSide.toUpperCase()} ${extQty} shares @ $${extPrice}`);
+        alert(`[Extended-Hours Order] Order submitted! ${extSymbol} ${extSide.toUpperCase()} ${extQty} shares @ $${extPrice}`);
         setShowExtModal(false);
       } else {
         alert(serviceIssue('Extended-hours order', res.status, json));
@@ -380,7 +382,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
   const handleArchiveHistory = async () => {
     const notice = runtimeActionNotice(runtime);
     if (notice) { window.alert(notice); return; }
-    if (!window.confirm('📦 Upload past trade history archive to Hugging Face Dataset (Ypeng12/quant-ai-trade-history) and prune local storage?')) return;
+    if (!window.confirm('Upload past trade history archive to Hugging Face Dataset (Ypeng12/quant-ai-trade-history) and prune local storage?')) return;
     setActionLoading('archive_history');
     try {
       const res = await requestRuntimeAction(runtime, `${API_BASE}/api/live/archive_history`, { method: 'POST' });
@@ -502,21 +504,21 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
           {!isBotRunning ? (
             <button onClick={handleStartBot} disabled={actionLoading !== null} style={{ background: 'var(--color-green)', color: '#000', fontWeight: 900, fontSize: '1.05rem', padding: '12px 28px', borderRadius: '8px', border: 'none', cursor: 'pointer', boxShadow: '0 4px 20px rgba(0,200,5,0.3)' }}>
-              {actionLoading === 'start' ? '⏳ Starting...' : '▶️ Start AI Bot'}
+              {actionLoading === 'start' ? 'Starting...' : 'Start Trading Bot'}
             </button>
           ) : (
             <button onClick={handleStopBot} disabled={actionLoading !== null} style={{ background: '#3a3a3c', color: '#fff', fontWeight: 800, fontSize: '1rem', padding: '12px 24px', borderRadius: '8px', border: '1px solid #48484a', cursor: 'pointer' }}>
-              {actionLoading === 'stop' ? '⏳ Stopping...' : '⏸️ Pause AI Bot'}
+              {actionLoading === 'stop' ? 'Stopping...' : 'Pause Trading Bot'}
             </button>
           )}
-          <button onClick={() => { const notice = runtimeActionNotice(runtime); if (notice) window.alert(notice); else setShowExtModal(true); }} disabled={actionLoading !== null} style={{ background: 'linear-gradient(135deg, #2e1065 0%, #3b0764 100%)', color: '#c084fc', fontWeight: 800, fontSize: '0.95rem', padding: '12px 20px', borderRadius: '8px', border: '1px solid rgba(192,132,252,0.4)', cursor: 'pointer', boxShadow: '0 4px 15px rgba(147,51,234,0.25)' }}>
-            🌙 Extended-Hours Limit Order
+          <button onClick={() => { const notice = runtimeActionNotice(runtime); if (notice) window.alert(notice); else setShowExtModal(true); }} disabled={actionLoading !== null} style={{ background: '#18181b', color: '#e5e5e7', fontWeight: 700, fontSize: '0.95rem', padding: '12px 20px', borderRadius: '8px', border: '1px solid #48484a', cursor: 'pointer' }}>
+            Extended-Hours Limit Order
           </button>
         </div>
       </div>
 
-      {/* AI Scanner Watchlist Synchronization Bar */}
-      <div style={{
+      {/* Per-stock forecasts, shown only when the running strategy provides them */}
+      {Object.values(opportunities).some(op => Number.isFinite(op?.expected_return_bps)) && <div style={{
         marginBottom: '1.2rem',
         padding: '10px 16px',
         background: 'rgba(255,255,255,0.03)',
@@ -530,7 +532,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
         fontSize: '0.82rem'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ color: 'var(--color-green)', fontWeight: 700 }}>🎯 AI Live Watchlist:</span>
+          <span style={{ color: 'var(--color-green)', fontWeight: 700 }}>Model forecasts:</span>
           {(watchlist.length ? watchlist : activeTickers).map((t) => {
             const op = opportunities[t];
             const hasForecast = Number.isFinite(op?.expected_return_bps) && Number.isFinite(op?.target_weight);
@@ -559,7 +561,31 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
             );
           })}
         </div>
-      </div>
+      </div>}
+
+      {/* Account Overview */}
+      <section aria-label="Account funds" style={{ marginBottom: '1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+          <strong>Account funds · {account ? (account.is_paper === true ? 'Alpaca Paper account' : account.is_paper === false ? 'Alpaca live account' : 'Alpaca account') : runtime.mode === 'research_preview' ? 'Not connected in research preview' : 'Unavailable'}</strong>
+          <button className="quiet-button" onClick={fetchBrokerData}>Refresh</button>
+        </div>
+        {accountError && <p role="status" style={{ color: '#fbbf24', fontSize: '0.8rem' }}>{accountError}</p>}
+        {account && accountError && <p style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Displayed balances are from the last successful account read.</p>}
+        <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
+          {[
+            { label: 'Net equity', value: account?.equity, color: undefined },
+            { label: 'Cash', value: account?.cash, color: undefined },
+            { label: 'Net position value', value: account ? account.equity - account.cash : undefined, color: undefined },
+            { label: 'Buying power', value: account?.buying_power, color: '#e5e5e7' },
+          ].map(({ label, value, color }) => (
+            <div key={label} className="stat-card" style={{ background: '#09090b', border: '1px solid var(--color-border)', padding: '1.25rem' }}>
+              <span className="stat-label">{label}</span>
+              <span className="stat-value" style={{ fontSize: '1.5rem', fontWeight: 900, color }}>{typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '—'}</span>
+            </div>
+          ))}
+        </div>
+        {account?.observed_at && <p style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Updated: {new Date(account.observed_at).toLocaleString()}</p>}
+      </section>
 
       {/* Today PnL Summary */}
       {(() => {
@@ -627,7 +653,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
           <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(5, 1fr)', gap: '1rem', marginBottom: '1.5rem' }}>
             {/* 1. Today Net PnL */}
             <div className="stat-card" style={{ background: '#09090b', border: `1px solid ${netPnlVal == null ? 'var(--color-border)' : netPnlVal >= 0 ? 'rgba(0,200,5,0.3)' : 'rgba(255,59,48,0.3)'}`, padding: '1.25rem' }}>
-              <span className="stat-label">Matched PnL + Floating</span>
+              <span className="stat-label">Realized + open PnL</span>
               <span className="stat-value" style={{ fontSize: '1.4rem', fontWeight: 900, color: netPnlVal == null ? '#888' : netPnlVal >= 0 ? 'var(--color-green)' : 'var(--color-red)' }}>
                 {formatMoney(netPnlVal)}
               </span>
@@ -696,43 +722,19 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
         );
       })()}
 
-      {/* Account Overview */}
-      <section aria-label="账户资金 / Account Funds" style={{ marginBottom: '1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-          <strong>账户资金 / Account Funds · {account ? (account.is_paper === true ? 'Alpaca Paper 模拟账户 / Paper Account' : account.is_paper === false ? 'Alpaca 实盘账户 / Live Account' : 'Alpaca 账户 / Account') : runtime.mode === 'research_preview' ? 'Not connected in research preview' : 'Unavailable'}</strong>
-          <button onClick={fetchBrokerData}>刷新资金 / Refresh Funds</button>
-        </div>
-        {accountError && <p role="status" style={{ color: '#fbbf24', fontSize: '0.8rem' }}>{accountError}</p>}
-        {account && accountError && <p style={{ color: '#94a3b8', fontSize: '0.75rem' }}>Displayed balances are from the last successful account read.</p>}
-        <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem' }}>
-          {[
-            { label: '当前总资金 / Net Equity', value: account?.equity, color: undefined },
-            { label: '可用现金 / Cash', value: account?.cash, color: 'var(--color-green)' },
-            { label: '净持仓价值 / Net Position Value', value: account ? account.equity - account.cash : undefined, color: undefined },
-            { label: '购买力 / Buying Power', value: account?.buying_power, color: '#e5e5e7' },
-          ].map(({ label, value, color }) => (
-            <div key={label} className="stat-card" style={{ background: '#09090b', border: '1px solid var(--color-border)', padding: '1.25rem' }}>
-              <span className="stat-label">{label}</span>
-              <span className="stat-value" style={{ fontSize: '1.5rem', fontWeight: 900, color }}>{typeof value === 'number' && Number.isFinite(value) ? value.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : '—'}</span>
-            </div>
-          ))}
-        </div>
-        {account?.observed_at && <p style={{ color: '#94a3b8', fontSize: '0.75rem' }}>账户读取时间 / Retrieved at: {new Date(account.observed_at).toLocaleString()}</p>}
-      </section>
-
       {/* Positions + Trading Feed Panel */}
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)', gap: '1.5rem' }}>
         {/* Positions Table */}
         <div className="card" style={{ padding: '1.25rem', minWidth: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#fff' }}>📋 Live Positions</h3>
+            <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#fff' }}>Open Positions</h3>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               {positions.length > 0 && (
                 <button
                   onClick={async () => {
                     const notice = runtimeActionNotice(runtime);
                     if (notice) { window.alert(notice); return; }
-                    if (window.confirm("⚠️ Force liquidate all open positions?")) {
+                    if (window.confirm("Force liquidate all open positions?")) {
                       try {
                         const res = await requestRuntimeAction(runtime, `${API_BASE}/api/broker/close_all`, { method: 'POST' });
                         const d = await res.json();
@@ -752,10 +754,10 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                     cursor: 'pointer'
                   }}
                 >
-                  🔥 Close All Positions
+                  Close All Positions
                 </button>
               )}
-              <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>Account: <strong>{account?.account_number}</strong></span>
+              <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)' }}>Account ending <strong>{account?.account_number?.slice(-4)}</strong></span>
             </div>
           </div>
           {positionsAvailable === false && positions.length > 0 && <p role="status" style={{ color: '#fbbf24', fontSize: '0.8rem' }}>Position refresh is unavailable; the table shows the last retrieved positions.</p>}
@@ -769,7 +771,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
               </div>
             </div>
           ) : (
-            <table className="ledger-table" style={{ fontSize: '0.85rem' }}>
+            <div style={{ overflowX: 'auto' }}><table className="ledger-table" style={{ fontSize: '0.85rem' }}>
               <thead>
                 <tr>
                   <th>Ticker</th><th>Side</th><th>Shares</th><th>Avg Price</th><th>Current Price</th><th style={{ textAlign: 'right' }}>Unrealized PnL</th><th style={{ textAlign: 'center' }}>Action</th>
@@ -787,7 +789,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                       <td>${pos.avg_entry_price.toFixed(2)}</td>
                       <td>${pos.current_price.toFixed(2)}</td>
                       <td style={{ textAlign: 'right', fontWeight: 800, color: isUp ? 'var(--color-green)' : 'var(--color-red)' }}>
-                        {isUp ? '+' : ''}${pos.unrealized_pnl.toFixed(2)} ({isUp ? '+' : ''}{pos.unrealized_pnl_pct.toFixed(2)}%)
+                        {signedUsd(pos.unrealized_pnl)} ({isUp ? '+' : ''}{pos.unrealized_pnl_pct.toFixed(2)}%)
                       </td>
                       <td style={{ textAlign: 'center' }}>
                         <button
@@ -819,14 +821,14 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                             e.currentTarget.style.borderColor = 'rgba(255, 59, 48, 0.35)';
                           }}
                         >
-                          {closingTicker === pos.ticker ? '⏳' : '✕'}
+                          {closingTicker === pos.ticker ? '…' : '✕'}
                         </button>
                       </td>
                     </tr>
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           )}
         </div>
 
@@ -835,11 +837,11 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
           {/* Tabs */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '1rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '10px' }}>
             {([
-              { id: 'analysis', label: '🧠 AI Live Analysis & Alerts' },
-              { id: 'wave', label: '🌊 L1 Data Status' },
-              { id: 'portfolio', label: '📈 Portfolio History' },
-              { id: 'actions', label: '⚡ Execution Activity' },
-              { id: 'history', label: '📅 Trade History' },
+              { id: 'analysis', label: 'System log' },
+              { id: 'wave', label: 'L1 data' },
+              { id: 'portfolio', label: 'Equity history' },
+              { id: 'actions', label: 'Executions' },
+              { id: 'history', label: 'Trades' },
             ] as { id: ActiveTab; label: string }[]).map((tab) => (
               <button key={tab.id} onClick={() => setActiveTab(tab.id)} style={{
                 background: activeTab === tab.id ? 'rgba(255,255,255,0.08)' : 'transparent',
@@ -864,7 +866,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
             <div style={{ flex: 1, minHeight: '650px', height: '680px', borderRadius: '8px', overflow: 'hidden' }}>
               <iframe
                 src="/charts/saggese_wave_visual_dashboard.html"
-                title="历史代理指标与真实 L1 数据状态 / Historical Proxies and Actual L1 Data Status"
+                title="L1 data status"
                 style={{ width: '100%', height: '100%', border: 'none' }}
               />
             </div>
@@ -885,7 +887,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                     </div>
                   ) : (
                     <div>
-                      {runtime.mode === 'public_read_only' ? 'The server reports that the bot is paused. Trading controls are read-only on this website.' : 'The server reports that the bot is paused. Click "Start AI Bot" to request execution.'}
+                      {runtime.mode === 'public_read_only' ? 'The server reports that the bot is paused. Trading controls are read-only on this website.' : 'The server reports that the bot is paused. Click "Start Trading Bot" to request execution.'}
                     </div>
                   )}
                 </div>
@@ -925,7 +927,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                         lineHeight: 1.5,
                         fontFamily: 'monospace, sans-serif'
                       }}>
-                        {log}
+                        {log.replace(/\p{Extended_Pictographic}\uFE0F?\s?/gu, '')}
                       </div>
                     );
                   })}
@@ -986,7 +988,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                           <td>{trade.shares}</td>
                           <td>${Number(trade.price || 0).toFixed(2)}</td>
                           <td style={{ textAlign: 'right', fontWeight: 800, color: hasPnl ? (trade.pnl >= 0 ? 'var(--color-green)' : 'var(--color-red)') : '#555' }}>
-                            {hasPnl ? `${trade.pnl >= 0 ? '+' : ''}$${Number(trade.pnl || 0).toFixed(2)}` : '—'}
+                            {hasPnl ? signedUsd(trade.pnl) : '—'}
                           </td>
                         </tr>
                       );
@@ -1000,10 +1002,10 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
           {/* Emergency Action Buttons */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--color-border)' }}>
             <button onClick={handleCancelAllOrders} disabled={actionLoading !== null} style={{ background: 'rgba(255,149,0,0.1)', border: '1px solid #ff9500', color: '#ff9500', padding: '8px 12px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}>
-              📯 Cancel All Open Orders
+              Cancel All Open Orders
             </button>
             <button onClick={handleForceLiquidate} disabled={actionLoading !== null} style={{ background: 'rgba(255,59,48,0.15)', border: '1px solid var(--color-red)', color: 'var(--color-red)', padding: '8px 12px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 800, cursor: 'pointer' }}>
-              🚨 Emergency Close All Positions
+              Close All Positions
             </button>
           </div>
         </div>
@@ -1057,7 +1059,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 900, color: '#fff' }}>📒 Execution & Review Log</h3>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 900, color: '#fff' }}>Trade Log</h3>
                   {/* Date Picker Selector */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <select
@@ -1077,7 +1079,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                     >
                       {availableDates.map(d => (
                         <option key={d} value={d} style={{ background: '#1c1c1e', color: '#fff' }}>
-                          {d === todayStr ? `${historyNotice ? 'Today' : '🔴 Live Today'} (${d})` : `🗓️ ${d}`}
+                          {d === todayStr ? `${historyNotice ? 'Today' : 'Today'} (${d})` : `${d}`}
                         </option>
                       ))}
                     </select>
@@ -1095,13 +1097,13 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                           cursor: 'pointer'
                         }}
                       >
-                        ⚡ Switch to Today Real-Time
+                        Back to today
                       </button>
                     )}
                   </div>
                 </div>
                 <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: 'var(--color-text-secondary)' }}>
-                  {historyNotice || (effectiveDate === todayStr ? '🔴 Real-time stream of all orders today' : `🗓️ Historical review for date: ${effectiveDate}`)}
+                  {historyNotice || (effectiveDate === todayStr ? 'All orders today' : `Orders on ${effectiveDate}`)}
                 </p>
               </div>
 
@@ -1121,7 +1123,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                 <div style={{ textAlign: 'right', minWidth: '100px' }}>
                   <div style={{ fontSize: '0.72rem', color: 'var(--color-text-secondary)' }}>Realized PnL ({effectiveDate})</div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 900, color: dayPnlPending ? '#888' : realizedPnl >= 0 ? 'var(--color-green)' : 'var(--color-red)' }}>
-                    {historyNotice ? 'Unavailable' : dayPnlPending ? 'Pending reconciliation' : `${realizedPnl >= 0 ? '+' : ''}$${Number(realizedPnl).toFixed(2)}`}
+                    {historyNotice ? 'Unavailable' : dayPnlPending ? 'Pending reconciliation' : signedUsd(realizedPnl)}
                   </div>
                 </div>
               </div>
@@ -1154,10 +1156,10 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                           )}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                          {info.trades.length} trades
+                          {info.trades.length} {info.trades.length === 1 ? 'trade' : 'trades'}
                         </div>
                         <div style={{ fontSize: '1.15rem', fontWeight: 900, marginTop: '6px', color: isWin ? 'var(--color-green)' : isLoss ? 'var(--color-red)' : '#666' }}>
-                          {accountingState !== 'ready' || info.trades.some(t => t.pnl_complete === false) ? 'Pending reconciliation' : info.trades.some(hasKnownClosePnl) ? `${info.totalPnl > 0 ? '+' : ''}$${Number(info.totalPnl || 0).toFixed(2)}` : 'Unrealized / unknown'}
+                          {accountingState !== 'ready' || info.trades.some(t => t.pnl_complete === false) ? 'Pending reconciliation' : info.trades.some(hasKnownClosePnl) ? signedUsd(info.totalPnl) : 'Unrealized / unknown'}
                         </div>
                       </div>
                     );
@@ -1198,7 +1200,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                             {trade.reason}
                           </td>
                           <td style={{ textAlign: 'right', fontWeight: 900, fontSize: '0.9rem', color: hasPnl ? (trade.pnl >= 0 ? 'var(--color-green)' : 'var(--color-red)') : '#555' }}>
-                            {hasPnl ? `${trade.pnl >= 0 ? '+' : ''}$${Number(trade.pnl || 0).toFixed(2)}` : trade.pnl_complete === false ? 'Unknown basis' : 'Open'}
+                            {hasPnl ? signedUsd(trade.pnl) : trade.pnl_complete === false ? 'Unknown basis' : 'Open'}
                           </td>
                         </tr>
                       );
@@ -1217,7 +1219,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
           <div className="card fade-in" style={{ width: '460px', padding: '2rem', background: '#09090b', border: '1px solid rgba(192,132,252,0.4)', boxShadow: '0 20px 50px rgba(0,0,0,0.9), 0 0 30px rgba(147,51,234,0.3)', borderRadius: '14px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 900, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                🌙 Extended-Hours Limit Order
+                Extended-Hours Limit Order
               </h3>
               <button onClick={() => setShowExtModal(false)} style={{ background: 'transparent', border: 'none', color: '#888', fontSize: '1.4rem', cursor: 'pointer' }}>×</button>
             </div>
@@ -1246,8 +1248,8 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                     onChange={(e) => setExtSide(e.target.value as 'buy' | 'sell')}
                     style={{ width: '100%', padding: '10px 14px', borderRadius: '6px', border: '1px solid #333', background: '#141416', color: '#fff', fontSize: '0.9rem', fontWeight: 800 }}
                   >
-                    <option value="sell">🔴 SELL / CLOSE</option>
-                    <option value="buy">🟢 BUY / LONG</option>
+                    <option value="sell">SELL / CLOSE</option>
+                    <option value="buy">BUY / LONG</option>
                   </select>
                 </div>
                 <div>
@@ -1284,7 +1286,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                   disabled={actionLoading !== null}
                   style={{ flex: 2, padding: '12px', borderRadius: '8px', border: 'none', background: 'linear-gradient(135deg, #7c3aed 0%, #9333ea 100%)', color: '#fff', fontWeight: 900, fontSize: '0.95rem', cursor: 'pointer', boxShadow: '0 4px 15px rgba(147,51,234,0.4)' }}
                 >
-                  {actionLoading === 'ext_order' ? '⏳ Submitting...' : '⚡ Submit Extended-Hours Limit Order'}
+                  {actionLoading === 'ext_order' ? 'Submitting...' : 'Submit Extended-Hours Limit Order'}
                 </button>
               </div>
             </div>
