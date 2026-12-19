@@ -21,6 +21,7 @@ import { InstitutionalPanel } from './components/InstitutionalPanel';
 import { PortfolioHistoryChart } from './components/PortfolioHistoryChart';
 import { ReplayAndExperimentsPanel } from './components/ReplayAndExperimentsPanel';
 import { FinancialSentimentResearchPanel } from './components/FinancialSentimentResearchPanel';
+import { LiveStrategyPanel } from './components/LiveStrategyPanel';
 import { TradeComparisonPanel } from './components/TradeComparisonPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { API_BASE } from './config';
@@ -797,6 +798,7 @@ function App() {
           )}
 
           {/* News Reversal Strategy: historical replay, capital simulation and recent signals */}
+          {activeTab === 'strategy' && <LiveStrategyPanel onOpenAccount={() => setActiveTab('broker')} />}
           {(activeTab === 'strategy' || activeTab === 'financial_sentiment') && (
             <iframe
               key={activeTab}
