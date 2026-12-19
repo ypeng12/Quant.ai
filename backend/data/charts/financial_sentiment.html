@@ -6,16 +6,16 @@
 <title>Financial Sentiment · Quant.ai</title>
 <script src="echarts.min.js"></script>
 <style>
-.viz-root{color-scheme:dark;--surface-0:#0b0f17;--surface-1:#101826;--border:#2a3a4d;--text-primary:#efefef;
+.viz-root{color-scheme:dark;--surface-0:#000;--surface-1:#101826;--border:#2a3a4d;--text-primary:#efefef;
   --text-secondary:#9db0c1;--grid:#223041;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--ref:#7a7a7a;--good:#3ccf5a;--bad:#ff6b6b;--accent-bg:#16263a}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:28px 20px 60px}
-.wrap{max-width:1180px;margin:0 auto}
-h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:18px;margin:0 0 4px} h3{font-size:15px;margin:16px 0 4px}
+body{margin:0;background:#000;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);padding:24px 0 32px}
+.wrap{max-width:1340px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:20px;margin:0 0 4px} h3{font-size:15px;margin:16px 0 4px}
 .sub{color:var(--text-secondary);margin:0 0 18px}
-.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 18px 12px;margin:0 0 16px}
-.note{color:var(--text-secondary);font-size:13px;margin:2px 0 10px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:22px 24px 16px;margin:0 0 18px}
+.note{color:var(--text-secondary);font-size:14.5px;margin:2px 0 12px;max-width:100ch}
 .row{display:flex;gap:16px;flex-wrap:wrap}.row>.card{flex:1 1 420px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .chip{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px}
@@ -23,13 +23,26 @@ h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:18px;margin
 .dot{width:10px;height:10px;border-radius:50%}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
 .kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-.kpi .l{color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi .l{color:var(--text-secondary);font-size:14px}
 .kpi .v{font-size:26px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
 .chart{width:100%;height:340px}.chart.s{height:240px}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)} th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}
 td:first-child,th:first-child,td.l,th.l{text-align:left}
 .scroll{max-height:420px;overflow:auto}
+.chart.k{height:400px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--text-secondary);margin:0 0 14px}
+.key span{display:inline-flex;align-items:center;gap:7px}.key .sell{color:#f5a623}.key .cover{color:#5aa9ff}
+.cd{width:8px;height:16px;border-radius:1px}.cd.up{background:var(--good)}.cd.down{background:var(--bad)}
+.nd{width:8px;height:8px;border-radius:50%;background:#8fa3b8}.ed{width:10px;height:10px;background:#c084fc}
+.held{width:18px;height:14px;background:rgba(90,169,255,.22);border-radius:2px}
+.tr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#tr-sym{font-size:24px}#tr-res{font-size:18px;font-weight:650;margin-left:8px}
+#tr-find{background:#0b121c;color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font:inherit;font-size:14.5px;width:250px}
+.story{margin:8px 0 10px;max-width:110ch;min-height:76px}
+#trades tr[data-i]{cursor:pointer}#trades tr[data-i]:hover{background:#16263a66}#trades tr.on{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--series-1)}
+#trades .mini{display:block;width:150px;height:40px}#trades td:nth-child(2){padding:3px 8px}
+#trades td button{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:650;cursor:pointer}
 .pos{color:var(--good)}.neg{color:var(--bad)}
 .rule{background:var(--accent-bg);border-radius:10px;padding:12px 14px;margin:8px 0}
 .rule code{font-size:13px}
@@ -131,7 +144,10 @@ table.t td{vertical-align:top;text-align:left;font-size:14px;padding:10px 8px}ta
 
   <h2 class="sec"><i>8</i>How far to trust it</h2>
   <div class="card"><ul>
-    <li><b>The stricter test is smaller.</b> Repeating the whole rule search each month on past data only gained <span id="walk"></span> from September to December. All four months were positive.</li>
+    <li><b>Luck does not explain the stock choice.</b> We replaced our stocks with random ones that had jumped just as much on the same mornings, 1,000 times. The middle result was +128%, and only 6 of the 1,000 runs reached +206%. Measured per signal, the gap is small: 7.1% against 6.7%, which is not significant.</li>
+      <li><b>Why only short?</b> We tested the mirror image: buy stocks that fell 10% with low sentiment. It gained 8% with a 24% drop on the way, and 45% of its trades made money. Hype fades more reliably than panic recovers.</li>
+      <li><b>Higher costs do not erase it.</b> With a cost of 1% per trade, ten times our assumption, the simulation still gains 168%.</li>
+      <li><b>The stricter test is smaller.</b> Repeating the whole rule search each month on past data only gained <span id="walk"></span> from September to December. All four months were positive.</li>
     <li><b>The price jump matters most.</b> Sentiment decides which jumps are worth trading.</li>
     <li><b>These are simulations</b> over half a year, without borrow fees. The Paper account starts trading the strategy on December 21, 2026.</li>
   </ul>
@@ -168,7 +184,7 @@ el('icn').textContent='Over all '+E.mornings+' days the average is +'+E.ic.toFix
 const S=D.steps,shade=['#8a97a5','#7fb8f2',BLUE];
 el('stephead').textContent='News and sentiment raise the result from '+pct(S[0].total_pct,0)+' to '+pct(S[2].total_pct,0);
 mk('ladder',{grid:{left:64,right:230,top:16,bottom:28},tooltip:tip({trigger:'axis',valueFormatter:usd}),
-  xAxis:ax({type:'category',boundaryGap:false,data:D.dates,splitLine:{show:false},axisLabel:{color:T2,formatter:v=>v.slice(5),interval:14,hideOverlap:true}}),
+  xAxis:ax({type:'category',boundaryGap:false,data:D.dates,splitLine:{show:false},axisLabel:{color:T2,formatter:v=>new Date(v+'T12:00').toLocaleString('en-US',{month:'short',day:'numeric'}),interval:14,hideOverlap:true}}),
   yAxis:ax({type:'value',scale:true,axisLabel:{color:T2,formatter:v=>'$'+v/1000+'k'}}),
   series:S.map((s,i)=>({name:s.label,type:'line',showSymbol:false,data:s.equity,lineStyle:{width:2.4,color:shade[i],type:i?'solid':'dashed'},itemStyle:{color:shade[i]},labelLayout:{moveOverlap:'shiftY'},
     endLabel:{show:true,color:T1,fontSize:12,formatter:()=>s.label+' '+pct(s.total_pct,0)}}))});

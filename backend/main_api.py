@@ -1605,6 +1605,15 @@ def get_trade_history():
     return display_history(archive)
 
 
+@app.get("/api/strategy/watch")
+def get_strategy_watch():
+    """Company news right now and the stocks closest to the strategy's rules. Read only."""
+    strategy = getattr(live_runner, "_s610_strategy", None)
+    if strategy is None:
+        return {"state": "starting", "news": [], "earnings": None, "candidates": None}
+    return strategy.watch.view()
+
+
 @app.get("/api/live/today_summary")
 def get_today_summary():
     """Returns today's win/loss/PnL summary for the live trading bot."""
