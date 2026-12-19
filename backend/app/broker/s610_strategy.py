@@ -93,9 +93,11 @@ class S610Strategy:
 
     def __init__(self, key, secret):
         from app.broker.s610_live import S610Live
+        from app.broker.s610_watch import NewsWatch
         self.data = AlpacaData(key, secret)
         self.live = S610Live(key, secret)
         self.live.start_warmup()
+        self.watch = NewsWatch(self.live)          # website view only, never used for orders
         self.status = {"state": "waiting"}
 
     def prepare(self, now: pd.Timestamp) -> dict:

@@ -96,7 +96,10 @@ table.t td{vertical-align:top;text-align:left;font-size:14px;padding:10px 8px}ta
 
   <h2 class="sec"><i>8</i>How far to trust it</h2>
   <div class="card"><ul>
-    <li><b>The stricter test is smaller.</b> Repeating the whole rule search each month on past data only gained <span id="walk"></span> from September to December. All four months were positive.</li>
+    <li><b>Luck does not explain the stock choice.</b> We replaced our stocks with random ones that had jumped just as much on the same mornings, 1,000 times. The middle result was +128%, and only 6 of the 1,000 runs reached +206%. Measured per signal, the gap is small: 7.1% against 6.7%, which is not significant.</li>
+      <li><b>Why only short?</b> We tested the mirror image: buy stocks that fell 10% with low sentiment. It gained 8% with a 24% drop on the way, and 45% of its trades made money. Hype fades more reliably than panic recovers.</li>
+      <li><b>Higher costs do not erase it.</b> With a cost of 1% per trade, ten times our assumption, the simulation still gains 168%.</li>
+      <li><b>The stricter test is smaller.</b> Repeating the whole rule search each month on past data only gained <span id="walk"></span> from September to December. All four months were positive.</li>
     <li><b>The price jump matters most.</b> Sentiment decides which jumps are worth trading.</li>
     <li><b>These are simulations</b> over half a year, without borrow fees. The Paper account starts trading the strategy on December 21, 2026.</li>
   </ul>
@@ -133,7 +136,7 @@ el('icn').textContent='Over all '+E.mornings+' days the average is +'+E.ic.toFix
 const S=D.steps,shade=['#8a97a5','#7fb8f2',BLUE];
 el('stephead').textContent='News and sentiment raise the result from '+pct(S[0].total_pct,0)+' to '+pct(S[2].total_pct,0);
 mk('ladder',{grid:{left:64,right:230,top:16,bottom:28},tooltip:tip({trigger:'axis',valueFormatter:usd}),
-  xAxis:ax({type:'category',boundaryGap:false,data:D.dates,splitLine:{show:false},axisLabel:{color:T2,formatter:v=>v.slice(5),interval:14,hideOverlap:true}}),
+  xAxis:ax({type:'category',boundaryGap:false,data:D.dates,splitLine:{show:false},axisLabel:{color:T2,formatter:v=>new Date(v+'T12:00').toLocaleString('en-US',{month:'short',day:'numeric'}),interval:14,hideOverlap:true}}),
   yAxis:ax({type:'value',scale:true,axisLabel:{color:T2,formatter:v=>'$'+v/1000+'k'}}),
   series:S.map((s,i)=>({name:s.label,type:'line',showSymbol:false,data:s.equity,lineStyle:{width:2.4,color:shade[i],type:i?'solid':'dashed'},itemStyle:{color:shade[i]},labelLayout:{moveOverlap:'shiftY'},
     endLabel:{show:true,color:T1,fontSize:12,formatter:()=>s.label+' '+pct(s.total_pct,0)}}))});

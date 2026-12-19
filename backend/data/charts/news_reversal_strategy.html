@@ -6,16 +6,16 @@
 <title>News Reversal Strategy · Quant.ai</title>
 <script src="echarts.min.js"></script>
 <style>
-.viz-root{color-scheme:dark;--surface-0:#0b0f17;--surface-1:#101826;--border:#2a3a4d;--text-primary:#efefef;
+.viz-root{color-scheme:dark;--surface-0:#000;--surface-1:#101826;--border:#2a3a4d;--text-primary:#efefef;
   --text-secondary:#9db0c1;--grid:#223041;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--ref:#7a7a7a;--good:#3ccf5a;--bad:#ff6b6b;--accent-bg:#16263a}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:28px 20px 60px}
-.wrap{max-width:1180px;margin:0 auto}
-h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:18px;margin:0 0 4px} h3{font-size:15px;margin:16px 0 4px}
+body{margin:0;background:#000;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);padding:24px 0 32px}
+.wrap{max-width:1340px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:20px;margin:0 0 4px} h3{font-size:15px;margin:16px 0 4px}
 .sub{color:var(--text-secondary);margin:0 0 18px}
-.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:18px 18px 12px;margin:0 0 16px}
-.note{color:var(--text-secondary);font-size:13px;margin:2px 0 10px}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:22px 24px 16px;margin:0 0 18px}
+.note{color:var(--text-secondary);font-size:14.5px;margin:2px 0 12px;max-width:100ch}
 .row{display:flex;gap:16px;flex-wrap:wrap}.row>.card{flex:1 1 420px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .chip{border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;display:flex;align-items:center;gap:8px}
@@ -23,13 +23,26 @@ h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em} h2{font-size:18px;margin
 .dot{width:10px;height:10px;border-radius:50%}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 16px}
 .kpi{background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-.kpi .l{color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi .l{color:var(--text-secondary);font-size:14px}
 .kpi .v{font-size:26px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
 .chart{width:100%;height:340px}.chart.s{height:240px}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--border)} th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}
 td:first-child,th:first-child,td.l,th.l{text-align:left}
 .scroll{max-height:420px;overflow:auto}
+.chart.k{height:400px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--text-secondary);margin:0 0 14px}
+.key span{display:inline-flex;align-items:center;gap:7px}.key .sell{color:#f5a623}.key .cover{color:#5aa9ff}
+.cd{width:8px;height:16px;border-radius:1px}.cd.up{background:var(--good)}.cd.down{background:var(--bad)}
+.nd{width:8px;height:8px;border-radius:50%;background:#8fa3b8}.ed{width:10px;height:10px;background:#c084fc}
+.held{width:18px;height:14px;background:rgba(90,169,255,.22);border-radius:2px}
+.tr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#tr-sym{font-size:24px}#tr-res{font-size:18px;font-weight:650;margin-left:8px}
+#tr-find{background:#0b121c;color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font:inherit;font-size:14.5px;width:250px}
+.story{margin:8px 0 10px;max-width:110ch;min-height:76px}
+#trades tr[data-i]{cursor:pointer}#trades tr[data-i]:hover{background:#16263a66}#trades tr.on{background:var(--accent-bg);box-shadow:inset 3px 0 0 var(--series-1)}
+#trades .mini{display:block;width:150px;height:40px}#trades td:nth-child(2){padding:3px 8px}
+#trades td button{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:650;cursor:pointer}
 .pos{color:var(--good)}.neg{color:var(--bad)}
 .rule{background:var(--accent-bg);border-radius:10px;padding:12px 14px;margin:8px 0}
 .rule code{font-size:13px}
@@ -56,9 +69,25 @@ ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
 
   <div class="card">
     <h2>Capital simulation: $100,000 from June 1, 2026</h2>
-    <p class="note">20% of current equity per trade, total short exposure capped at 100% of equity when a trade is opened (price moves can push it slightly higher). When money is short, the stock farthest below its 60-day high goes first; signals that find no room are skipped (<span id="taken"></span>). Shorts are marked to market at every close, 10 bp round-trip cost.
-      The gray line is SPY bought and held. June was held out of the rule search.</p>
+    <p class="note">Each trade uses 20% of the capital, and all trades together at most 100%. A 0.10% cost per trade is included. <span id="taken"></span></p>
     <div id="equity" class="chart" role="img" aria-label="Equity curves"></div>
+  </div>
+
+  <div class="card" id="trade-card">
+    <h2>Every trade on the price chart <span class="tag" id="tr-tag"></span></h2>
+    <p class="note">The strategy sells a stock short, then buys it back. It earns money when the price falls in between. Click any trade below to see it.</p>
+    <div class="key">
+      <span><i class="cd up"></i>Price rose that day</span><span><i class="cd down"></i>Price fell that day</span>
+      <span><b class="sell">&#9660;</b>Sold short at the open</span><span><b class="cover">&#9650;</b>Bought back at the close</span>
+      <span><i class="held"></i>Days the trade was held</span>
+      <span><i class="nd"></i>Company news that morning</span><span><i class="ed"></i>Earnings release</span>
+    </div>
+    <div class="tr-head"><div><strong id="tr-sym"></strong> <span id="tr-res"></span></div>
+      <input type="search" id="tr-find" placeholder="Find a stock, such as SNDK" aria-label="Find a stock"></div>
+    <p class="story" id="tr-story"></p>
+    <div class="chart k" id="kline"></div>
+    <p class="note">Historical simulation, newest exit first. Return is after a 0.10% round-trip cost. P&amp;L is in dollars of the simulation.</p>
+    <div class="scroll"><table id="trades"></table></div>
   </div>
 
   <div class="card">
@@ -77,16 +106,8 @@ ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
 
   <div class="card">
     <h2>Recent signals</h2>
-    <p class="note">The job is scheduled for about 09:26 ET, before the open; outcomes are scored after the close of the fifth session, from the
-      entry day's official open. Rows recorded after the open are marked: they are not a true forward test. This record places no orders;
-      the Paper account follows the same rule from December 21, 2026.</p>
+    <p class="note">Signals recorded on December 18 at 15:10 ET, after the open, so they are a preview and not a forward test. From December 21 the system decides before each open.</p>
     <div class="scroll"><table id="live"></table></div>
-  </div>
-
-  <div class="card">
-    <h2>Trades <span class="tag" id="tr-tag"></span></h2>
-    <p class="note">Replayed trades, newest exit first. Return is the short's gain after costs; P&amp;L is in dollars of the simulation.</p>
-    <div class="scroll"><table id="trades"></table></div>
   </div>
 
   <div class="card">
@@ -151,15 +172,14 @@ function equity(){
     endLabel:{show:true,formatter:p=>'SPY '+fmt$(p.value),color:css('--text-secondary'),fontSize:12}});
   o.grid.right=150;
   o.tooltip.valueFormatter=v=>fmt$(v);
-  o.legend={top:0,right:0,textStyle:{color:css('--text-secondary')},itemWidth:14,itemHeight:2};o.grid.top=30;
-  o.xAxis=ax({type:'category',data:D.dates,boundaryGap:false,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:v=>v.slice(5),interval:14,hideOverlap:true}});
+  o.xAxis=ax({type:'category',data:D.dates,boundaryGap:false,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:day,interval:14,hideOverlap:true}});
   o.yAxis=ax({type:'value',scale:true,axisLabel:{color:css('--text-secondary'),formatter:v=>'$'+(v/1000)+'k'}});
   o.series=ser;c.setOption(o)}
 
 function dd(){
   const c=mk('dd'),o=base(),r=B;
   o.tooltip.valueFormatter=v=>v.toFixed(1)+'%';
-  o.xAxis=ax({type:'category',data:D.dates,boundaryGap:false,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:v=>v.slice(5),interval:14,hideOverlap:true}});
+  o.xAxis=ax({type:'category',data:D.dates,boundaryGap:false,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:day,interval:14,hideOverlap:true}});
   o.yAxis=ax({type:'value',max:0,axisLabel:{color:css('--text-secondary'),formatter:v=>v+'%'}});o.grid.right=20;
   o.series=[{name:'Drawdown',type:'line',showSymbol:false,data:r.drawdown,lineStyle:{width:2,color:css(C1)},
     areaStyle:{color:css(C1),opacity:.15}}];c.setOption(o)}
@@ -167,7 +187,7 @@ function dd(){
 function expo(){
   const c=mk('expo'),o=base(),r=B;
   o.tooltip.formatter=p=>{const i=p[0].dataIndex;return D.dates[i]+'<br>Exposure '+r.curve.gross_pct[i]+'% · '+r.curve.open[i]+' open'};
-  o.xAxis=ax({type:'category',data:D.dates,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:v=>v.slice(5),interval:14,hideOverlap:true}});
+  o.xAxis=ax({type:'category',data:D.dates,splitLine:{show:false},axisLabel:{color:css('--text-secondary'),formatter:day,interval:14,hideOverlap:true}});
   o.yAxis=ax({type:'value',axisLabel:{color:css('--text-secondary'),formatter:v=>v+'%'}});o.grid.right=20;
   o.series=[{name:'Exposure',type:'bar',barCategoryGap:'20%',data:r.curve.gross_pct,itemStyle:{color:css(C1),borderRadius:[2,2,0,0]}}];c.setOption(o)}
 
@@ -176,7 +196,7 @@ function monthly(){
   const lab=m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'})+(m.endsWith('-06')?' (held out)':'')+(m.endsWith('-12')?' (to 17th)':'');
   o.tooltip={...o.tooltip,trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>pct(v)};
   o.grid.top=30;o.grid.right=20;
-  o.xAxis=ax({type:'category',data:months.map(lab),splitLine:{show:false},axisLabel:{color:css('--text-secondary'),interval:0,hideOverlap:false,fontSize:innerWidth<600?9:12,formatter:v=>v.replace(' (','\n(')}});o.grid.bottom=42;
+  o.xAxis=ax({type:'category',data:months.map(lab),splitLine:{show:false},axisLabel:{color:css('--text-secondary'),interval:0,hideOverlap:false,fontSize:innerWidth<600?9:12,lineHeight:16,formatter:v=>v.replace(' (','\n(')}});o.grid.bottom=48;
   o.yAxis=ax({type:'value',axisLabel:{color:css('--text-secondary'),formatter:v=>v+'%'}});
   o.series=[{name:'Strategy',type:'bar',barMaxWidth:56,data:vals,itemStyle:{color:css(C1),borderRadius:[4,4,0,0]},
     label:{show:true,position:'top',formatter:p=>pct(p.value),color:css('--text-primary'),fontSize:12}}];
@@ -185,17 +205,68 @@ function monthly(){
     '<tr><td class="l">'+lab(m)+'</td><td class="'+(vals[i]>=0?'pos':'neg')+'">'+pct(vals[i])+'</td></tr>').join('')+'</table>'}
 
 function kpis(){
-  const k=B.kpi;document.getElementById('taken').textContent=k.trades+' of '+(k.trades+k.skipped)+' completed signals were traded';
+  const k=B.kpi;document.getElementById('taken').textContent='The capital limit left room for '+k.trades+' of '+(k.trades+k.skipped)+' signals.';
   const items=[['Ending capital',fmt$(k.final)],['Total return',pct(k.total_pct)],['Max drawdown',k.max_dd_pct.toFixed(1)+'%'],
     ['Trades',k.trades],['Win rate',k.win_pct+'%'],['Avg per trade',pct(k.avg_pct,2)]];
   document.getElementById('kpis').innerHTML=items.map(([l,v])=>'<div class="kpi"><div class="l">'+l+'</div><div class="v">'+v+'</div></div>').join('')}
 
+let K=null,N={},E={},sel=0;
+const full=d=>new Date(d+'T12:00').toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const key=x=>x.symbol+x.entry_date;function day(d){return new Date(d+'T12:00').toLocaleString('en-US',{month:'short',day:'numeric'})}
+const cls=v=>v>=0?'pos':'neg';
+function mini(x){const r=K&&K[key(x)];if(!r)return'';
+  const a=r.findIndex(b=>b[0]===x.entry_date),z=r.findIndex(b=>b[0]===x.exit_date),s=Math.max(0,a-12),v=r.slice(s,z+4);
+  const hi=Math.max(...v.map(b=>b[2])),lo=Math.min(...v.map(b=>b[3])),w=150/v.length,y=p=>(2+36*(hi-p)/(hi-lo||1)).toFixed(1);
+  return '<svg class="mini" viewBox="0 0 150 40" aria-hidden="true"><rect x="'+(a-s)*w+'" width="'+(z-a+1)*w+'" height="40" fill="#5aa9ff" opacity=".2"/>'+v.map((b,i)=>{
+    const c=b[4]>=b[1]?'var(--good)':'var(--bad)',m=(i+.5)*w,t=y(Math.max(b[1],b[4])),h=Math.max(1,y(Math.min(b[1],b[4]))-t);
+    return '<line x1="'+m+'" x2="'+m+'" y1="'+y(b[2])+'" y2="'+y(b[3])+'" stroke="'+c+'"/><rect x="'+(m-w*.32)+'" y="'+t+'" width="'+w*.64+'" height="'+h+'" fill="'+c+'"/>'}).join('')+'</svg>'}
 function trades(){
   const t=B.trades;document.getElementById('tr-tag').textContent=t.length;
-  let h='<tr><th class="l">Symbol</th><th>Entry</th><th>Exit</th><th>Entry px</th><th>Exit px</th><th>Notional</th><th>Return</th><th>P&amp;L</th></tr>';
-  t.forEach(x=>{h+='<tr><td class="l">'+x.symbol+'</td><td>'+x.entry_date+'</td><td>'+x.exit_date+'</td><td>'+x.entry_px+'</td><td>'+x.exit_px+
-    '</td><td>'+fmt$(x.notional)+'</td><td class="'+(x.ret>=0?'pos':'neg')+'">'+pct(x.ret,2)+'</td><td class="'+(x.pnl>=0?'pos':'neg')+'">'+fmt$(x.pnl)+'</td></tr>'});
-  document.getElementById('trades').innerHTML=h}
+  let h='<tr><th class="l">Symbol</th><th class="l">Candles</th><th>Sold short</th><th>Bought back</th><th>Sold at</th><th>Bought at</th><th>Position</th><th>Return</th><th>P&amp;L</th></tr>';
+  t.forEach((x,i)=>{h+='<tr data-i="'+i+'"><td class="l"><button aria-label="Show '+x.symbol+' trade of '+x.entry_date+'">'+x.symbol+'</button></td><td class="l">'+mini(x)+'</td><td>'+full(x.entry_date)+'</td><td>'+full(x.exit_date)+
+    '</td><td>$'+x.entry_px.toFixed(2)+'</td><td>$'+x.exit_px.toFixed(2)+'</td><td>'+fmt$(x.notional)+'</td><td class="'+cls(x.ret)+'">'+pct(x.ret,2)+'</td><td class="'+cls(x.pnl)+'">'+fmt$(x.pnl)+'</td></tr>'});
+  const el=document.getElementById('trades');el.innerHTML=h;
+  el.onclick=e=>{const r=e.target.closest('tr[data-i]');if(r){pick(+r.dataset.i);document.getElementById('trade-card').scrollIntoView({behavior:'smooth',block:'start'})}};
+  pick(sel)}
+function pick(i){
+  sel=i;const x=B.trades[i],r=K&&K[key(x)];
+  document.querySelectorAll('#trades tr[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+  document.getElementById('tr-sym').textContent=x.symbol;
+  const res=document.getElementById('tr-res');res.className=cls(x.ret);res.textContent=pct(x.ret,2)+' ('+(x.pnl>0?'+':'')+fmt$(x.pnl)+')';
+  if(!r)return;
+  const a=r.findIndex(b=>b[0]===x.entry_date),z=r.findIndex(b=>b[0]===x.exit_date),e=r[a];
+  document.getElementById('tr-story').innerHTML='<b>Why it sold:</b> '+x.symbol+' had beaten SPY by '+e[6].toFixed(1)+' points in three days, its accumulated news sentiment was higher than '+Math.round(e[7])+
+    '% of stocks, and there was fresh news that morning'+((n=>n?': &ldquo;'+esc(n[0][1])+'&rdquo; ('+esc(n[0][2])+')':'')((N[x.symbol]||{})[x.entry_date]))+'.<br><b>What happened:</b> sold short at $'+x.entry_px.toFixed(2)+' on '+full(x.entry_date)+', bought back at $'+x.exit_px.toFixed(2)+' on '+full(x.exit_date)+'. The price '+
+    (x.exit_px<x.entry_px?'fell':'rose')+', so the trade '+(x.ret>=0?'made':'lost')+' money.';
+  const er=E[x.symbol]||[],span=Math.max(...r.map(b=>b[2]))-Math.min(...r.map(b=>b[3]));
+  const c=mk('kline'),o=base(),dates=r.map(b=>b[0]),up=css('--good'),dn=css('--bad'),hide={show:false};
+  o.grid=[{left:60,right:24,top:24,height:270},{left:60,right:24,top:318,height:46}];
+  o.axisPointer={link:[{xAxisIndex:'all'}]};
+  o.tooltip.formatter=p=>{const b=r[p[0].dataIndex],n=p[0].dataIndex;let s='<b>'+full(b[0])+'</b><br>Open $'+b[1].toFixed(2)+' &nbsp; Close $'+b[4].toFixed(2)+'<br>High $'+b[2].toFixed(2)+' &nbsp; Low $'+b[3].toFixed(2);
+    if(b[7]!=null)s+='<br>News sentiment: higher than '+Math.round(b[7])+'% of stocks';
+    const hd=(N[x.symbol]||{})[b[0]];if(hd)s+='<br>News: '+esc(hd[0][1].length>70?hd[0][1].slice(0,68)+'…':hd[0][1]);
+    if(er.includes(b[0]))s+='<br>The market reacted to an earnings release';
+    if(n>=a&&n<=z)s+='<br>Short trade at the close: '+pct((1-b[4]/x.entry_px)*100,2)+' before costs';return s};
+  const xa={type:'category',data:dates,splitLine:hide};
+  o.xAxis=[ax({...xa,axisLabel:hide}),ax({...xa,gridIndex:1,axisLabel:{color:css('--text-secondary'),formatter:day,hideOverlap:true}})];
+  o.yAxis=[ax({scale:true,boundaryGap:['12%','12%'],axisLabel:{color:css('--text-secondary'),formatter:v=>'$'+v}}),
+    ax({gridIndex:1,name:'Volume',nameLocation:'middle',nameGap:14,nameTextStyle:{color:css('--text-secondary')},axisLabel:hide,splitLine:hide})];
+  const mark=(i,px,txt,col,above)=>({coord:[dates[i],px],symbol:'triangle',symbolSize:13,symbolRotate:above?180:0,symbolOffset:[0,above?-12:12],itemStyle:{color:col},
+    label:{show:true,position:above?'top':'bottom',distance:above?8:8,color:col,fontWeight:600,formatter:txt}});
+  o.series=[{name:'Price',type:'candlestick',data:r.map(b=>[b[1],b[4],b[3],b[2]]),itemStyle:{color:up,borderColor:up,color0:dn,borderColor0:dn},
+    markArea:{silent:true,itemStyle:{color:'rgba(90,169,255,.14)'},data:[[{xAxis:dates[a]},{xAxis:dates[z]}]]},
+    markPoint:{animation:false,data:[mark(a,r[a][2],'Sold short $'+x.entry_px.toFixed(2),'#f5a623',true),mark(z,r[z][3],'Bought back $'+x.exit_px.toFixed(2),'#5aa9ff',false)]}},
+   {name:'News',type:'scatter',symbolSize:6,itemStyle:{color:'#8fa3b8'},data:r.map((b,i)=>(N[x.symbol]||{})[b[0]]&&i!==z?b[3]-span*.035:null)},
+   {name:'Earnings',type:'scatter',symbol:'rect',symbolSize:10,itemStyle:{color:'#c084fc'},data:r.map(b=>er.includes(b[0])?b[2]+span*.05:null),
+    label:{show:true,position:'top',color:'#d8b4fe',formatter:'Earnings'}},
+   {name:'Volume',type:'bar',xAxisIndex:1,yAxisIndex:1,data:r.map(b=>b[5]),itemStyle:{color:'#4a5d74'}}];
+  c.setOption(o)}
+document.getElementById('tr-find').oninput=e=>{const q=e.target.value.trim().toUpperCase();let first=-1;
+  document.querySelectorAll('#trades tr[data-i]').forEach(r=>{const i=+r.dataset.i,ok=B.trades[i].symbol.startsWith(q);r.hidden=!ok;if(ok&&first<0)first=i});
+  if(first>=0&&q)pick(first)};
+const get=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([get('strategy_trades.json'),get('strategy_news.json').catch(()=>({news:{},earnings:{}}))]).then(([d,n])=>{N=n.news;E=n.earnings;K=Object.fromEntries(d.trades.map(x=>[key(x),x.bars]));trades()})
+  .catch(()=>{document.getElementById('tr-story').textContent='The price chart could not be loaded. Reload the page to try again.'});
 
 function rec(x){const t=x.decided_at.slice(11,16);return x.decided_at.slice(0,10)+' '+t+(x.decided_at.slice(0,10)>x.entry_date||t>='09:30'?' · after open':'')}
 function live(){

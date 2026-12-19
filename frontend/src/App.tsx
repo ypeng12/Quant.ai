@@ -22,6 +22,7 @@ import { PortfolioHistoryChart } from './components/PortfolioHistoryChart';
 import { ReplayAndExperimentsPanel } from './components/ReplayAndExperimentsPanel';
 import { FinancialSentimentResearchPanel } from './components/FinancialSentimentResearchPanel';
 import { LiveStrategyPanel } from './components/LiveStrategyPanel';
+import { NewsNowPanel } from './components/NewsNowPanel';
 import { TradeComparisonPanel } from './components/TradeComparisonPanel';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { API_BASE } from './config';
@@ -152,10 +153,10 @@ const INTERVAL_LABELS: Record<string, string> = {
   "1d": "Daily"
 };
 
-type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave' | 'strategy';
+type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave' | 'strategy' | 'news';
 
 // These pages use the whole window; the watchlist column is hidden.
-const FULL_WIDTH_TABS: string[] = ['strategy', 'financial_sentiment', 'broker', 'replay', 'trade_comparison', 'institutional', 'saggese_wave'];
+const FULL_WIDTH_TABS: string[] = ['strategy', 'news', 'financial_sentiment', 'broker', 'replay', 'trade_comparison', 'institutional', 'saggese_wave'];
 
 // Grow the embedded page to its full height, so the window has a single scrollbar.
 function fitFrameToContent(event: React.SyntheticEvent<HTMLIFrameElement>) {
@@ -169,6 +170,7 @@ function fitFrameToContent(event: React.SyntheticEvent<HTMLIFrameElement>) {
 
 const PRIMARY_TABS: { id: ActiveTab; label: string }[] = [
   { id: 'strategy', label: 'Strategy' },
+  { id: 'news', label: 'News Now' },
   { id: 'financial_sentiment', label: 'Financial Sentiment' },
   { id: 'broker', label: 'Account & Trading' },
   { id: 'replay', label: 'Trade Replay' },
@@ -691,7 +693,7 @@ function App() {
 
           {/* Optional Advanced Tools */}
           <select
-            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'financial_sentiment', 'strategy'].includes(activeTab) ? '' : activeTab}
+            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'financial_sentiment', 'strategy', 'news'].includes(activeTab) ? '' : activeTab}
             onChange={(e) => {
               if (e.target.value) setActiveTab(e.target.value as ActiveTab);
             }}
@@ -798,7 +800,8 @@ function App() {
           )}
 
           {/* News Reversal Strategy: historical replay, capital simulation and recent signals */}
-          {activeTab === 'strategy' && <LiveStrategyPanel onOpenAccount={() => setActiveTab('broker')} />}
+          {activeTab === 'news' && <NewsNowPanel />}
+          {activeTab === 'strategy' && <LiveStrategyPanel onOpenAccount={() => setActiveTab('broker')} onOpenNews={() => setActiveTab('news')} />}
           {(activeTab === 'strategy' || activeTab === 'financial_sentiment') && (
             <iframe
               key={activeTab}

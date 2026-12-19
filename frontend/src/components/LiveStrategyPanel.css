@@ -14,5 +14,9 @@
 .live-grid li small { color: #9db0c1; white-space: nowrap; }
 .live-grid .up { color: #3ccf5a; }
 .live-grid .down { color: #ff6b6b; }
-.live-now .live-note { font-size: 0.8rem; margin-top: 8px; }
+.live-now .live-note { font-size: 0.84rem; margin-top: 8px; }
 @media (max-width: 900px) { .live-grid { grid-template-columns: 1fr; } }
+.live-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.live-now header button.second { background: #15202f; border-color: #2a3a4d; }
+.live-grid .wait { color: #f5a524; }
+.live-grid li span { min-width: 0; }
