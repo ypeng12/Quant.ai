@@ -80,10 +80,9 @@ def simulate(t, gross=1.0):
             "trades": T.sort_values("exit_date", ascending=False).to_dict("records")}
 
 
-data = {"rules": {}}
-for g in (1, 2):
-    for rid in ("S10R", "S10", "S5"):
-        data["rules"][f"{rid}|{g}"] = simulate(L[L.rule == rid], float(g))
+data = {}
+data["best"] = simulate(L[L.rule == "S10R"])            # the page shows only the rule the Paper account trades
+data["n_signals"] = int((L.rule == "S10R").sum())
 spy = C["SPY"].reindex(days)
 data["spy"] = [round(float(x), 2) for x in START * spy / O["SPY"].reindex(days).iloc[0]]
 data["dates"] = [str(d.date()) for d in days]
@@ -95,9 +94,9 @@ if p.exists():
     recs = [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
     outs = {r["id"]: r for r in recs if r["kind"] == "outcome"}
     for r in recs:
-        if r["kind"] == "signal":
+        if r["kind"] == "signal" and r["rule"] == "S10R":
             o = outs.get(r["id"])
-            live.append({"rule": r["rule"], "symbol": r["symbol"], "entry_date": r["entry_date"], "hype_rank": r.get("hype_rank"),
+            live.append({"rule": r["rule"], "symbol": r["symbol"], "entry_date": r["entry_date"], "decided_at": r["decided_at"], "hype_rank": r.get("hype_rank"),
                          "run3": round(100 * r.get("run3_rel", 0), 1), "dist_hi60": None if r.get("dist_hi60") is None else round(100 * r["dist_hi60"], 1),
                          "status": "open" if o is None else f"{100 * o['short_ret']:+.2f}%"})
 data["live"] = sorted(live, key=lambda x: (x["entry_date"], -["S5", "S10", "S10R"].index(x["rule"]), x["symbol"]), reverse=False)[::-1]
@@ -107,6 +106,5 @@ data["generated"] = pd.Timestamp.now(tz="America/New_York").strftime("%Y-%m-%d %
 html = (Path(__file__).with_name("dashboard_template.html").read_text()
         .replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":"))))
 OUT.write_text(html)
-k = {r: d["kpi"] for r, d in data["rules"].items()}
 print(OUT, f"{OUT.stat().st_size / 1e3:.0f} kB")
-print(json.dumps(k, indent=1))
+print(json.dumps({"kpi": data["best"]["kpi"], "monthly": data["best"]["monthly"]}, indent=1))
