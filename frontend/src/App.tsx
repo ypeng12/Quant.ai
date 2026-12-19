@@ -151,7 +151,29 @@ const INTERVAL_LABELS: Record<string, string> = {
   "1d": "Daily"
 };
 
-type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave' | 's610_signal';
+type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave' | 'strategy';
+
+// These pages use the whole window; the watchlist column is hidden.
+const FULL_WIDTH_TABS: string[] = ['strategy', 'financial_sentiment'];
+
+// Grow the embedded page to its full height, so the window has a single scrollbar.
+function fitFrameToContent(event: React.SyntheticEvent<HTMLIFrameElement>) {
+  const frame = event.currentTarget;
+  const page = frame.contentDocument?.querySelector('.viz-root');
+  if (!page) return;
+  const fit = () => { frame.style.height = `${Math.ceil(page.getBoundingClientRect().height)}px`; };
+  new ResizeObserver(fit).observe(page);
+  fit();
+}
+
+const PRIMARY_TABS: { id: ActiveTab; label: string }[] = [
+  { id: 'strategy', label: 'Strategy' },
+  { id: 'financial_sentiment', label: 'Financial Sentiment' },
+  { id: 'broker', label: 'Account & Trading' },
+  { id: 'replay', label: 'Trade Replay' },
+  { id: 'institutional', label: 'Alpha Research' },
+  { id: 'saggese_wave', label: 'L1 Data Status' },
+];
 
 function App() {
   // Presentation only; the API middleware enforces public read-only access.
@@ -193,7 +215,7 @@ function App() {
     const tab = new URLSearchParams(window.location.search).get('tab');
     if (tab === 'financial_sentiment') return 'financial_sentiment';
     if (tab === 'broker') return 'broker';
-    return 's610_signal';
+    return 'strategy';
   });
   
   const [loading, setLoading] = useState<boolean>(true);
@@ -664,117 +686,15 @@ function App() {
         
         {/* Core Modes Navigation */}
         <div className="nav-tabs" style={{ background: '#09090b', padding: '4px', borderRadius: '8px', border: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-          <button
-            className={`nav-tab ${activeTab === 's610_signal' ? 'active' : ''}`}
-            onClick={() => setActiveTab('s610_signal')}
-            style={{
-              padding: '8px 18px',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              background: activeTab === 's610_signal' ? 'linear-gradient(135deg, #257de0, #1b64be)' : 'transparent',
-              color: '#ffffff',
-              borderRadius: '6px',
-              border: activeTab === 's610_signal' ? 'none' : '1px solid rgba(37, 125, 224, 0.5)',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            610 Signal
-          </button>
-
-          <button
-            className={`nav-tab ${activeTab === 'financial_sentiment' ? 'active' : ''}`}
-            onClick={() => setActiveTab('financial_sentiment')}
-            style={{
-              padding: '8px 18px',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              background: activeTab === 'financial_sentiment' ? 'linear-gradient(135deg, #0d9488, #0f766e)' : 'transparent',
-              color: '#ffffff',
-              borderRadius: '6px',
-              border: activeTab === 'financial_sentiment' ? 'none' : '1px solid rgba(45, 212, 191, 0.4)',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            Financial Sentiment
-          </button>
-
-          <button
-            className={`nav-tab ${activeTab === 'broker' ? 'active' : ''}`}
-            onClick={() => setActiveTab('broker')}
-            style={{
-              padding: '8px 18px',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              background: activeTab === 'broker' ? 'var(--color-green)' : 'transparent',
-              color: activeTab === 'broker' ? '#000000' : '#ffffff',
-              borderRadius: '6px',
-              border: 'none',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            ⚡ Account & Trading
-          </button>
-
-          <button
-            className={`nav-tab ${activeTab === 'replay' || activeTab === 'trade_comparison' ? 'active' : ''}`}
-            onClick={() => setActiveTab('replay')}
-            style={{
-              padding: '8px 18px',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              background: (activeTab === 'replay' || activeTab === 'trade_comparison') ? 'linear-gradient(135deg, #10b981, #059669)' : 'transparent',
-              color: '#ffffff',
-              borderRadius: '6px',
-              border: (activeTab === 'replay' || activeTab === 'trade_comparison') ? 'none' : '1px solid rgba(16, 185, 129, 0.4)',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            🎬 Daily Trade Replay
-          </button>
-
-          <button
-            className={`nav-tab ${activeTab === 'saggese_wave' ? 'active' : ''}`}
-            onClick={() => setActiveTab('saggese_wave')}
-            style={{
-              padding: '8px 18px',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              background: activeTab === 'saggese_wave' ? 'linear-gradient(135deg, #06b6d4, #0891b2)' : 'transparent',
-              color: '#ffffff',
-              borderRadius: '6px',
-              border: activeTab === 'saggese_wave' ? 'none' : '1px solid rgba(6, 182, 212, 0.4)',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            🌊 L1 Data Status
-          </button>
-
-          <button
-            className={`nav-tab ${activeTab === 'institutional' ? 'active' : ''}`}
-            onClick={() => setActiveTab('institutional')}
-            style={{
-              padding: '8px 18px',
-              fontSize: '0.9rem',
-              fontWeight: 800,
-              background: activeTab === 'institutional' ? 'linear-gradient(135deg, #8b5cf6, #6d28d9)' : 'transparent',
-              color: '#ffffff',
-              borderRadius: '6px',
-              border: activeTab === 'institutional' ? 'none' : '1px solid rgba(139, 92, 246, 0.4)',
-              cursor: 'pointer',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            🔬 Alpha Research
-          </button>
+          {PRIMARY_TABS.map(tab => {
+            const active = activeTab === tab.id || (tab.id === 'replay' && activeTab === 'trade_comparison');
+            return <button key={tab.id} className={`primary-tab ${active ? 'active' : ''}`} aria-current={active ? 'page' : undefined}
+              onClick={() => setActiveTab(tab.id)}>{tab.label}</button>;
+          })}
 
           {/* Optional Advanced Tools */}
           <select
-            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'institutional', 'saggese_wave', 'financial_sentiment', 's610_signal'].includes(activeTab) ? '' : activeTab}
+            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'institutional', 'saggese_wave', 'financial_sentiment', 'strategy'].includes(activeTab) ? '' : activeTab}
             onChange={(e) => {
               if (e.target.value) setActiveTab(e.target.value as ActiveTab);
             }}
@@ -822,7 +742,7 @@ function App() {
       )}
 
       {/* 主布局网格 */}
-      <div className="app-container">
+      <div className={`app-container ${FULL_WIDTH_TABS.includes(activeTab) ? 'full-width' : ''}`}>
         {/* 左侧内容区 */}
         <main className="main-content">
           {/* Portfolio History Curve Page */}
@@ -882,15 +802,14 @@ function App() {
             </ErrorBoundary>
           )}
 
-          {/* 610 news-hype fade: recursive replay, capital simulation and live shadow signals */}
-          {activeTab === 's610_signal' && (
-            <div style={{ width: '100%', height: 'calc(100vh - 120px)', borderRadius: '8px', overflow: 'hidden' }}>
-              <iframe
-                src="/charts/s610_signal_dashboard.html"
-                title="610 News-Hype Fade: Signal, Replay and Capital Simulation"
-                style={{ width: '100%', height: '100%', border: 'none' }}
-              />
-            </div>
+          {/* News Reversal Strategy: historical replay, capital simulation and recent signals */}
+          {activeTab === 'strategy' && (
+            <iframe
+              src="/charts/news_reversal_strategy.html"
+              title="News Reversal Strategy"
+              onLoad={fitFrameToContent}
+              style={{ width: '100%', minHeight: 'calc(100vh - 120px)', border: 'none', borderRadius: '8px', display: 'block' }}
+            />
           )}
 
           {/* Saggese Microstructure Wave Dashboard Tab */}

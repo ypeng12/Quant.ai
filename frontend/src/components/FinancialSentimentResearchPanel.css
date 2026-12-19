@@ -90,3 +90,31 @@
 @media (max-width: 1050px) { .financial-sentiment-research .fsr-summary-grid { grid-template-columns: 1fr; } .financial-sentiment-research .fsr-header { flex-direction: column; gap: 18px; } .financial-sentiment-research .fsr-header-actions { flex-direction: row; align-items: center; flex-wrap: wrap; } }
 @media (max-width: 650px) { .financial-sentiment-research .fsr-header, .financial-sentiment-research .fsr-card { padding: 18px; } .financial-sentiment-research .fsr-metrics { grid-template-columns: 1fr; gap: 10px; } .financial-sentiment-research .fsr-metrics > div { padding: 15px 18px; } .financial-sentiment-research .fsr-metrics strong { font-size: 21px; } .financial-sentiment-research .fsr-section-heading { flex-direction: column; align-items: flex-start; gap: 5px; } }
 @media (max-width: 650px) { .financial-sentiment-research .fsr-price-context { grid-template-columns: 1fr; } .financial-sentiment-research .fsr-reload-help { max-width: none; text-align: left; } .financial-sentiment-research .fsr-report-selector > span { flex-basis: 100%; } }
+
+.financial-sentiment-research .fsr-archive { margin-top: 24px; }
+.financial-sentiment-research .fsr-archive-reload { margin-bottom: 16px; }
+.financial-sentiment-research .sm-panel { display: grid; gap: 18px; }
+.financial-sentiment-research .sm-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.financial-sentiment-research .sm-kpis > div { border: 1px solid #2a3a4d; background: #101826; border-radius: 10px; padding: 16px 18px; }
+.financial-sentiment-research .sm-kpis span { display: block; color: #9db0c1; font-size: 12px; }
+.financial-sentiment-research .sm-kpis strong { display: block; color: #f4f9fc; font-size: 25px; font-weight: 650; margin: 5px 0 3px; font-variant-numeric: tabular-nums; }
+.financial-sentiment-research .sm-kpis small { color: #8ca3b7; font-size: 12px; line-height: 1.5; }
+.financial-sentiment-research .sm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.financial-sentiment-research .sm-panel .fsr-help { font-size: 13px; line-height: 1.6; }
+.financial-sentiment-research .sm-chart { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; height: 210px; margin-top: 8px; }
+.financial-sentiment-research .sm-col { position: relative; border-radius: 6px; }
+.financial-sentiment-research .sm-col:hover { background: rgba(255, 255, 255, .035); }
+.financial-sentiment-research .sm-zero { position: absolute; left: -5px; right: -5px; height: 1px; background: #41556a; }
+.financial-sentiment-research .sm-bar { position: absolute; left: 22%; right: 22%; background: #338ced; }
+.financial-sentiment-research .sm-val { position: absolute; left: 0; right: 0; text-align: center; color: #e5edf8; font-size: 12px; font-variant-numeric: tabular-nums; line-height: 18px; }
+.financial-sentiment-research .sm-axis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; color: #9db0c1; font-size: 12px; text-align: center; margin-top: 6px; }
+.financial-sentiment-research .sm-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; margin: 16px 0 4px; padding: 0; }
+.financial-sentiment-research .sm-steps h3 { color: #e3edf5; font-size: 14px; margin: 0 0 5px; }
+.financial-sentiment-research .sm-steps p { color: #9db0c1; font-size: 13px; line-height: 1.6; margin: 0; }
+.financial-sentiment-research .sm-scroll { overflow-x: auto; }
+.financial-sentiment-research .sm-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.financial-sentiment-research .sm-table th, .financial-sentiment-research .sm-table td { padding: 10px 8px; text-align: right; border-bottom: 1px solid #243345; color: #dcebef; }
+.financial-sentiment-research .sm-table th { color: #9db0c1; font-weight: 600; }
+.financial-sentiment-research .sm-table th:first-child { text-align: left; }
+@media (max-width: 1050px) { .financial-sentiment-research .sm-kpis, .financial-sentiment-research .sm-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 750px) { .financial-sentiment-research .sm-two { grid-template-columns: 1fr; } }

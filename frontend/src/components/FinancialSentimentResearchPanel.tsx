@@ -4,6 +4,7 @@ import { CommunityMonitorPanel } from './CommunityMonitorPanel';
 import { StockContextPanel } from './StockContextPanel';
 import { StrategyComparisonPanel } from './StrategyComparisonPanel';
 import { SignalExplorerPanel } from './SignalExplorerPanel';
+import { SentimentModelPanel } from './SentimentModelPanel';
 import './FinancialSentimentResearchPanel.css';
 
 interface ResearchSource {
@@ -207,6 +208,7 @@ export function FinancialSentimentResearchPanel({ symbol }: { symbol: string }) 
   const [status, setStatus] = useState<ResearchStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [revision, setRevision] = useState(0);
+  const [showArchive, setShowArchive] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -242,22 +244,24 @@ export function FinancialSentimentResearchPanel({ symbol }: { symbol: string }) 
   return <section className="financial-sentiment-research" aria-label="Financial sentiment research">
     <header className="fsr-header">
       <div>
-        <p className="fsr-eyebrow">QUANT.AI · TEXT RESEARCH</p>
-        <h1>Financial Sentiment</h1>
-        <p className="fsr-intro">Test whether company news and community sentiment add predictive value to Quant.ai.</p>
-        {status && <p className="fsr-project-name">{status.project}</p>}
-      </div>
-      <div className="fsr-header-actions">
-        <span className="fsr-audit-badge">Saved research outputs</span>
-        <button className="fsr-reload" onClick={reload}>Reload saved reports</button>
-        <span className="fsr-reload-help">Reads saved files; does not run collection or inference.</span>
+        <p className="fsr-eyebrow">FINANCIAL SENTIMENT</p>
+        <h1>Sentiment learned from prices, not people</h1>
+        <p className="fsr-intro">The market labels every headline for free. Our model learns from those price reactions, reads the news on hundreds of stocks before each open, and finds the stocks the news has pushed too far.</p>
       </div>
     </header>
 
+    <SentimentModelPanel />
+
+    <details className="fsr-diagnostics fsr-archive" onToggle={event => { if (event.currentTarget.open) setShowArchive(true); }}>
+      <summary>Earlier experiments <span>September to October 2026 · Superseded</span></summary>
+      <p className="fsr-help">An earlier intraday text model, kept for reference. It did not beat its own price-only control, so it is not used for trading.</p>
+      {showArchive && <>
+      <button className="fsr-reload fsr-archive-reload" onClick={reload}>Reload saved reports</button>
     <StrategyComparisonPanel revision={revision} />
     <SignalExplorerPanel revision={revision} />
     <StockContextPanel revision={revision} />
     <EvidenceReportPanel symbol={symbol} revision={revision} />
+    <CommunityMonitorPanel key={symbol} symbol={symbol} />
 
     <details className="fsr-diagnostics">
       <summary>Archived data diagnostics <span>Historical audit{status ? ` · ${status.audit_date}` : ''}</span></summary>
@@ -294,12 +298,7 @@ export function FinancialSentimentResearchPanel({ symbol }: { symbol: string }) 
     </>}
     </details>
 
-    <section className="fsr-community" aria-labelledby="fsr-community-title">
-      <div className="fsr-section-heading"><h2 id="fsr-community-title">Company community feed</h2><span>Selected company: {symbol}</span></div>
-      <p className="fsr-help">This section reads the existing collection database for the selected watchlist company. Its latest source status is separate from the historical audit above. Missing posts or a waiting source are shown as recorded.</p>
-      <CommunityMonitorPanel key={symbol} symbol={symbol} />
-    </section>
-
-    <footer className="fsr-research-goal"><strong>Target outcome</strong><p>A reproducible comparison of Quant.ai with and without validated text signals, at equal starting capital and comparable risk. Collection coverage and exploratory labels alone do not establish a trading advantage.</p></footer>
+      </>}
+    </details>
   </section>;
 }
