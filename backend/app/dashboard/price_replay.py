@@ -32,5 +32,5 @@ def price_replay(ticker="SNDK", date="", variant="levels_error_risk", *, root=No
         return {**payload, **metadata, "success": True}
     except (OSError, ValueError, KeyError, TypeError):
         return {"success": False, "status": "unavailable", **request, **metadata,
-                "error": "该股票、日期或模型的已保存回放不可用，或数据校验失败。",
+                "error": "No saved replay is available for this stock, date or model, or its data failed validation.",
                 "bars": [], "fills": [], "marks": [], "summary": None}

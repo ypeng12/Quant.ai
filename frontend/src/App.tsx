@@ -154,7 +154,7 @@ const INTERVAL_LABELS: Record<string, string> = {
 type ActiveTab = 'dashboard' | 'research' | 'report' | 'walkforward' | 'experiments' | 'replay' | 'broker' | 'institutional' | 'portfolio' | 'financial_sentiment' | 'trade_comparison' | 'saggese_wave' | 'strategy';
 
 // These pages use the whole window; the watchlist column is hidden.
-const FULL_WIDTH_TABS: string[] = ['strategy', 'financial_sentiment'];
+const FULL_WIDTH_TABS: string[] = ['strategy', 'financial_sentiment', 'broker', 'replay', 'trade_comparison', 'institutional', 'saggese_wave'];
 
 // Grow the embedded page to its full height, so the window has a single scrollbar.
 function fitFrameToContent(event: React.SyntheticEvent<HTMLIFrameElement>) {
@@ -171,8 +171,6 @@ const PRIMARY_TABS: { id: ActiveTab; label: string }[] = [
   { id: 'financial_sentiment', label: 'Financial Sentiment' },
   { id: 'broker', label: 'Account & Trading' },
   { id: 'replay', label: 'Trade Replay' },
-  { id: 'institutional', label: 'Alpha Research' },
-  { id: 'saggese_wave', label: 'L1 Data Status' },
 ];
 
 function App() {
@@ -213,9 +211,7 @@ function App() {
   const [strategyParams, setStrategyParams] = useState<StrategyParams>(DEFAULT_STRATEGY_PARAMS);
   const [activeTab, setActiveTab] = useState<ActiveTab>(() => {
     const tab = new URLSearchParams(window.location.search).get('tab');
-    if (tab === 'financial_sentiment') return 'financial_sentiment';
-    if (tab === 'broker') return 'broker';
-    return 'strategy';
+    return PRIMARY_TABS.find(item => item.id === tab)?.id ?? 'strategy';
   });
   
   const [loading, setLoading] = useState<boolean>(true);
@@ -694,7 +690,7 @@ function App() {
 
           {/* Optional Advanced Tools */}
           <select
-            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'institutional', 'saggese_wave', 'financial_sentiment', 'strategy'].includes(activeTab) ? '' : activeTab}
+            value={['broker', 'portfolio', 'replay', 'trade_comparison', 'financial_sentiment', 'strategy'].includes(activeTab) ? '' : activeTab}
             onChange={(e) => {
               if (e.target.value) setActiveTab(e.target.value as ActiveTab);
             }}
@@ -708,17 +704,19 @@ function App() {
               cursor: 'pointer'
             }}
           >
-            <option value="" disabled style={{ background: '#111', color: '#888' }}>⚙️ More Tools</option>
-            <option value="dashboard" style={{ background: '#111', color: '#fff' }}>📊 Backtest Dashboard</option>
-            <option value="report" style={{ background: '#111', color: '#fff' }}>📖 Quant Reports</option>
-            <option value="research" style={{ background: '#111', color: '#fff' }}>🤖 AI Strategy Assistant</option>
-            <option value="walkforward" style={{ background: '#111', color: '#fff' }}>🔄 Walk-Forward Validation</option>
-            <option value="experiments" style={{ background: '#111', color: '#fff' }}>🧪 Experiment Comparison</option>
+            <option value="" disabled style={{ background: '#111', color: '#888' }}>More</option>
+            <option value="institutional" style={{ background: '#111', color: '#fff' }}>Alpha Research</option>
+            <option value="saggese_wave" style={{ background: '#111', color: '#fff' }}>L1 Data Status</option>
+            <option value="dashboard" style={{ background: '#111', color: '#fff' }}>Backtest Dashboard</option>
+            <option value="report" style={{ background: '#111', color: '#fff' }}>Quant Reports</option>
+            <option value="research" style={{ background: '#111', color: '#fff' }}>AI Strategy Assistant</option>
+            <option value="walkforward" style={{ background: '#111', color: '#fff' }}>Walk-Forward Validation</option>
+            <option value="experiments" style={{ background: '#111', color: '#fff' }}>Experiment Comparison</option>
           </select>
         </div>
 
         <div style={{ color: 'var(--color-text-secondary)', fontSize: '0.85rem', fontWeight: 600 }}>
-          Quant.ai
+          Research and Paper trading
         </div>
       </header>
 
@@ -780,10 +778,6 @@ function App() {
             <ExperimentCompare />
           )}
 
-          {/* Company news and sentiment research */}
-          {activeTab === 'financial_sentiment' && (
-            <FinancialSentimentResearchPanel symbol={activeTicker} />
-          )}
 
 
           {/* Trade Comparison & Retrospective Dashboard Tab */}
@@ -803,13 +797,19 @@ function App() {
           )}
 
           {/* News Reversal Strategy: historical replay, capital simulation and recent signals */}
-          {activeTab === 'strategy' && (
+          {(activeTab === 'strategy' || activeTab === 'financial_sentiment') && (
             <iframe
-              src="/charts/news_reversal_strategy.html"
-              title="News Reversal Strategy"
+              key={activeTab}
+              src={activeTab === 'strategy' ? '/charts/news_reversal_strategy.html' : '/charts/financial_sentiment.html'}
+              title={activeTab === 'strategy' ? 'News Reversal Strategy' : 'Financial Sentiment'}
               onLoad={fitFrameToContent}
               style={{ width: '100%', minHeight: 'calc(100vh - 120px)', border: 'none', borderRadius: '8px', display: 'block' }}
             />
+          )}
+
+          {/* Archive of earlier sentiment experiments */}
+          {activeTab === 'financial_sentiment' && (
+            <FinancialSentimentResearchPanel symbol={activeTicker} />
           )}
 
           {/* Saggese Microstructure Wave Dashboard Tab */}
@@ -925,7 +925,7 @@ function App() {
                     animation: 'fadeIn 0.5s ease-in-out'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '0.75rem', borderBottom: '1px solid var(--color-border)', paddingBottom: '0.5rem' }}>
-                      <span style={{ fontSize: '1.3rem' }}>🛡️</span>
+                      <span style={{ fontSize: '1.3rem' }}></span>
                       <h4 style={{ margin: 0, fontWeight: 800, fontSize: '0.95rem', color: '#ffffff' }}>AI Auto-Pilot Tuning Report</h4>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -1020,7 +1020,7 @@ function App() {
               </>
             ) : (
               <div className="card loader-container" style={{ padding: '2.5rem', textAlign: 'center', margin: '2rem 0' }}>
-                <div style={{ fontSize: '2rem', marginBottom: '1rem' }}>⏳</div>
+                <div style={{ fontSize: '2rem', marginBottom: '1rem' }}></div>
                 <h3 style={{ color: '#ffffff', marginBottom: '0.5rem', fontSize: '1.1rem' }}>
                   Backend Initializing or Disconnected
                 </h3>
@@ -1045,7 +1045,7 @@ function App() {
                     boxShadow: '0 2px 8px rgba(0,200,5,0.3)'
                   }}
                 >
-                  🔄 Retry API Connection
+                  Retry API Connection
                 </button>
               </div>
             )
@@ -1071,7 +1071,7 @@ function App() {
                   cursor: 'pointer'
                 }}
               >
-                ↺ Default
+                Default
               </button>
               <button
                 onClick={handleClearWatchlist}
@@ -1087,7 +1087,7 @@ function App() {
                   cursor: 'pointer'
                 }}
               >
-                🗑️ Clear
+                Clear
               </button>
             </div>
           </div>

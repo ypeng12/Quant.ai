@@ -4,7 +4,6 @@ import { CommunityMonitorPanel } from './CommunityMonitorPanel';
 import { StockContextPanel } from './StockContextPanel';
 import { StrategyComparisonPanel } from './StrategyComparisonPanel';
 import { SignalExplorerPanel } from './SignalExplorerPanel';
-import { SentimentModelPanel } from './SentimentModelPanel';
 import './FinancialSentimentResearchPanel.css';
 
 interface ResearchSource {
@@ -242,16 +241,6 @@ export function FinancialSentimentResearchPanel({ symbol }: { symbol: string }) 
   };
 
   return <section className="financial-sentiment-research" aria-label="Financial sentiment research">
-    <header className="fsr-header">
-      <div>
-        <p className="fsr-eyebrow">FINANCIAL SENTIMENT</p>
-        <h1>Sentiment learned from prices, not people</h1>
-        <p className="fsr-intro">The market labels every headline for free. Our model learns from those price reactions, reads the news on hundreds of stocks before each open, and finds the stocks the news has pushed too far.</p>
-      </div>
-    </header>
-
-    <SentimentModelPanel />
-
     <details className="fsr-diagnostics fsr-archive" onToggle={event => { if (event.currentTarget.open) setShowArchive(true); }}>
       <summary>Earlier experiments <span>September to October 2026 · Superseded</span></summary>
       <p className="fsr-help">An earlier intraday text model, kept for reference. It did not beat its own price-only control, so it is not used for trading.</p>

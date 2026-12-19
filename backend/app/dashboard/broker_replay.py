@@ -162,7 +162,7 @@ def build_broker_payload(symbol, day, snapshot, market, *, now):
     is_today = day == now.date().isoformat()
     observed = stamp(snapshot["observed_at"])
     return dict(success=True, ticker=symbol, date=day, variant="broker", variants=[],
-                available_dates=session_dates(snapshot["events"], now), source_label="Alpaca Paper 券商确认成交" if snapshot["is_paper"] else "Alpaca 券商确认成交",
+                available_dates=session_dates(snapshot["events"], now), source_label="Alpaca Paper confirmed fills" if snapshot["is_paper"] else "Alpaca confirmed fills",
                 is_simulated=False, is_paper=snapshot["is_paper"], is_live=is_today,
                 as_of=now.isoformat() if is_today else latest.isoformat(),
                 fills_updated_at=observed.isoformat(), market_updated_at=market.get("observed_at"),
@@ -171,7 +171,7 @@ def build_broker_payload(symbol, day, snapshot, market, *, now):
                 partial=is_today and now < start + pd.Timedelta(hours=20),
                 starting_equity=None, cost_bps=None, actual_fees_verified=False,
                 opening_shares=float(opening) if reconciled else None, inventory_reconciled=reconciled,
-                previous_close=prior_close, pnl_basis="当日成交现金流＋持仓市值变化（以前收为基准，实际费用未核）",
+                previous_close=prior_close, pnl_basis="Day P&L from fills and the change in position value since the previous close, before fees",
                 mark_timing="event_time_after_fill", chart_start=minutes(earliest), chart_end=minutes(latest),
                 price_source=market.get("source"), market_error=market.get("error"),
                 bars=bars, fills=fills, marks=marks,
@@ -201,7 +201,7 @@ class BrokerReplayService:
     def snapshot(self, env=None):
         credentials = display_credentials(os.environ if env is None else env)
         if credentials is None:
-            return None, "账户凭证未配置", None
+            return None, "Account credentials are not configured", None
         scope = self.scope(credentials)
         with self.lock:
             if self.key != scope:
@@ -216,7 +216,7 @@ class BrokerReplayService:
             if not self.running and time.monotonic() - self.checked >= 15:
                 self.running = True
                 threading.Thread(target=self.refresh, args=(credentials, scope), daemon=True).start()
-            return copy.deepcopy(self.state), self.error or "正在同步券商逐笔成交", credentials
+            return copy.deepcopy(self.state), self.error or "Syncing account fills", credentials
 
     def refresh(self, credentials, scope=None):
         scope = scope or self.scope(credentials)
@@ -262,7 +262,7 @@ class BrokerReplayService:
         except Exception as exc:
             with self.lock:
                 if self.key in (None, scope):
-                    self.error = "券商同步暂不可用：" + type(exc).__name__
+                    self.error = "Account sync is temporarily unavailable: " + type(exc).__name__
                     if self.state is not None:
                         self.state["stale"] = True
         finally:
@@ -316,14 +316,14 @@ class BrokerReplayService:
                 unique = {row["t"]: row for row in rows}
                 prior_close = next((float(row["c"]) for row in unique.values() if stamp(row["t"]) == prior_end - pd.Timedelta(minutes=5)), None)
                 result = dict(bars=[row for row in unique.values() if stamp(row["t"]).date().isoformat() == day],
-                              previous_close=prior_close, source=f"Alpaca {feed.upper()} · 已完成5分钟行情", feed=feed,
+                              previous_close=prior_close, source=f"Alpaca {feed.upper()} · completed 5-minute bars", feed=feed,
                               observed_at=now.isoformat(), error=None)
                 save_private(path, result)
                 self.prices[key] = (time.monotonic(), result)
                 return result
             except Exception as exc:
                 result = copy.deepcopy(previous) if previous else dict(bars=[], previous_close=None, source=f"Alpaca {feed.upper()}")
-                result["error"] = "行情同步暂不可用：" + type(exc).__name__
+                result["error"] = "Price sync is temporarily unavailable: " + type(exc).__name__
                 return result
 
     def payload(self, ticker, date="", *, now=None, env=None):

@@ -77,15 +77,15 @@ export function startControlView(runtime: RuntimeCapabilities, snapshot: StartCo
     market: 'Market status has not been observed.',
   };
 
-  const heading = snapshot.running === true ? 'AI Bot Running'
-    : snapshot.running === false ? 'AI Bot Paused' : 'Bot status unavailable';
+  const heading = snapshot.running === true ? 'Trading Bot Running'
+    : snapshot.running === false ? 'Trading Bot Paused' : 'Bot status unavailable';
   const summary = snapshot.connected === true
     ? `${snapshot.isPaper === true ? 'Paper' : snapshot.isPaper === false ? 'Live' : 'Execution'} account connected.`
     : snapshot.connected === false ? 'Account disconnected.' : 'Checking account connection…';
   const detail = snapshot.running === false
     ? snapshot.policyReason && snapshot.policyReason !== 'Explicit start request required'
       ? `The execution service is stopped. ${snapshot.policyReason}`
-      : 'Click Start AI Bot to begin.'
+      : 'Click Start Trading Bot to begin.'
     : snapshot.running === true
       ? 'The server reports an active execution worker. Orders depend on the policy, account and market conditions.'
       : 'The server has not supplied a current execution status. Refresh status before interpreting the bot as stopped or running.';

@@ -19,6 +19,7 @@ type ReplayData = {
 };
 
 interface Props {
+  source: 'broker' | 'research';
   ticker: string;
   watchlist: string[];
   onSelectTicker: (ticker: string) => void;
@@ -32,8 +33,8 @@ const minute = (time: string) => {
 };
 const timeLabel = (m: number) => `${Math.floor((m + 570) / 60).toString().padStart(2, '0')}:${Math.floor((m + 570) % 60).toString().padStart(2, '0')}`;
 const money = (value: number | null | undefined) => Number.isFinite(value) ? `$${Number(value).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '—';
-const variants: Record<string, string> = { context: '原 Context', levels: '支撑压力', levels_error_risk: '支撑压力＋误差风险' };
-const actions = { B: { label: '买入开多 / Buy to Open (Long)', color: '#fb7185' }, S: { label: '卖出多仓 / Sell to Close (Long)', color: '#34d399' }, C: { label: '平空 / Buy to Cover', color: '#c4a0f4' }, X: { label: '开空 / Sell Short', color: '#fbbf24' }, BUY: { label: '买入（开/平待核） / Buy (Open/Close Unverified)', color: '#fb7185' }, SELL: { label: '卖出（开/平待核） / Sell (Open/Close Unverified)', color: '#34d399' } };
+const variants: Record<string, string> = { context: 'Baseline', levels: 'Support/resistance', levels_error_risk: 'Support/resistance + error risk' };
+const actions = { B: { label: 'Buy to open', color: '#fb7185' }, S: { label: 'Sell to close', color: '#34d399' }, C: { label: 'Buy to cover', color: '#c4a0f4' }, X: { label: 'Sell short', color: '#fbbf24' }, BUY: { label: 'Buy (open/close unverified)', color: '#fb7185' }, SELL: { label: 'Sell (open/close unverified)', color: '#34d399' } };
 
 function bounds(values: number[], includeZero = false): [number, number] {
   const finite = values.filter(Number.isFinite);
@@ -43,9 +44,8 @@ function bounds(values: number[], includeZero = false): [number, number] {
   return [low - padding, high + padding];
 }
 
-export function PriceActionReplayChart({ ticker, watchlist, onSelectTicker, refreshKey }: Props) {
+export function PriceActionReplayChart({ ticker, watchlist, onSelectTicker, refreshKey, source }: Props) {
   const [date, setDate] = useState('');
-  const [source, setSource] = useState<'broker' | 'research'>('research');
   const [variant, setVariant] = useState('levels_error_risk');
   const [dates, setDates] = useState<string[]>([]);
   const [data, setData] = useState<ReplayData | null>(null);
@@ -78,11 +78,11 @@ export function PriceActionReplayChart({ ticker, watchlist, onSelectTicker, refr
         const result: ReplayData = await response.json();
         if (disposed) return;
         if (result.available_dates?.length) setDates(result.available_dates);
-        if (!response.ok || !result.success || !Array.isArray(result.bars)) throw new Error(result.error || '这个股票和日期暂无回放。');
+        if (!response.ok || !result.success || !Array.isArray(result.bars)) throw new Error(result.error || 'No replay is available for this stock and date.');
         setError(''); setData(result);
         setCount(previous => initial || followRef.current ? result.bars.length : Math.min(previous, result.bars.length));
       }).catch(reason => {
-        if (!disposed) setError(reason instanceof Error ? reason.message : '读取回放失败');
+        if (!disposed) setError(reason instanceof Error ? reason.message : 'Could not load the replay');
       }).finally(() => { fetching = false; if (!disposed) setLoading(false); });
     };
     load(true);
@@ -127,7 +127,7 @@ export function PriceActionReplayChart({ ticker, watchlist, onSelectTicker, refr
   const fullRange: [number, number] = [Math.min(0, data?.chart_start ?? 0), Math.max(390, data?.chart_end ?? 390)];
   const plotRange = range[0] === 0 && range[1] === 390 ? fullRange : range;
   const width = 1200, left = 76, right = 28, plotWidth = width - left - right;
-  const panels = [{ top: 28, height: 338, label: '价格 ($)' }, { top: 400, height: 82, label: '成交量' }, { top: 513, height: 82, label: '持仓 (股)' }, { top: 626, height: 82, label: data?.is_simulated ? '模拟净盈亏 ($)' : '持仓与成交盈亏 · 费用未核 ($)' }];
+  const panels = [{ top: 28, height: 338, label: 'Price ($)' }, { top: 400, height: 82, label: 'Volume' }, { top: 513, height: 82, label: 'Position (shares)' }, { top: 626, height: 82, label: data?.is_simulated ? 'Simulated net P&L ($)' : 'P&L before fees ($)' }];
   const x = (m: number) => left + (m - plotRange[0]) / (plotRange[1] - plotRange[0]) * plotWidth;
   const priceBounds = bounds([...visible.bars.flatMap(bar => [bar.close, ...(bar.vwap === null ? [] : [bar.vwap])]), ...visible.fills.map(fill => fill.price)]);
   const shareBounds = bounds([data?.opening_shares || 0, ...visible.fills.flatMap(fill => fill.shares_after === null ? [] : [fill.shares_after])], true);
@@ -164,62 +164,59 @@ export function PriceActionReplayChart({ ticker, watchlist, onSelectTicker, refr
   const symbols = [...new Set([ticker, ...watchlist, 'SNDK', 'TSLA', 'NVDA', 'PLTR'])];
   const variantChoices = data?.variants?.map(item => typeof item === 'string' ? item : item.id || item.value || '').filter(Boolean) || Object.keys(variants);
 
-  return <section className="price-replay" aria-label="价格与买卖点回放">
+  return <section className="price-replay" aria-label="Price and trade replay">
     <header className="price-replay-heading">
       <div>
-        <div className="price-replay-eyebrow">QUANT.AI · 价格与买卖点复盘</div>
+        <div className="price-replay-eyebrow">INTRADAY REPLAY</div>
         <div className="price-replay-price">{money(activeBar?.close)} <span>{ticker}</span></div>
-        <div className="price-replay-subtitle">{data ? `${data.date} · 截至 ${marketTime.format(new Date(data.as_of)).slice(0, 5)} 美东 · ${data.is_live ? '当日自动更新' : data.partial ? '盘中保存' : '历史复盘'}` : '读取行情与成交'}</div>
+        <div className="price-replay-subtitle">{data ? `${data.date} · through ${marketTime.format(new Date(data.as_of)).slice(0, 5)} ET · ${data.is_live ? 'updates automatically' : data.partial ? 'saved intraday' : 'historical'}` : 'Loading prices and fills'}</div>
       </div>
       <div className="price-replay-selectors">
-        <label>来源 <select aria-label="回放数据来源" value={source} onChange={event => { setSource(event.target.value as 'broker' | 'research'); setDate(''); setDates([]); }}>
-          <option value="research">研究模拟 · 模型对照</option><option value="broker">券商真实成交 · 每日更新</option>
-        </select></label>
-        <label>日期 <select aria-label="价格回放日期" value={date || data?.date || ''} onChange={event => setDate(event.target.value)}>
-          {!dates.length && <option value="">最近保存</option>}
-          {date && dates.length > 0 && !dates.includes(date) && <option value={date}>{date} · 暂无研究回放</option>}
+        <label>Date <select aria-label="Replay date" value={date || data?.date || ''} onChange={event => setDate(event.target.value)}>
+          {!dates.length && <option value="">Latest</option>}
+          {date && dates.length > 0 && !dates.includes(date) && <option value={date}>{date} · no replay</option>}
           {dates.map(value => <option key={value} value={value}>{value}</option>)}
         </select></label>
-        {source === 'research' && <label>研究模型 <select aria-label="回放研究模型" value={variant} onChange={event => setVariant(event.target.value)}>
+        {source === 'research' && <label>Model <select aria-label="Replay model" value={variant} onChange={event => setVariant(event.target.value)}>
           {variantChoices.map(value => <option key={value} value={value}>{variants[value] || value}</option>)}
         </select></label>}
         <div className="price-replay-symbols">{symbols.map(symbol => <button key={symbol} className={ticker === symbol ? 'active' : ''} onClick={() => onSelectTicker(symbol)}>{symbol}</button>)}</div>
       </div>
     </header>
     <div className="price-replay-context">
-      <span className="price-replay-source">{source === 'broker' ? data?.is_paper === false ? '券商实盘成交' : '券商 Paper 成交' : '研究模拟成交'}</span>
-      <span>{data?.source_label || (source === 'broker' ? '正在同步券商逐笔成交' : '已保存的研究回放')}</span>
-      {data?.is_simulated ? <span>组合期初资金 {money(data.starting_equity)} · 单边摩擦假设 {data.cost_bps} bps</span> : <span>{data?.price_source} · 每15秒同步 · 实际费用未核，不扣模拟滑点</span>}
-      {data?.fills_updated_at && <span>成交同步 {marketTime.format(new Date(data.fills_updated_at))}{data.stale ? ' · 暂未更新' : ''}</span>}
-      {data?.last_bar_end && <span>最新完成K线 {marketTime.format(new Date(data.last_bar_end)).slice(0, 5)}</span>}
+      <span className="price-replay-source">{source === 'broker' ? data?.is_paper === false ? 'Live account fills' : 'Paper account fills' : 'Simulated fills'}</span>
+      <span>{data?.source_label || (source === 'broker' ? 'Syncing account fills' : 'Saved research replay')}</span>
+      {data?.is_simulated ? <span>Starting capital {money(data.starting_equity)} · Assumed cost per side {data.cost_bps} bps</span> : <span>{data?.price_source} · Refreshes every 15 seconds · Fees not included</span>}
+      {data?.fills_updated_at && <span>Fills updated {marketTime.format(new Date(data.fills_updated_at))}{data.stale ? ' · waiting for update' : ''}</span>}
+      {data?.last_bar_end && <span>Latest completed bar {marketTime.format(new Date(data.last_bar_end)).slice(0, 5)}</span>}
     </div>
     <div className="price-replay-toolbar">
       <div className="price-replay-buttons">
-        <button disabled={!data?.bars.length || loading} className={playing ? 'active' : ''} onClick={() => { if (!data) return; setFollowLatest(false); if (count >= data.bars.length) setCount(1); setPlaying(!playing); }}>{playing ? '⏸ 暂停' : source === 'broker' ? '▶ 播放复盘' : '▶ 播放仿真'}</button>
-        <button disabled={!data?.bars.length || loading} onClick={() => { setFollowLatest(false); setPlaying(false); setCount(1); setRange([0, 390]); setHover(null); }}>⟲ 重置</button>
-        {source === 'broker' && <button className={followLatest ? 'active' : ''} disabled={!data} onClick={() => { setFollowLatest(true); setPlaying(false); setCount(data?.bars.length || 0); setHover(null); }}>● 跟随最新</button>}
-        {[1, 2, 5, 10].map(value => <button key={value} aria-label={`${value}倍播放速度`} className={speed === value ? 'active' : ''} onClick={() => setSpeed(value)}>{value}x</button>)}
+        <button disabled={!data?.bars.length || loading} className={playing ? 'active' : ''} onClick={() => { if (!data) return; setFollowLatest(false); if (count >= data.bars.length) setCount(1); setPlaying(!playing); }}>{playing ? 'Pause' : source === 'broker' ? 'Play' : 'Play'}</button>
+        <button disabled={!data?.bars.length || loading} onClick={() => { setFollowLatest(false); setPlaying(false); setCount(1); setRange([0, 390]); setHover(null); }}>Restart</button>
+        {source === 'broker' && <button className={followLatest ? 'active' : ''} disabled={!data} onClick={() => { setFollowLatest(true); setPlaying(false); setCount(data?.bars.length || 0); setHover(null); }}>Follow latest</button>}
+        {[1, 2, 5, 10].map(value => <button key={value} aria-label={`${value}x playback speed`} className={speed === value ? 'active' : ''} onClick={() => setSpeed(value)}>{value}x</button>)}
       </div>
       <div className="price-replay-buttons">
-        {([{ label: '全天', range: [0, 390] }, { label: '早盘', range: [0, 150] }, { label: '午盘', range: [150, 270] }, { label: '尾盘', range: [270, 390] }] as Array<{ label: string; range: [number, number] }>).map(item => <button key={item.label} className={range[0] === item.range[0] && range[1] === item.range[1] ? 'active' : ''} onClick={() => setRange(item.range)}>{item.label}</button>)}
-        <button aria-label="放大价格图" onClick={() => zoom(.65)}>＋ 放大</button>
-        <button aria-label="缩小价格图" onClick={() => zoom(1.5)}>－ 缩小</button>
+        {([{ label: 'Full day', range: [0, 390] }, { label: 'Morning', range: [0, 150] }, { label: 'Midday', range: [150, 270] }, { label: 'Close', range: [270, 390] }] as Array<{ label: string; range: [number, number] }>).map(item => <button key={item.label} className={range[0] === item.range[0] && range[1] === item.range[1] ? 'active' : ''} onClick={() => setRange(item.range)}>{item.label}</button>)}
+        <button aria-label="Zoom in on the chart" onClick={() => zoom(.65)}>Zoom in</button>
+        <button aria-label="Zoom out of the chart" onClick={() => zoom(1.5)}>Zoom out</button>
       </div>
     </div>
-    {loading ? <div className="price-replay-message" role="status">正在读取 {ticker} 的价格与买卖点…</div> : !data && error ? <div className="price-replay-message error" role="status">{error}{source === 'broker' && ' · 15秒后自动重试'}</div> : data && <>
-      {(error || data.market_error || data.stale) && <div role="status" className="price-replay-footnote">{error || data.market_error || '当前显示最近成功同步的数据，等待券商刷新。'}</div>}
-      {!data.bars.length && <div role="status" className="price-replay-footnote">该日暂无可用的已完成K线；已取得的成交仍按真实时刻显示。</div>}
-      {data.inventory_reconciled === false && <div role="status" className="price-replay-footnote">库存尚未对账：保留真实买入/卖出，开多/平空分类、持仓和盈亏暂显示 —。</div>}
+    {loading ? <div className="price-replay-message" role="status">Loading {ticker} prices and trades…</div> : !data && error ? <div className="price-replay-message error" role="status">{error}{source === 'broker' && ' · Retrying in 15 seconds'}</div> : data && <>
+      {(error || data.market_error || data.stale) && <div role="status" className="price-replay-footnote">{error || data.market_error || 'Showing the last successful update while waiting for the broker.'}</div>}
+      {!data.bars.length && <div role="status" className="price-replay-footnote">No completed price bars for this day. Fills are shown at their actual times.</div>}
+      {data.inventory_reconciled === false && <div role="status" className="price-replay-footnote">Positions are not reconciled yet, so open/close labels, positions and P&L show —.</div>}
       <div className="price-replay-readout">
-        <span>美东时间 <b>{activeBar ? marketTime.format(new Date(activeBar.time)).slice(0, 5) : '—'}</b></span>
-        <span>价格 <b>{money(activeBar?.close)}</b></span><span>均价代理 <b>{money(activeBar?.vwap)}</b></span>
-        <span>该棒成交量 <b>{activeBar?.volume.toLocaleString() ?? '—'}</b></span>
-        <span>回放持仓 <b>{lastShares === null ? '—' : `${lastShares} 股`}</b></span>
-        <span>{data.is_simulated ? '模拟净盈亏' : '成交与持仓盈亏（费用未核）'} <b style={{ color: (latestMark?.pnl ?? 0) >= 0 ? '#34d399' : '#fb7185' }}>{money(latestMark?.pnl)}</b></span>
+        <span>Time (ET) <b>{activeBar ? marketTime.format(new Date(activeBar.time)).slice(0, 5) : '—'}</b></span>
+        <span>Price <b>{money(activeBar?.close)}</b></span><span>Average price <b>{money(activeBar?.vwap)}</b></span>
+        <span>Bar volume <b>{activeBar?.volume.toLocaleString() ?? '—'}</b></span>
+        <span>Position <b>{lastShares === null ? '—' : `${lastShares} shares`}</b></span>
+        <span>{data.is_simulated ? 'Simulated net P&L' : 'P&L before fees'} <b style={{ color: (latestMark?.pnl ?? 0) >= 0 ? '#34d399' : '#fb7185' }}>{money(latestMark?.pnl)}</b></span>
       </div>
-      <div className="price-replay-legend"><span style={{ color: '#38bdf8' }}>━ Price / 价格线</span><span style={{ color: '#e9ad54' }}>━ OHLCV 均价代理 / OHLCV Average Price Proxy</span>{Object.entries(actions).filter(([key]) => key.length === 1 || data.inventory_reconciled === false).map(([key, value]) => <span key={key} style={{ color: value.color }}>{key} · {value.label}</span>)}<span>标记数字＝股数 / Marker Numbers = Shares</span></div>
+      <div className="price-replay-legend"><span style={{ color: '#38bdf8' }}>━ Price</span><span style={{ color: '#e9ad54' }}>━ Average price (from bars)</span>{Object.entries(actions).filter(([key]) => key.length === 1 || data.inventory_reconciled === false).map(([key, value]) => <span key={key} style={{ color: value.color }}>{key} · {value.label}</span>)}<span>Numbers on markers are shares</span></div>
       <div className="price-replay-canvas">
-        <svg viewBox={`0 0 ${width} 744`} role="img" aria-label={`${ticker}价格线、成交量、持仓和模拟盈亏`} onMouseMove={handleHover} onMouseLeave={() => setHover(null)}>
+        <svg viewBox={`0 0 ${width} 744`} role="img" aria-label={`${ticker} price, volume, position and P&L`} onMouseMove={handleHover} onMouseLeave={() => setHover(null)}>
           <defs>{panels.map((panel, i) => <clipPath id={`${clip}-${i}`} key={i}><rect x={left} y={panel.top - 8} width={plotWidth} height={panel.height + 16} /></clipPath>)}</defs>
           {panels.map((panel, index) => <g key={panel.label}>
             <rect x={left} y={panel.top} width={plotWidth} height={panel.height} fill={index % 2 ? '#0d1520' : '#0b121c'} stroke="#263244" />
@@ -234,8 +231,8 @@ export function PriceActionReplayChart({ ticker, watchlist, onSelectTicker, refr
               const px = x(minute(fill.time)), py = y(fill.price, 0), up = fill.action === 'B' || fill.action === 'C' || fill.action === 'BUY';
               const size = Math.min(8, 4 + Math.sqrt(fill.shares) / 2), color = actions[fill.action].color;
               const sameTime = visible.fills.slice(0, index).filter(other => other.time === fill.time).length;
-              return <g key={`${fill.time}-${index}`} data-testid="replay-fill" tabIndex={0} role="img" aria-label={`${marketTime.format(new Date(fill.time))} ${actions[fill.action].label} ${fill.shares} 股 / shares ${money(fill.price)}`}>
-                <title>{`${ticker} · ${marketTime.format(new Date(fill.time))} · ${actions[fill.action].label} ${fill.shares} 股 / shares @ ${money(fill.price)} · 成交后持仓 / Position After Fill: ${fill.shares_after ?? '未核 / Unverified'} 股 / shares`}</title>
+              return <g key={`${fill.time}-${index}`} data-testid="replay-fill" tabIndex={0} role="img" aria-label={`${marketTime.format(new Date(fill.time))} ${actions[fill.action].label} ${fill.shares} shares ${money(fill.price)}`}>
+                <title>{`${ticker} · ${marketTime.format(new Date(fill.time))} · ${actions[fill.action].label} ${fill.shares} shares @ ${money(fill.price)} · Position after fill: ${fill.shares_after ?? 'unverified'} shares`}</title>
                 <path d={up ? `M${px},${py-size}L${px-size},${py+size}L${px+size},${py+size}Z` : `M${px},${py+size}L${px-size},${py-size}L${px+size},${py-size}Z`} fill={color} />
                 <text x={px} y={py + (up ? -12 : 19) + (up ? -1 : 1) * sameTime * 11} textAnchor="middle" fontSize="10" fontWeight="700" fill={color}>{fill.action}{fill.shares}</text>
               </g>;
@@ -248,12 +245,12 @@ export function PriceActionReplayChart({ ticker, watchlist, onSelectTicker, refr
           {ticks.map(tick => <text key={tick} x={x(tick)} y={733} textAnchor="middle" fill="#94a3b8" fontSize="12">{timeLabel(tick)}</text>)}
         </svg>
       </div>
-      <div className="price-replay-seek"><span>{count} / {data.bars.length} 根</span><input aria-label="回放进度" type="range" min={1} max={Math.max(1, data.bars.length)} disabled={!data.bars.length} value={Math.max(1, count)} onChange={event => { setFollowLatest(false); setPlaying(false); setCount(Number(event.target.value)); setHover(null); }} /><span>{visible.fills.length} 条成交标记</span></div>
-      <div className="price-replay-footnote">{data.is_simulated ? '研究模拟：价格使用已完成K线收盘价，净盈亏含模拟摩擦。' : `${data.pnl_basis || ''}。成交以券商FILL流水为准，未平仓使用行情或最近成交估值；不是账户总净值。`}</div>
-      <details className="price-replay-fills" open><summary>{ticker} · {data.date} · 逐笔成交明细</summary><div>
-        <table><thead><tr><th>美东时间</th><th>股票</th><th>操作</th><th>股数</th><th>成交价</th><th>成交后持仓</th><th>已实现FIFO（费用未核）</th></tr></thead><tbody>
+      <div className="price-replay-seek"><span>{count} / {data.bars.length} bars</span><input aria-label="Replay progress" type="range" min={1} max={Math.max(1, data.bars.length)} disabled={!data.bars.length} value={Math.max(1, count)} onChange={event => { setFollowLatest(false); setPlaying(false); setCount(Number(event.target.value)); setHover(null); }} /><span>{visible.fills.length} fills</span></div>
+      <div className="price-replay-footnote">{data.is_simulated ? 'Simulation based on completed-bar closing prices. Net P&L includes the assumed cost.' : `${data.pnl_basis || ''}. Fills come from the broker record. Open positions are valued at the latest price. This is not total account equity.`}</div>
+      <details className="price-replay-fills" open><summary>{ticker} · {data.date} · Fills</summary><div>
+        <table><thead><tr><th>Time (ET)</th><th>Stock</th><th>Action</th><th>Shares</th><th>Price</th><th>Position after</th><th>Realized P&amp;L before fees (FIFO)</th></tr></thead><tbody>
           {visible.fills.map((fill, index) => <tr key={`${fill.time}-${index}`}><td>{marketTime.format(new Date(fill.time))}</td><td>{ticker}</td><td style={{ color: actions[fill.action].color }}>{fill.action} · {actions[fill.action].label}</td><td>{fill.shares}</td><td>{money(fill.price)}</td><td>{fill.shares_after ?? '—'}</td><td>{money(fill.realized_pnl)}</td></tr>)}
-          {!visible.fills.length && <tr><td colSpan={7}>当前回放范围内没有已确认成交。</td></tr>}
+          {!visible.fills.length && <tr><td colSpan={7}>No fills in this part of the replay.</td></tr>}
         </tbody></table>
       </div></details>
     </>}
