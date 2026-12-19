@@ -98,6 +98,16 @@ class S610Strategy:
         self.live.start_warmup()
         self.status = {"state": "waiting"}
 
+    def prepare(self, now: pd.Timestamp) -> dict:
+        """Called while the market is closed: keeps the history warm and computes today's signals at 09:26 ET."""
+        if self.live.status.get("state") not in ("ready", "warming"):
+            self.live.start_warmup()
+        try:
+            sigs = self.live.signals(now.to_pydatetime())
+        except Exception as exc:
+            return {**self.live.status, "signal_error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+        return {**self.live.status, "today_s10r": None if sigs is None else [x["symbol"] for x in sigs if x.get("rule") == RULE]}
+
     def latest_prices(self, symbols) -> dict:
         out = {}
         for i in range(0, len(symbols), 100):
