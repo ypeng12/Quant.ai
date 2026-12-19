@@ -1110,12 +1110,12 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
               <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.72rem', color: 'var(--color-text-secondary)' }}>Total Trades</div>
-                  <div style={{ fontSize: '1rem', fontWeight: 900, color: '#fff' }}>{historyNotice ? 'Unavailable' : `${totalTradesCount} orders`}</div>
+                  <div style={{ fontSize: '1rem', fontWeight: 900, color: '#fff' }}>{historyNotice ? (historyAvailable === null ? 'Loading…' : 'Unavailable') : `${totalTradesCount} orders`}</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '0.72rem', color: 'var(--color-text-secondary)' }}>Wins / Losses</div>
                   <div style={{ fontSize: '1rem', fontWeight: 900 }}>
-                    {historyNotice ? 'Unavailable' : <><span style={{ color: 'var(--color-green)' }}>{winsCount}</span>
+                    {historyNotice ? (historyAvailable === null ? 'Loading…' : 'Unavailable') : <><span style={{ color: 'var(--color-green)' }}>{winsCount}</span>
                     <span style={{ color: '#444', margin: '0 4px' }}>/</span>
                     <span style={{ color: 'var(--color-red)' }}>{lossesCount}</span></>}
                   </div>
@@ -1123,7 +1123,7 @@ export function BrokerPanel({ watchlist = [], runtime = INITIAL_RUNTIME, onRunti
                 <div style={{ textAlign: 'right', minWidth: '100px' }}>
                   <div style={{ fontSize: '0.72rem', color: 'var(--color-text-secondary)' }}>Realized PnL ({effectiveDate})</div>
                   <div style={{ fontSize: '1.3rem', fontWeight: 900, color: dayPnlPending ? '#888' : realizedPnl >= 0 ? 'var(--color-green)' : 'var(--color-red)' }}>
-                    {historyNotice ? 'Unavailable' : dayPnlPending ? 'Pending reconciliation' : signedUsd(realizedPnl)}
+                    {historyNotice ? (historyAvailable === null ? 'Loading…' : 'Unavailable') : dayPnlPending ? 'Pending reconciliation' : signedUsd(realizedPnl)}
                   </div>
                 </div>
               </div>
