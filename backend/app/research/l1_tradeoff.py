@@ -60,19 +60,20 @@ def decision_dataset(q, *, horizons=HORIZONS, decision_interval="5s", max_quote_
     if not grids:
         raise ValueError("No regular-session observations")
     grid = grids[0].append(grids[1:]).tz_convert("America/New_York")
-    times, decisions = q.index.asi8, grid.asi8
+    # pandas 3 may store timestamps in microseconds; all arithmetic below is in nanoseconds.
+    times, decisions = q.index.as_unit("ns").asi8, grid.as_unit("ns").asi8
     previous = np.searchsorted(times, decisions, side="right") - 1
     safe = np.maximum(previous, 0)
     valid = (previous >= 0) & (decisions-times[safe] <= age.value)
     exchange_age = None
     if "exchange_timestamp" in q:
-        exchange_times = pd.DatetimeIndex(q.exchange_timestamp).asi8
+        exchange_times = pd.DatetimeIndex(q.exchange_timestamp).as_unit("ns").asi8
         exchange_age = (decisions-exchange_times[safe])/1e9
         # A newly arrived backlog is arrival-fresh but market-stale. Enforce
         # the same explicit freshness parameter on both clocks.
         valid &= (exchange_age >= 0) & (exchange_age <= age.total_seconds())
     if invalid_times is not None and len(invalid_times):
-        invalid = np.sort(pd.DatetimeIndex(invalid_times).asi8)
+        invalid = np.sort(pd.DatetimeIndex(invalid_times).as_unit("ns").asi8)
         last_invalid = np.searchsorted(invalid, decisions, side="right") - 1
         valid &= (last_invalid < 0) | (times[safe] > invalid[np.maximum(last_invalid, 0)])
     segments, mids = q.segment.to_numpy(), q.mid.to_numpy()
@@ -166,7 +167,7 @@ def _cost_diagnostics(frame, one_way_costs, decision_interval):
     for cost in one_way_costs:
         hurdle = 2*cost/10000
         signal = np.where(np.abs(frame.prediction) > hurdle, np.sign(frame.prediction), 0.)
-        adjacent = (np.diff(frame.index.asi8) == pd.Timedelta(decision_interval).value)
+        adjacent = (np.diff(frame.index.as_unit("ns").asi8) == pd.Timedelta(decision_interval).value)
         adjacent &= np.diff(frame.segment.to_numpy()) == 0
         changes = np.abs(np.diff(signal))[adjacent]
         rows.append(dict(one_way_cost_bps=cost, round_trip_hurdle_bps=2*cost,
