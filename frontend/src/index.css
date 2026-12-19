@@ -388,6 +388,22 @@ select:focus, input[type="text"]:focus {
   background: var(--color-green);
 }
 
+.primary-tab {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: #a8b3c0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+.primary-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.06); }
+.primary-tab.active { color: #ffffff; background: #1f4f86; }
+.primary-tab:focus-visible { outline: 2px solid #5fa8f5; outline-offset: 2px; }
+
 /* Stats Divider */
 .stats-divider {
   height: 1px;
@@ -1336,3 +1352,7 @@ select:focus, input[type="text"]:focus {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.app-container.full-width { grid-template-columns: minmax(0, 1fr); }
+.app-container.full-width > .sidebar { display: none; }
+.app-container.full-width > .main-content { border-right: none; width: 100%; max-width: 1400px; margin: 0 auto; box-sizing: border-box; }

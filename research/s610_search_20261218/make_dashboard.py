@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the public 610 hype-fade dashboard (self-contained HTML, served by the app at /charts/).
+"""Build the public News Reversal Strategy page (610 hype fade, rule S10R) (self-contained HTML, served by the app at /charts/).
 
 Inputs: replay_ledger.parquet (recursive day-by-day replay of the live shadow code from 2026-06-01),
 daily bars, the live shadow ledger. Capital simulation: $100,000 start; each new trade gets 20% of current equity
 (scaled down when more than 5 would be open); shorts are marked to market at every close; 10 bp round-trip cost.
-Output: backend/data/charts/s610_signal_dashboard.html"""
+Output: backend/data/charts/news_reversal_strategy.html"""
 import json
 from pathlib import Path
 
@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 Q = Path.home() / "QuantLocal"
-OUT = ROOT / "backend/data/charts/s610_signal_dashboard.html"
+OUT = ROOT / "backend/data/charts/news_reversal_strategy.html"
 COST = 0.001
 START = 100_000.0
 

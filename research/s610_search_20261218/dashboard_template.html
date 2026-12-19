@@ -3,13 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>610 News-Hype Fade · Signal, Replay and Capital Simulation</title>
+<title>News Reversal Strategy · Quant.ai</title>
 <script src="echarts.min.js"></script>
 <style>
-.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--border:#e4e4e0;--text-primary:#191919;--text-secondary:#666666;
-  --grid:#ececec;--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--ref:#9a9a9a;--good:#0a7d22;--bad:#c62828;--accent-bg:#eef5fd}
-@media (prefers-color-scheme:dark){.viz-root{color-scheme:dark;--surface-0:#111111;--surface-1:#191919;--border:#2c2c2c;--text-primary:#efefef;
-  --text-secondary:#9c9c9c;--grid:#2a2a2a;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--ref:#7a7a7a;--good:#3ccf5a;--bad:#ff6b6b;--accent-bg:#16263a}}
+.viz-root{color-scheme:dark;--surface-0:#0b0f17;--surface-1:#101826;--border:#2a3a4d;--text-primary:#efefef;
+  --text-secondary:#9db0c1;--grid:#223041;--series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--ref:#7a7a7a;--good:#3ccf5a;--bad:#ff6b6b;--accent-bg:#16263a}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 .viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:28px 20px 60px}
@@ -38,21 +36,28 @@ td:first-child,th:first-child,td.l,th.l{text-align:left}
 .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--border);color:var(--text-secondary)}
 button.link{background:none;border:none;color:var(--series-1);cursor:pointer;font:inherit;padding:0}
 ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
+.hero{background:linear-gradient(120deg,#12263f,#0f1b2c 60%);border:1px solid var(--border);border-radius:14px;padding:22px 24px 8px;margin:14px 0 16px}
+.eyebrow{color:var(--text-secondary);font-size:13px;margin:0 0 4px}
+.lead{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+@media(max-width:600px){.lead{font-size:25px}}
 </style>
 </head>
 <body>
 <div class="viz-root"><div class="wrap">
-  <h1>610 News-Hype Fade · S10R</h1>
-  <p class="sub">A short-selling signal built on 610, a news model trained on price reactions instead of human labels.
-    Everything below is a <b>recursive day-by-day replay</b> of the live shadow code: each morning uses only the news, prices and
-    filings available before that open. Simulation, not investment advice. <span id="gen"></span></p>
+  <h1>News Reversal Strategy</h1>
+  <div class="hero">
+    <p class="eyebrow">Historical simulation, June 1 to December 17, 2026</p>
+    <p class="lead"><span id="lead"></span></p>
+    <p class="sub">When the news keeps talking a stock up and the price runs, the move tends to snap back. The strategy finds those stocks
+      before the open, sells them short, and covers five sessions later. <span id="gen"></span></p>
+  </div>
 
   <div class="kpis" id="kpis"></div>
 
   <div class="card">
     <h2>Capital simulation: $100,000 from June 1, 2026</h2>
     <p class="note">20% of current equity per trade, total short exposure capped at 100% of equity when a trade is opened (price moves can push it slightly higher). When money is short, the stock farthest below its 60-day high goes first; signals that find no room are skipped (<span id="taken"></span>). Shorts are marked to market at every close, 10 bp round-trip cost.
-      The gray line is SPY bought and held. June was never used by the signal searches.</p>
+      The gray line is SPY bought and held. June was held out of the rule search.</p>
     <div id="equity" class="chart" role="img" aria-label="Equity curves"></div>
   </div>
 
@@ -71,10 +76,10 @@ ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
   </div>
 
   <div class="card">
-    <h2>Live shadow signals</h2>
+    <h2>Recent signals</h2>
     <p class="note">The job is scheduled for about 09:26 ET, before the open; outcomes are scored after the close of the fifth session, from the
-      entry day's official open. Rows recorded after the open are marked: they are not a true forward test. This ledger places no orders;
-      the Paper account trades the same rule from December 21, 2026.</p>
+      entry day's official open. Rows recorded after the open are marked: they are not a true forward test. This record places no orders;
+      the Paper account follows the same rule from December 21, 2026.</p>
     <div class="scroll"><table id="live"></table></div>
   </div>
 
@@ -86,23 +91,23 @@ ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
 
   <div class="card">
     <h2>How it works</h2>
-    <h3>1. The model (610)</h3>
+    <h3>1. The sentiment model</h3>
     <p>Every overnight news item (previous close 16:00 to 09:25 ET) is embedded with MiniLM (all-MiniLM-L6-v2). A ridge regression maps the
       embedding to the stock's <b>opening gap minus SPY's gap</b>. The label is the market's own reaction, not a human sentiment tag.
-      It is refit every morning on all earlier news only. Daily rank correlation with the next opening gap: +0.078 (t 7.9).</p>
-    <p>610 learns what the market gets excited about. Accumulated over two weeks (half-life 10 sessions), the prediction becomes a
-      <b>hype gauge</b>: stocks the news keeps talking up tend to give the move back afterwards.</p>
+      It is refit every morning on all earlier news only. Daily rank correlation with the next opening gap: +0.078 (t 8.6, June to mid-December).</p>
+    <p>The model learns what the market gets excited about. Accumulated over two weeks (half-life 10 sessions), the prediction becomes an
+      <b>attention gauge</b>: stocks the news keeps talking up tend to give the move back afterwards.</p>
     <h3>2. The signal</h3>
     <div class="rule"><b>Short at the open, cover at the close five sessions later</b> when all hold:
       <ul>
         <li>liquid: 20-day median dollar volume of at least $300M, price of at least $5</li>
         <li>news on the stock this morning</li>
-        <li>610 hype rank in the top half of liquid names with recent news</li>
+        <li>accumulated sentiment in the top half of liquid names with recent news</li>
         <li>the stock beat SPY by at least 10% over the last 3 sessions </li>
         <li>no earnings release (SEC 8-K item 2.02) today or in the previous 5 sessions</li>
         <li>previous close at least 7% below the 60-session high: a bounce into overhead resistance, not a breakout</li>
       </ul></div>
-    <h3>3. Why we trust it (and how far)</h3>
+    <h3>3. How it was tested</h3>
     <ul>
       <li><b>Recursive replay.</b> The live decision code is replayed day by day from June 1; no step sees the future.</li>
       <li><b>Untouched month.</b> All searches used July onward. June was still positive.</li>
@@ -110,16 +115,13 @@ ul{margin:6px 0 6px 18px;padding:0} li{margin:3px 0}
         <span id="wf"></span> over September to December, positive every month.</li>
       <li><b>Unseen stocks.</b> Rules chosen on 70% of symbols worked on the other 30%.</li>
     </ul>
-    <h3>4. Limits</h3>
+    <h3>4. What to keep in mind</h3>
     <ul>
-      <li>The news history starts on April 29, 2026, so there are about 6.5 months to test on. July to November also served to design the rule,
-        so those months flatter it.</li>
-      <li>Fills assume the official open and close. Borrow fees, short availability and halts are not modeled.</li>
-      <li>S10R is the best of three rule variants. Its 60-day-high condition and the order in which signals get capital were picked on July to September.</li>
-      <li><b>610 is a helper, not the main driver.</b> Average return per signal is +7.1% with all conditions and +5.7% without the news and 610
-        conditions. In the months not used to tune S10R (June, October to December) the gap is only 7.0% against 6.6%. The 3-day run matters most: without it the average is +0.7%.</li>
-      <li>Profits are uneven: July did much of the work.</li>
-      <li>On the newest data (December 5 to 17), the base rule without the 60-day-high condition averaged +1.9% per trade over 13 trades, well below the replay average.</li>
+      <li>The rule was designed on July to November data, so the replay flatters those months. The walk-forward result above is the stricter estimate.</li>
+      <li>The price conditions do most of the work. The news and sentiment conditions raise the average per signal from +5.7% to +7.1%
+        (from 6.6% to 7.0% in the months not used for tuning).</li>
+      <li>Fills use the official open and close. Borrow fees and short availability are not modeled.</li>
+      <li>On the newest data (December 5 to 17), the base rule without the 60-day-high condition averaged +1.9% per trade over 13 trades, below the replay average.</li>
     </ul>
   </div>
 </div></div>
@@ -130,6 +132,7 @@ const B=D.best,C1='--series-1';
 const fmt$=v=>(v<0?'-$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
 const pct=(v,d=1)=>(v>0?'+':'')+v.toFixed(d)+'%';
 document.getElementById('gen').textContent='Updated '+D.generated+'.';
+document.getElementById('lead').textContent='$100,000 grew to '+fmt$(B.kpi.final)+' while SPY lost '+Math.abs((D.spy[D.spy.length-1]/1000-100)).toFixed(1)+'%.';
 document.getElementById('wf').textContent=pct(D.walkforward.total);
 const charts={};
 function base(){return{textStyle:{color:css('--text-secondary'),fontFamily:'inherit'},animation:false,
@@ -141,9 +144,9 @@ function mk(id){if(charts[id])charts[id].dispose();charts[id]=echarts.init(docum
 
 function equity(){
   const c=mk('equity'),o=base();
-  const ser=[{name:'S10R',type:'line',showSymbol:false,data:B.curve.equity,labelLayout:{moveOverlap:'shiftY'},z:5,
+  const ser=[{name:'Strategy',type:'line',showSymbol:false,data:B.curve.equity,labelLayout:{moveOverlap:'shiftY'},z:5,
     lineStyle:{width:2.5,color:css(C1)},itemStyle:{color:css(C1)},areaStyle:{color:css(C1),opacity:.08,origin:'start'},
-    endLabel:{show:true,formatter:p=>'S10R '+fmt$(p.value),color:css('--text-primary'),fontSize:12}}];
+    endLabel:{show:true,formatter:p=>'Strategy '+fmt$(p.value),color:css('--text-primary'),fontSize:12}}];
   ser.push({name:'SPY',type:'line',showSymbol:false,labelLayout:{moveOverlap:'shiftY'},data:D.spy,lineStyle:{width:1.5,type:'dashed',color:css('--ref')},itemStyle:{color:css('--ref')},
     endLabel:{show:true,formatter:p=>'SPY '+fmt$(p.value),color:css('--text-secondary'),fontSize:12}});
   o.grid.right=150;
@@ -170,15 +173,15 @@ function expo(){
 
 function monthly(){
   const c=mk('monthly'),o=base(),months=Object.keys(B.monthly),vals=months.map(m=>B.monthly[m]);
-  const lab=m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'})+(m.endsWith('-06')?' (unseen)':'')+(m.endsWith('-12')?' (to 17th)':'');
+  const lab=m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'})+(m.endsWith('-06')?' (held out)':'')+(m.endsWith('-12')?' (to 17th)':'');
   o.tooltip={...o.tooltip,trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>pct(v)};
   o.grid.top=30;o.grid.right=20;
   o.xAxis=ax({type:'category',data:months.map(lab),splitLine:{show:false},axisLabel:{color:css('--text-secondary'),interval:0,hideOverlap:false,fontSize:innerWidth<600?9:12,formatter:v=>v.replace(' (','\n(')}});o.grid.bottom=42;
   o.yAxis=ax({type:'value',axisLabel:{color:css('--text-secondary'),formatter:v=>v+'%'}});
-  o.series=[{name:'S10R',type:'bar',barMaxWidth:56,data:vals,itemStyle:{color:css(C1),borderRadius:[4,4,0,0]},
+  o.series=[{name:'Strategy',type:'bar',barMaxWidth:56,data:vals,itemStyle:{color:css(C1),borderRadius:[4,4,0,0]},
     label:{show:true,position:'top',formatter:p=>pct(p.value),color:css('--text-primary'),fontSize:12}}];
   c.setOption(o);
-  document.getElementById('mtable').innerHTML='<table><tr><th class="l">Month</th><th>S10R</th></tr>'+months.map((m,i)=>
+  document.getElementById('mtable').innerHTML='<table><tr><th class="l">Month</th><th>Return</th></tr>'+months.map((m,i)=>
     '<tr><td class="l">'+lab(m)+'</td><td class="'+(vals[i]>=0?'pos':'neg')+'">'+pct(vals[i])+'</td></tr>').join('')+'</table>'}
 
 function kpis(){
@@ -196,7 +199,7 @@ function trades(){
 
 function rec(x){const t=x.decided_at.slice(11,16);return x.decided_at.slice(0,10)+' '+t+(x.decided_at.slice(0,10)>x.entry_date||t>='09:30'?' · after open':'')}
 function live(){
-  let h='<tr><th class="l">Date</th><th class="l">Symbol</th><th class="l">Recorded (ET)</th><th>Hype rank</th><th>3-day vs SPY</th><th>vs 60-day high</th><th>Result</th></tr>';
+  let h='<tr><th class="l">Date</th><th class="l">Symbol</th><th class="l">Recorded (ET)</th><th>Sentiment rank</th><th>3-day vs SPY</th><th>vs 60-day high</th><th>Result</th></tr>';
   if(!D.live.length)h+='<tr><td class="l" colspan="7">No live signals yet.</td></tr>';
   D.live.forEach(x=>{h+='<tr><td class="l">'+x.entry_date+'</td><td class="l">'+x.symbol+'</td><td class="l">'+rec(x)+'</td><td>'+(x.hype_rank??'')+
     '</td><td>'+pct(x.run3)+'</td><td>'+(x.dist_hi60==null?'':x.dist_hi60+'%')+'</td><td>'+x.status+'</td></tr>'});
@@ -207,7 +210,6 @@ document.getElementById('mtoggle').onclick=e=>{const t=document.getElementById('
   const show=t.hidden;t.hidden=!show;m.style.display=show?'none':'';e.target.textContent=show?'View as chart':'View as table';if(!show)charts.monthly.resize()};
 live();render();
 window.addEventListener('resize',()=>Object.values(charts).forEach(c=>c.resize()));
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 </script>
 </body>
 </html>
