@@ -88,3 +88,64 @@ def test_live_engine_waits_for_0926_and_throttles_retries(tmp_path, monkeypatch)
     except RuntimeError:
         pass
     assert eng.signals(datetime(2026, 12, 21, 9, 27, 5, tzinfo=sh.NY)) is None and len(calls) == 1   # no retry for 60 s
+
+
+def test_borrow_block_reads_the_new_field_first_and_fails_closed():
+    from types import SimpleNamespace as NS
+    from app.broker.s610_strategy import borrow_block
+    assert borrow_block(NS(shortable=True, borrow_status="easy_to_borrow")) is None          # old flag removed
+    assert borrow_block(NS(shortable=True, borrow_status=NS(value="easy_to_borrow"))) is None  # SDK enum
+    assert borrow_block(NS(shortable=True, borrow_status="hard_to_borrow", easy_to_borrow=True)) == "hard_to_borrow"
+    assert borrow_block(NS(shortable=True, easy_to_borrow=True)) is None                     # old SDK
+    assert borrow_block(NS(shortable=True)) == "hard_to_borrow"
+    assert borrow_block(NS(shortable=False, borrow_status="easy_to_borrow")) == "not_shortable"
+    assert borrow_block(NS(tradable=False, shortable=True, borrow_status="easy_to_borrow")) == "not_tradable"
+    assert borrow_block({}) == "not_shortable"
+
+
+def _targets(assets, plan_out, held=(), shorting=True):
+    """Runs the real _s610_targets with a fake broker; returns (targets, status, asset lookups)."""
+    from types import SimpleNamespace as NS
+    import pandas as pd
+    from app.broker.live_runner import LiveTradingRunner as R
+    calls = []
+
+    def get_asset(s):
+        calls.append(s)
+        if isinstance(assets[s], Exception):
+            raise assets[s]
+        return assets[s]
+
+    strategy = NS(name="s610_s10r_v1", gross_limit=1.0, symbol_limit=0.2, cost_bps=5.0, status={},
+                  latest_prices=lambda syms: {s: 50.0 for s in syms})
+
+    def weights(*a):
+        strategy.status = {"state": "holding", "entered": [s for s, w in plan_out.items() if w != "keep"]}
+        return dict(plan_out)
+
+    strategy.weights = weights
+    r = R.__new__(R)
+    r.adapter, r.strategy_params = NS(client=NS(get_asset=get_asset)), {"allow_shorting": True}
+    r._s610_strategy, r._s610_entry_dates = strategy, lambda now, h: {}
+    now = pd.Timestamp("2026-12-22 09:31", tz="America/New_York")
+    for _ in range(3):                                      # three 2-second cycles
+        r._s610_targets(now, now + pd.Timedelta(hours=6), {"shorting_enabled": shorting}, list(held), {}, 10000.0)
+    return r._quant_targets, strategy.status, calls
+
+
+def test_runner_blocks_only_the_names_that_cannot_be_borrowed():
+    from types import SimpleNamespace as NS
+    etb, htb = NS(shortable=True, borrow_status="easy_to_borrow"), NS(shortable=True, borrow_status="hard_to_borrow")
+    held = [{"ticker": "H", "shares": -40, "current_price": 50.0}]
+    t, st, calls = _targets({"A": etb, "B": htb, "C": RuntimeError("down")},
+                            {"H": "keep", "A": -0.2, "B": -0.2, "C": -0.2}, held)
+    assert t == {"H": -40, "A": -40}                        # held shorts are untouched, C does not stop the cycle
+    assert st["entered"] == ["A"]
+    assert st["borrow_blocked"] == {"B": "hard_to_borrow", "C": "asset_lookup_failed:RuntimeError"}
+    assert sorted(calls) == ["A", "B", "C"]                 # one lookup each, not one per cycle
+
+
+def test_runner_opens_nothing_when_the_account_cannot_short():
+    from types import SimpleNamespace as NS
+    t, st, calls = _targets({"A": NS(shortable=True, borrow_status="easy_to_borrow")}, {"A": -0.2}, shorting=False)
+    assert t == {} and calls == [] and st["borrow_blocked"] == {"A": "account_shorting_disabled"}

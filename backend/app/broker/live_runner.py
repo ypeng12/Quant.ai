@@ -318,10 +318,13 @@ class LiveTradingRunner:
         # A short needs the broker to allow it; an unshortable name is skipped, not bought.
         shorting = bool(self.strategy_params["allow_shorting"] and account.get("shorting_enabled"))
         for s in [s for s, w in plan.items() if isinstance(w, float) and w < 0 and s not in held_shares]:
-            asset = self.adapter.client.get_asset(s)
-            if not (shorting and self._order_field(asset, "shortable", False) and self._order_field(asset, "easy_to_borrow", False)):
+            reason = self._s610_borrow_block(s) if shorting else "account_shorting_disabled"
+            if reason:
                 plan.pop(s)
                 strategy.status.setdefault("not_shortable", []).append(s)
+                strategy.status.setdefault("borrow_blocked", {})[s] = reason
+                if s in strategy.status.get("entered", []):
+                    strategy.status["entered"].remove(s)
         symbols = sorted(set(plan) | set(held_shares))
         prices.update(strategy.latest_prices([s for s in symbols if s not in prices]))
         day = now.tz_convert("America/New_York").date()
@@ -363,6 +366,20 @@ class LiveTradingRunner:
         model = SimpleNamespace(spec=SimpleNamespace(gross_limit=strategy.gross_limit,
                                                      symbol_limit=strategy.symbol_limit, cost_bps=strategy.cost_bps))
         return model, cycle_id, bar
+
+    def _s610_borrow_block(self, symbol) -> str | None:
+        """Borrow check of one new short. Cached briefly: the cycle runs every 2 s and the broker limits requests.
+        A failed lookup blocks only this symbol, for 10 s; exits and the other entries go on."""
+        from app.broker.s610_strategy import borrow_block
+        cache = self.__dict__.setdefault("_s610_borrow_cache", {})
+        until, reason = cache.get(symbol, (0.0, None))
+        if time.monotonic() >= until:
+            try:
+                reason, ttl = borrow_block(self.adapter.client.get_asset(symbol)), 60.0
+            except Exception as exc:
+                reason, ttl = f"asset_lookup_failed:{type(exc).__name__}", 10.0
+            cache[symbol] = (time.monotonic() + ttl, reason)
+        return reason
 
     def _s610_strategy_obj(self):
         strategy = getattr(self, "_s610_strategy", None)
