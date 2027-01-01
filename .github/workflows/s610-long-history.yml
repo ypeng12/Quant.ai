@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -q pandas pyarrow numpy requests yfinance pytest exchange-calendars pytz alpaca-py python-dotenv
+      - run: pip install -q pandas pyarrow numpy requests yfinance pytest exchange-calendars pytz alpaca-py python-dotenv scipy
       - name: Strategy tests
         working-directory: backend
         run: python -m pytest -q tests/test_s610_risk.py tests/test_s610_shadow.py tests/test_s610_strategy.py
