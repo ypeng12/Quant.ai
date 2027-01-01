@@ -219,12 +219,12 @@ def _account(monkeypatch, name, signals, px, **k):
 def test_v2_hedges_after_the_shorts_fill_and_unwinds_with_them(monkeypatch):
     a = _account(monkeypatch, "s610_s10r_v2", {"2026-12-21": [sig("A"), sig("B")], "2026-12-22": [sig("C")]}, {"A": 50., "B": 100., "C": 20., "SPY": 500.})
     sent = a.run("2026-12-21 09:31")
-    assert sent == [("A", "sell", 400), ("B", "sell", 200), ("SPY", "buy", 56)]          # 70% of $40,000
+    assert sent == [("A", "sell", 200), ("B", "sell", 100), ("SPY", "buy", 28)]          # 10% each; 70% of $20,000
     assert a.run("2026-12-21 12:00") == []                                                # nothing to do: no churn
     a.run("2026-12-22 09:31")
-    assert a.held()["C"] == -1000 and a.held()["SPY"] == 84
+    assert a.held()["C"] == -500 and a.held()["SPY"] == 42
     a.run("2026-12-28 15:52")                                                             # 5th session of A and B
-    assert a.held() == {"C": -1000, "SPY": 28}
+    assert a.held() == {"C": -500, "SPY": 14}
     a.run("2026-12-29 15:52")
     assert a.held() == {}
 
@@ -237,9 +237,9 @@ def test_v1_never_buys_spy_and_closes_a_hedge_left_by_v2(monkeypatch):
 
 
 def test_v2_gives_the_room_of_an_unborrowable_name_to_the_next_signal(monkeypatch):
-    names = [sig(s, dist=-.9 + k / 10) for k, s in enumerate("ABCDEF")]
-    px = {**dict.fromkeys("ABCDEF", 50.), "SPY": 500.}
-    for name, want in (("s610_s10r_v1", set("BCDE")), ("s610_s10r_v2", set("BCDEF"))):
+    names = [sig(s, dist=-.9 + k / 20) for k, s in enumerate("ABCDEFGHIJKL")]
+    px = {**dict.fromkeys("ABCDEFGHIJKL", 50.), "SPY": 500.}
+    for name, want in (("s610_s10r_v1", set("BCDE")), ("s610_s10r_v2", set("BCDEFGHIJK"))):
         a = _account(monkeypatch, name, {"2026-12-21": names}, px, htb="A")
         a.run("2026-12-21 09:31")
         assert {s for s, n in a.held().items() if n < 0} == want, name

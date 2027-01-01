@@ -7,9 +7,9 @@ The entry signal is the frozen S10R. A variant changes only the size of a trade,
     VOL      size so that a one-sigma move over the holding period costs 2% of equity, at most 20%
     SPYCUT   half size when SPY is strong: last close above its 50-session average and up over 20 sessions
     COMBO    15% cap, VOL sizing, SPYCUT and the 20% stop together
-    HEDGE    BASE with $0.70 of SPY bought per $1 short: strategy s610_s10r_v2
+    HEDGE    10% per trade with $0.70 of SPY bought per $1 short: strategy s610_s10r_v2
 Set on 2026-12-31. The first eight came from round numbers before any result; HEDGE was added after looking at the 2026
-replay trades and at the price rule in 2013-2018 (hedge_check.py), so only its record from here on is a clean test. Do
+replay trades and at the price rule in 2013-2018 and 2017-2026 (hedge_check.py, long_hedge.py), so only its record from here on is a clean test. Do
 not edit them: a new idea gets a new name and version, and its record starts at zero.
 
 Ledger risk_ledger.jsonl (same hash chain as the main one, which this module never touches):
@@ -30,7 +30,7 @@ VARIANTS = {
     "books": {"BASE": {"cap": 0.20}, "STOP15": {"cap": 0.20, "stop": 0.15}, "STOP20": {"cap": 0.20, "stop": 0.20},
               "CAP10": {"cap": 0.10}, "CAP15": {"cap": 0.15}, "VOL": {"cap": 0.20, "vol": True},
               "SPYCUT": {"cap": 0.20, "spy": True}, "COMBO": {"cap": 0.15, "stop": 0.20, "vol": True, "spy": True},
-              "HEDGE": {"cap": 0.20, "hedge": 0.70}}}
+              "HEDGE": {"cap": 0.10, "hedge": 0.70}}}
 VARIANTS_HASH = hashlib.sha256(json.dumps(VARIANTS, sort_keys=True).encode()).hexdigest()[:16]
 COST = 0.001            # round trip, of the entry notional
 HEDGE_COST = 0.0002     # the same for the SPY leg

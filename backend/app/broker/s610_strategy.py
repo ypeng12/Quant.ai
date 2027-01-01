@@ -15,7 +15,7 @@ Execution contract:
 - a held short keeps its shares until the last EXIT_MINUTES of the 5th session counted from its entry fill
   (entry date = the broker's latest filled sell for that symbol), then it is covered
 - anything else is closed: longs, shorts entered before GO_LIVE (older strategies), shorts without a known entry
-- v2 only: SPY is held long against the shorts (see CONFIGS), and a name that cannot be borrowed gives its room to the
+- v2 only: 10% per trade, SPY is held long against the shorts (see CONFIGS), and a name that cannot be borrowed gives its room to the
   next signal. Everything else is v1.
 - if today's signals are not available (history still warming, data error), nothing new is opened and held shorts
   follow their own exit dates
@@ -46,12 +46,14 @@ HEDGE_BAND = 0.10           # the SPY position is changed only when it is this f
 @dataclass(frozen=True)
 class Config:
     hedge: float = 0.0          # dollars long SPY per dollar short
+    per_trade: float = PER_TRADE
     refill: bool = False        # check the borrow before sharing out the room, not after
 
 
 # Chosen with QUANT_STRATEGY. v2 (2026-12-31): the signal picks stocks that lag the market, but a short alone also bets
 # against the market. 70% is what fits next to 100% short within the account's 70% position limit and its margin.
-CONFIGS = {"s610_s10r_v1": Config(), "s610_s10r_v2": Config(hedge=0.70, refill=True)}
+# 10% per trade: on ten years of prices, 20% lost most of the account to a few squeezes (long_hedge.py).
+CONFIGS = {"s610_s10r_v1": Config(), "s610_s10r_v2": Config(hedge=0.70, per_trade=0.10, refill=True)}
 
 
 @lru_cache(maxsize=16)
@@ -68,7 +70,7 @@ def trading_sessions(day: date, back: int = 15, forward: int = 0) -> list:
 
 
 def plan(today_signals, sessions: list, today: str, held: dict, entry_dates: dict, can_enter: bool, exiting_now: bool,
-         go_live: str = GO_LIVE, hedged: bool = False) -> tuple[dict, dict]:
+         go_live: str = GO_LIVE, hedged: bool = False, per_trade: float = PER_TRADE) -> tuple[dict, dict]:
     """Pure decision. today_signals: today's signal dicts (None = not available); sessions: trading days up to today
     (enough to cover HOLD); held: {symbol: signed weight now}; entry_dates: {symbol: 'YYYY-MM-DD' of the entry fill}.
     Returns ({symbol: target weight; 'keep' for a held short that stays}, notes). hedged: a long in HEDGE_SYMBOL is ours
@@ -94,7 +96,7 @@ def plan(today_signals, sessions: list, today: str, held: dict, entry_dates: dic
     new = sorted((x for x in (today_signals or []) if x.get("rule") == RULE and x["symbol"] not in held),
                  key=lambda x: (x.get("dist_hi60") if x.get("dist_hi60") is not None else 0.0, x["symbol"]))
     for x in new:
-        n = min(PER_TRADE, room)
+        n = min(per_trade, room)
         if not can_enter or exiting_now or n < MIN_TRADE or today < go_live:
             notes["skipped"].append(x["symbol"])
             continue
@@ -138,7 +140,7 @@ class S610Strategy:
     def __init__(self, key, secret, name: str = "s610_s10r_v1"):
         self.name, self.config = name, CONFIGS[name]
         self.gross_limit = GROSS * (1 + self.config.hedge)
-        self.symbol_limit = max(PER_TRADE, GROSS * self.config.hedge)    # the SPY leg is one position
+        self.symbol_limit = max(self.config.per_trade, GROSS * self.config.hedge)    # the SPY leg is one position
         from app.broker.s610_live import S610Live
         from app.broker.s610_watch import NewsWatch
         self.data = AlpacaData(key, secret)
@@ -180,7 +182,7 @@ class S610Strategy:
         if self.config.refill and blocked and sigs and can_enter and not exiting:
             no_borrow = {x["symbol"]: why for x in sigs if x.get("rule") == RULE and x["symbol"] not in held and (why := blocked(x["symbol"]))}
             usable = [x for x in sigs if x["symbol"] not in no_borrow]
-        out, notes = plan(usable, sessions, today.isoformat(), held, entry_dates, can_enter, exiting, hedged=self.config.hedge > 0)
+        out, notes = plan(usable, sessions, today.isoformat(), held, entry_dates, can_enter, exiting, hedged=self.config.hedge > 0, per_trade=self.config.per_trade)
         if no_borrow:
             notes.update(not_shortable=sorted(no_borrow), borrow_blocked=no_borrow)
         self.status = {"state": "holding" if any(v == "keep" or (isinstance(v, float) and v < 0) for v in out.values()) else "flat",

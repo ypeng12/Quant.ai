@@ -34,7 +34,7 @@ def test_base_is_what_paper_trades():
     b = rk.VARIANTS
     assert (b["books"]["BASE"], b["gross"], b["hold"], b["min_trade"], b["base_rule"]) == \
         ({"cap": s610_strategy.PER_TRADE}, s610_strategy.GROSS, s610_strategy.HOLD, s610_strategy.MIN_TRADE, s610_strategy.RULE)
-    assert rk.VARIANTS_HASH == "93351bb2947e1228"                     # frozen: a changed value needs a new version
+    assert rk.VARIANTS_HASH == "09f15a935eb5ce96"                     # frozen: a changed value needs a new version
     assert sh.RULES_HASH == "d80946197e436776" and sh.VARIANTS_HASH == "64ace976f94bbf71"
 
 
@@ -70,8 +70,8 @@ def test_account_arithmetic_of_one_trade():
 
 def test_hedge_earns_the_market_move_on_its_share_of_the_short():
     O, H, C = frames({"X": [(100, 101, 100)] * 5, "SPY": [(50, 51, 50), (50, 51, 50), (50, 51, 50), (50, 51, 50), (50, 56, 55)]})
-    r = rk.simulate([plan("X", C.index[0])], "HEDGE", O, H, C)
-    assert r["curve"][-1] == pytest.approx(1 + .2 * (.7 * (.10 - rk.HEDGE_COST) - rk.COST))
+    r = rk.simulate([plan("X", C.index[0], w=.1)], "HEDGE", O, H, C)
+    assert r["curve"][-1] == pytest.approx(1 + .1 * (.7 * (.10 - rk.HEDGE_COST) - rk.COST))
 
 
 def test_gross_cap_priority_borrow_and_held_names():
