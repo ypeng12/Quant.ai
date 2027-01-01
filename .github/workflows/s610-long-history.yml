@@ -1,0 +1,50 @@
+name: S610 long-history check
+
+# Research only: public prices and SEC filings, no secrets, no broker, no deployment.
+on:
+  push:
+    branches: ['s610-**']
+    paths:
+      - '.github/workflows/s610-long-history.yml'
+      - 'research/s610_search_20261218/long_hedge.py'
+      - 'research/s610_search_20261218/hedge_check.py'
+      - 'backend/app/research/s610_risk.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: s610-long-history-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q pandas pyarrow numpy requests yfinance pytest exchange-calendars pytz alpaca-py python-dotenv scipy scikit-learn
+      - name: Strategy tests
+        working-directory: backend
+        run: python -m pytest -q tests/test_s610_risk.py tests/test_s610_shadow.py tests/test_s610_strategy.py
+      - name: Keep downloaded prices between runs
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/market
+          key: s610-market-${{ github.run_id }}
+          restore-keys: s610-market-
+      - name: Backtest v1 against v2, 2017 to 2026
+        run: |
+          python research/s610_search_20261218/long_hedge.py "$RUNNER_TEMP/out" "$RUNNER_TEMP/market"
+          cat "$RUNNER_TEMP/out/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s610-long-history
+          path: ${{ runner.temp }}/out
