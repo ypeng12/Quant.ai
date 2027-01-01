@@ -15,11 +15,14 @@ Execution contract:
 - a held short keeps its shares until the last EXIT_MINUTES of the 5th session counted from its entry fill
   (entry date = the broker's latest filled sell for that symbol), then it is covered
 - anything else is closed: longs, shorts entered before GO_LIVE (older strategies), shorts without a known entry
+- v2 only: SPY is held long against the shorts (see CONFIGS), and a name that cannot be borrowed gives its room to the
+  next signal. Everything else is v1.
 - if today's signals are not available (history still warming, data error), nothing new is opened and held shorts
   follow their own exit dates
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from functools import lru_cache
 from datetime import date
 
@@ -36,6 +39,19 @@ ENTRY_DEADLINE = (10, 30)   # ET
 EXIT_MINUTES = 10           # before the close of the 5th session
 COST_BPS = 5.0
 GO_LIVE = "2026-12-21"      # first session of S10R on Paper; older shorts are not ours
+HEDGE_SYMBOL = "SPY"
+HEDGE_BAND = 0.10           # the SPY position is changed only when it is this far from its target
+
+
+@dataclass(frozen=True)
+class Config:
+    hedge: float = 0.0          # dollars long SPY per dollar short
+    refill: bool = False        # check the borrow before sharing out the room, not after
+
+
+# Chosen with QUANT_STRATEGY. v2 (2026-12-31): the signal picks stocks that lag the market, but a short alone also bets
+# against the market. 70% is what fits next to 100% short within the account's 70% position limit and its margin.
+CONFIGS = {"s610_s10r_v1": Config(), "s610_s10r_v2": Config(hedge=0.70, refill=True)}
 
 
 @lru_cache(maxsize=16)
@@ -52,13 +68,16 @@ def trading_sessions(day: date, back: int = 15, forward: int = 0) -> list:
 
 
 def plan(today_signals, sessions: list, today: str, held: dict, entry_dates: dict, can_enter: bool, exiting_now: bool,
-         go_live: str = GO_LIVE) -> tuple[dict, dict]:
+         go_live: str = GO_LIVE, hedged: bool = False) -> tuple[dict, dict]:
     """Pure decision. today_signals: today's signal dicts (None = not available); sessions: trading days up to today
     (enough to cover HOLD); held: {symbol: signed weight now}; entry_dates: {symbol: 'YYYY-MM-DD' of the entry fill}.
-    Returns ({symbol: target weight; 'keep' for a held short that stays}, notes)."""
+    Returns ({symbol: target weight; 'keep' for a held short that stays}, notes). hedged: a long in HEDGE_SYMBOL is ours
+    and is sized by hedge_shares, not here."""
     i = sessions.index(today)
     out, notes = {}, {"exits": [], "kept": [], "closed_unmatched": [], "entered": [], "skipped": []}
     for sym, w in held.items():
+        if hedged and sym == HEDGE_SYMBOL and w > 0:
+            continue
         e = entry_dates.get(sym)
         if w >= 0 or not e or e < go_live:
             out[sym] = 0.0
@@ -85,6 +104,17 @@ def plan(today_signals, sessions: list, today: str, held: dict, entry_dates: dic
     return out, notes
 
 
+def hedge_shares(ratio: float, short_value: float, price: float | None, held: int) -> int:
+    """SPY shares to hold long against shorts worth `short_value` (positive dollars). Small differences are left alone.
+    Without a price the position stays as it is, unless there is nothing left to hedge."""
+    if ratio <= 0 or short_value <= 0:
+        return 0
+    if not price or price <= 0:
+        return max(0, held)
+    want = int(ratio * short_value / price)
+    return held if held > 0 and want > 0 and abs(held - want) <= HEDGE_BAND * want else want
+
+
 def borrow_block(asset) -> str | None:
     """Why this asset may not be shorted now, or None when it may. Anything unknown counts as not shortable.
 
@@ -103,12 +133,12 @@ def borrow_block(asset) -> str | None:
 
 
 class S610Strategy:
-    name = "s610_s10r_v1"
-    gross_limit = GROSS
-    symbol_limit = PER_TRADE
     cost_bps = COST_BPS
 
-    def __init__(self, key, secret):
+    def __init__(self, key, secret, name: str = "s610_s10r_v1"):
+        self.name, self.config = name, CONFIGS[name]
+        self.gross_limit = GROSS * (1 + self.config.hedge)
+        self.symbol_limit = max(PER_TRADE, GROSS * self.config.hedge)    # the SPY leg is one position
         from app.broker.s610_live import S610Live
         from app.broker.s610_watch import NewsWatch
         self.data = AlpacaData(key, secret)
@@ -135,7 +165,8 @@ class S610Strategy:
                 out.update({s: float(t["p"]) for s, t in (d.get("trades") or {}).items()})
         return out
 
-    def weights(self, now: pd.Timestamp, close: pd.Timestamp, held: dict, entry_dates: dict) -> dict:
+    def weights(self, now: pd.Timestamp, close: pd.Timestamp, held: dict, entry_dates: dict, blocked=None) -> dict:
+        """blocked(symbol): why a new short is not possible, or None. Used only when the config refills the room."""
         et = now.tz_convert(NY)
         today = et.date()
         sessions = trading_sessions(today, back=HOLD + 5)
@@ -145,7 +176,13 @@ class S610Strategy:
             sigs, err = None, f"{type(exc).__name__}: {str(exc)[:200]}"
         can_enter = (et.hour, et.minute) < ENTRY_DEADLINE
         exiting = now >= close - pd.Timedelta(minutes=EXIT_MINUTES)
-        out, notes = plan(sigs, sessions, today.isoformat(), held, entry_dates, can_enter, exiting)
+        usable, no_borrow = sigs, {}
+        if self.config.refill and blocked and sigs and can_enter and not exiting:
+            no_borrow = {x["symbol"]: why for x in sigs if x.get("rule") == RULE and x["symbol"] not in held and (why := blocked(x["symbol"]))}
+            usable = [x for x in sigs if x["symbol"] not in no_borrow]
+        out, notes = plan(usable, sessions, today.isoformat(), held, entry_dates, can_enter, exiting, hedged=self.config.hedge > 0)
+        if no_borrow:
+            notes.update(not_shortable=sorted(no_borrow), borrow_blocked=no_borrow)
         self.status = {"state": "holding" if any(v == "keep" or (isinstance(v, float) and v < 0) for v in out.values()) else "flat",
                        "session": today.isoformat(), "rule": RULE, "go_live": GO_LIVE,
                        "signals_ready": sigs is not None, "signal_error": err,

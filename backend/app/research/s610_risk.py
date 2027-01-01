@@ -1,14 +1,16 @@
 """Risk variants of rule S10R, recorded side by side. Never places or changes orders.
 
-The entry signal is the frozen S10R. A variant changes only the size of a trade or adds a stop:
+The entry signal is the frozen S10R. A variant changes only the size of a trade, or adds a stop or a hedge:
     BASE     20% of equity per trade, no stop: what the Paper account trades
     STOP15   BASE with a stop 15% above the entry          STOP20  the same at 20%
     CAP10    10% per trade                                 CAP15   15% per trade
     VOL      size so that a one-sigma move over the holding period costs 2% of equity, at most 20%
     SPYCUT   half size when SPY is strong: last close above its 50-session average and up over 20 sessions
     COMBO    15% cap, VOL sizing, SPYCUT and the 20% stop together
-All values were set on 2026-12-31 from round numbers, before any result of these variants was computed. Do not edit
-them: a new idea gets a new name and version, and its record starts at zero.
+    HEDGE    BASE with $0.70 of SPY bought per $1 short: strategy s610_s10r_v2
+Set on 2026-12-31. The first eight came from round numbers before any result; HEDGE was added after looking at the 2026
+replay trades and at the price rule in 2013-2018 (hedge_check.py), so only its record from here on is a clean test. Do
+not edit them: a new idea gets a new name and version, and its record starts at zero.
 
 Ledger risk_ledger.jsonl (same hash chain as the main one, which this module never touches):
     "risk_plan"     written with the signal: volatility, SPY state, borrow status and the size under every variant
@@ -27,9 +29,11 @@ VARIANTS = {
     "vol_lookback": 20, "vol_risk": 0.02, "spy_ma": 50, "spy_ret": 20, "spy_cut": 0.5, "stop_slip": 0.005,
     "books": {"BASE": {"cap": 0.20}, "STOP15": {"cap": 0.20, "stop": 0.15}, "STOP20": {"cap": 0.20, "stop": 0.20},
               "CAP10": {"cap": 0.10}, "CAP15": {"cap": 0.15}, "VOL": {"cap": 0.20, "vol": True},
-              "SPYCUT": {"cap": 0.20, "spy": True}, "COMBO": {"cap": 0.15, "stop": 0.20, "vol": True, "spy": True}}}
+              "SPYCUT": {"cap": 0.20, "spy": True}, "COMBO": {"cap": 0.15, "stop": 0.20, "vol": True, "spy": True},
+              "HEDGE": {"cap": 0.20, "hedge": 0.70}}}
 VARIANTS_HASH = hashlib.sha256(json.dumps(VARIANTS, sort_keys=True).encode()).hexdigest()[:16]
 COST = 0.001            # round trip, of the entry notional
+HEDGE_COST = 0.0002     # the same for the SPY leg
 
 
 # ------------------------------------------------------------------ known before the open
@@ -82,23 +86,27 @@ def trade_path(O, H, C, symbol: str, i0: int, hold: int, stop: float | None, sli
     return done(last, seen[-1] if len(seen) else entry, "time")
 
 
-def simulate(plans: list[dict], book: str, O, H, C, borrow_fee: float = 0.0, cost: float = COST, v=VARIANTS) -> dict:
+def simulate(plans: list[dict], book: str, O, H, C, borrow_fee: float = 0.0, cost: float = COST, hedge_cost: float = HEDGE_COST, v=VARIANTS) -> dict:
     """One variant as its own account, marked to market at every close. plans: symbol, entry_date, dist_hi60, sizes, easy_to_borrow.
     As in s610_strategy.plan: farthest below the 60-session high first, exposure at market value against the gross cap, a held
-    name is not entered again. A plan known to be hard to borrow is skipped. borrow_fee: yearly rate, on calendar days held."""
-    stop, by_day = v["books"][book].get("stop"), {}
+    name is not entered again. A plan known to be hard to borrow is skipped. borrow_fee: yearly rate, on calendar days held.
+    hedge: dollars long SPY per dollar short, bought and sold with the trade (at the close when a stop fills during the day)."""
+    b, by_day = v["books"][book], {}
+    stop, hedge, gross = b.get("stop"), b.get("hedge", 0.0), b.get("gross", v["gross"])
     for p in plans:
         by_day.setdefault(pd.Timestamp(p["entry_date"]), []).append(p)
     last_px, cash, pos, curve, trades = C.ffill(), 1.0, {}, [], []
     skipped = {"room": 0, "held": 0, "borrow": 0, "no_price": 0}
     start = C.index.searchsorted(min(by_day)) if by_day else len(C.index)
+    spy = lambda p, px: p["n"] * hedge * (px / p["spy"] - 1) if hedge else 0.0       # gain of the SPY leg
     value = lambda s, p, px: p["n"] * (px if np.isfinite(px) else last_px[s].iloc[max(0, i - 1)]) / p["entry"]
 
-    def cover(s):
+    def cover(s, spy_px):
         nonlocal cash
         p = pos.pop(s)
+        leg = spy(p, spy_px) / p["n"] - hedge * hedge_cost
         days = (C.index[i] - C.index[p["i0"]]).days
-        ret = p["ret"] - cost - borrow_fee * days / 365
+        ret = p["ret"] + leg - cost - borrow_fee * days / 365
         cash += p["n"] * ret
         trades.append({"symbol": s, "entry_date": str(C.index[p["i0"]].date()), "exit_date": str(C.index[i].date()), "w": round(p["w"], 4),
                        "ret": ret, "pnl": p["n"] * ret, "reason": p["reason"]})
@@ -106,11 +114,11 @@ def simulate(plans: list[dict], book: str, O, H, C, borrow_fee: float = 0.0, cos
     for i in range(start, len(C.index)):
         d, stopped = C.index[i], set()
         for s in [s for s, p in pos.items() if p["exit_i"] == i and p["reason"] == "stop_gap"]:
-            cover(s)
+            cover(s, O["SPY"].iloc[i])
             stopped.add(s)
         now = {s: value(s, p, O[s].iloc[i]) for s, p in pos.items()}
-        equity = cash + sum(p["n"] - now[s] for s, p in pos.items())
-        room = v["gross"] - sum(now.values()) / equity
+        equity = cash + sum(p["n"] - now[s] + spy(p, O["SPY"].iloc[i]) for s, p in pos.items())
+        room = gross - sum(now.values()) / equity
         for x in sorted(by_day.get(d, []), key=lambda x: (x.get("dist_hi60") or 0.0, x["symbol"])):
             s, w = x["symbol"], min(x["sizes"][book], room)
             path = trade_path(O, H, C, s, i, v["hold"], stop, v["stop_slip"])
@@ -119,11 +127,11 @@ def simulate(plans: list[dict], book: str, O, H, C, borrow_fee: float = 0.0, cos
             if why:
                 skipped[why] += 1
                 continue
-            pos[s] = {"n": w * equity, "w": w, "i0": i, **path}
+            pos[s] = {"n": w * equity, "w": w, "i0": i, "spy": O["SPY"].iloc[i] if hedge else None, **path}
             room -= w
         for s in [s for s, p in pos.items() if p["exit_i"] == i]:
-            cover(s)
-        curve.append(cash + sum(p["n"] - value(s, p, last_px[s].iloc[i]) for s, p in pos.items()))
+            cover(s, C["SPY"].iloc[i])
+        curve.append(cash + sum(p["n"] - value(s, p, last_px[s].iloc[i]) + spy(p, C["SPY"].iloc[i]) for s, p in pos.items()))
     e = pd.Series([1.0] + curve)
     r = np.array([t["ret"] for t in trades])
     pct = lambda x: round(float(x) * 100, 2)

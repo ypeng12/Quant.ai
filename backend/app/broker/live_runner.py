@@ -251,7 +251,8 @@ class LiveTradingRunner:
         return os.environ.get("QUANT_STRATEGY", "daily_rules_v1")
 
     # Strategies whose positions are meant to stay open overnight (no close-of-day flatten).
-    OVERNIGHT_STRATEGIES = ("daily_rules_v1", "s610_s10r_v1")
+    S610_STRATEGIES = ("s610_s10r_v1", "s610_s10r_v2")
+    OVERNIGHT_STRATEGIES = ("daily_rules_v1",) + S610_STRATEGIES
 
     def _daily_rules_targets(self, now, account, positions, prices, equity):
         """Targets for the daily rules on system-picked stocks (see daily_rules.py)."""
@@ -309,14 +310,16 @@ class LiveTradingRunner:
 
     def _s610_targets(self, now, close, account, positions, prices, equity):
         """Targets for the 610 news-hype fade, rule S10R (see s610_strategy.py)."""
+        from app.broker.s610_strategy import HEDGE_SYMBOL, hedge_shares
         from types import SimpleNamespace
         from app.broker.decision_journal import pseudonym
         strategy = self._s610_strategy_obj()
         held_shares = {p["ticker"]: int(p["shares"]) for p in positions if int(p["shares"]) != 0}
         held_w = {p["ticker"]: p["shares"] * p["current_price"] / equity for p in positions if int(p["shares"]) != 0}
-        plan = strategy.weights(now, close, held_w, self._s610_entry_dates(now, held_shares))
         # A short needs the broker to allow it; an unshortable name is skipped, not bought.
         shorting = bool(self.strategy_params["allow_shorting"] and account.get("shorting_enabled"))
+        plan = strategy.weights(now, close, held_w, self._s610_entry_dates(now, held_shares),
+                                blocked=lambda s: self._s610_borrow_block(s) if shorting else "account_shorting_disabled")
         for s in [s for s, w in plan.items() if isinstance(w, float) and w < 0 and s not in held_shares]:
             reason = self._s610_borrow_block(s) if shorting else "account_shorting_disabled"
             if reason:
@@ -325,7 +328,8 @@ class LiveTradingRunner:
                 strategy.status.setdefault("borrow_blocked", {})[s] = reason
                 if s in strategy.status.get("entered", []):
                     strategy.status["entered"].remove(s)
-        symbols = sorted(set(plan) | set(held_shares))
+        hedge = strategy.config.hedge
+        symbols = sorted(set(plan) | set(held_shares) | ({HEDGE_SYMBOL} if hedge else set()))
         prices.update(strategy.latest_prices([s for s in symbols if s not in prices]))
         day = now.tz_convert("America/New_York").date()
         # Size a new short once, then hold its share count until the exit (no re-sizing churn).
@@ -343,9 +347,14 @@ class LiveTradingRunner:
                 targets[s] = sizes.get(s, 0)
             else:
                 targets[s] = 0
+        if hedge and held_shares.get(HEDGE_SYMBOL, 0) >= 0:
+            # Follows the shorts that are really held and stay, so it trails their fills by one cycle.
+            short_value = sum(-held_shares[s] * prices[s] for s, n in targets.items() if n < 0 and held_shares.get(s, 0) < 0)
+            targets[HEDGE_SYMBOL] = hedge_shares(hedge, short_value, prices.get(HEDGE_SYMBOL), held_shares.get(HEDGE_SYMBOL, 0))
+            strategy.status["hedge"] = {"symbol": HEDGE_SYMBOL, "ratio": hedge, "short_value": round(short_value, 2), "target_shares": targets[HEDGE_SYMBOL]}
         self._quant_targets = targets
         bar = now.floor("5min") - pd.Timedelta(minutes=5)
-        cycle_id = f"{day}:s610_s10r_v1:{sorted(targets.items())}"
+        cycle_id = f"{day}:{strategy.name}:{sorted(targets.items())}"
         shorts = {s: w for s, w in plan.items() if w == "keep" or (isinstance(w, float) and w < 0)}
         self.active_tickers = sorted(shorts)
         self.ticker_directions = {s: "SHORT" for s in shorts}
@@ -386,7 +395,7 @@ class LiveTradingRunner:
         if strategy is None:
             from app.broker.s610_strategy import S610Strategy
             key, secret, _ = self._get_alpaca_credentials()
-            strategy = self._s610_strategy = S610Strategy(key or self.adapter.api_key, secret or self.adapter.api_secret)
+            strategy = self._s610_strategy = S610Strategy(key or self.adapter.api_key, secret or self.adapter.api_secret, self._strategy_name())
         return strategy
 
     def _s610_entry_dates(self, now, held_shares):
@@ -410,7 +419,13 @@ class LiveTradingRunner:
                 d = (t.tz_localize("UTC") if t.tzinfo is None else t).tz_convert("America/New_York").date().isoformat()
                 sym = self._order_field(o, "symbol")
                 out[sym] = max(out.get(sym, d), d)
-        self._s610_entry_cache = (key, out)
+        # The broker can list a new position before its filled order. A short sized today was entered today; without this
+        # it would look unknown and be covered at once. Such an answer is not cached.
+        sized_day, sized = getattr(self, "_s610_sizes", (None, {}))
+        late = [s for s in shorts if s not in out and sized_day == key[0] and s in sized]
+        out.update(dict.fromkeys(late, key[0].isoformat()))
+        if not late:
+            self._s610_entry_cache = (key, out)
         return out
 
     def _gap_continuation_targets(self, now, account, positions, prices, equity):
@@ -613,7 +628,7 @@ class LiveTradingRunner:
                 # Held overnight by design; nothing is traded outside regular hours.
                 self._quant_status = {"state": "holding_overnight", "strategy": self._strategy_name(),
                                       "inventory": positions, "next_open": clock.get("next_open")}
-                if self._strategy_name() == "s610_s10r_v1":
+                if self._strategy_name() in self.S610_STRATEGIES:
                     # Build the hype history and today's 09:26 signals before the open, not during it.
                     try:
                         self._quant_status["engine"] = self._s610_strategy_obj().prepare(now)
@@ -667,13 +682,13 @@ class LiveTradingRunner:
                                       "inventory": positions,
                                       "inventory_policy": "Keep current positions; retry on the next cycle."}
                 return
-        elif self._strategy_name() == "s610_s10r_v1":
+        elif self._strategy_name() in self.S610_STRATEGIES:
             try:
                 model, cycle_id, bar = self._s610_targets(now, close, account, positions, prices, equity)
             except Exception as exc:
                 self.ticker_scores = {}
                 self.intraday_opportunities = {}
-                self._quant_status = {"state": "unavailable", "strategy": "s610_s10r_v1", "reason": str(exc)[:300],
+                self._quant_status = {"state": "unavailable", "strategy": self._strategy_name(), "reason": str(exc)[:300],
                                       "inventory": positions,
                                       "inventory_policy": "Keep current positions; retry on the next cycle."}
                 return

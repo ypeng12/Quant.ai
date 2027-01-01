@@ -56,7 +56,7 @@ export function LiveStrategyPanel({ onOpenAccount, onOpenNews }: { onOpenAccount
 
   const policy = status.quant_policy ?? {};
   // Show this strategy's state only when the account really runs it.
-  if (policy.strategy && policy.strategy !== 's610_s10r_v1') return null;
+  if (policy.strategy && !policy.strategy.startsWith('s610_s10r_')) return null;
   const now = new Date().toLocaleString('sv-SE', { timeZone: 'America/New_York' });
   // After the close, today's signals are history. Show the stocks for the next open instead.
   const decided = policy.detail?.signals_ready ? policy.detail.today_signals ?? [] : policy.engine?.today_s10r ?? null;

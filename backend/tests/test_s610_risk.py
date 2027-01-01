@@ -34,7 +34,7 @@ def test_base_is_what_paper_trades():
     b = rk.VARIANTS
     assert (b["books"]["BASE"], b["gross"], b["hold"], b["min_trade"], b["base_rule"]) == \
         ({"cap": s610_strategy.PER_TRADE}, s610_strategy.GROSS, s610_strategy.HOLD, s610_strategy.MIN_TRADE, s610_strategy.RULE)
-    assert rk.VARIANTS_HASH == "fd57bc48973031ac"                     # frozen: a changed value needs a new version
+    assert rk.VARIANTS_HASH == "93351bb2947e1228"                     # frozen: a changed value needs a new version
     assert sh.RULES_HASH == "d80946197e436776" and sh.VARIANTS_HASH == "64ace976f94bbf71"
 
 
@@ -60,7 +60,7 @@ def test_stop_fills_at_its_level_or_at_a_gap_open():
 
 
 def test_account_arithmetic_of_one_trade():
-    O, H, C = frames({"X": [(100, 101, 100), (100, 101, 95), (95, 96, 92), (92, 93, 90), (90, 91, 90)]})
+    O, H, C = frames({"X": [(100, 101, 100), (100, 101, 95), (95, 96, 92), (92, 93, 90), (90, 91, 90)], "SPY": [(1, 1, 1)] * 5})
     r = rk.simulate([plan("X", C.index[0])], "BASE", O, H, C)
     assert r["curve"] == pytest.approx([1, 1.01, 1.016, 1.02, 1 + .2 * (.10 - .001)])
     days = (C.index[4] - C.index[0]).days
@@ -68,9 +68,15 @@ def test_account_arithmetic_of_one_trade():
     assert r["curve"][-1] - fee["curve"][-1] == pytest.approx(.2 * .5 * days / 365)
 
 
+def test_hedge_earns_the_market_move_on_its_share_of_the_short():
+    O, H, C = frames({"X": [(100, 101, 100)] * 5, "SPY": [(50, 51, 50), (50, 51, 50), (50, 51, 50), (50, 51, 50), (50, 56, 55)]})
+    r = rk.simulate([plan("X", C.index[0])], "HEDGE", O, H, C)
+    assert r["curve"][-1] == pytest.approx(1 + .2 * (.7 * (.10 - rk.HEDGE_COST) - rk.COST))
+
+
 def test_gross_cap_priority_borrow_and_held_names():
     flat = [(100, 101, 100)] * 8
-    O, H, C = frames({s: flat for s in "ABCDEFG"})
+    O, H, C = frames({s: flat for s in ("SPY", *"ABCDEFG")})
     d = C.index
     day = [plan(s, d[0], dist=-.1 * k) for k, s in enumerate("ABCDEF", 1)] + [plan("G", d[0], dist=-.9, etb=False)]
     r = rk.simulate(day + [plan("F", d[1])], "BASE", O, H, C)

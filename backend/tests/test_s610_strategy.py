@@ -108,6 +108,7 @@ def _targets(assets, plan_out, held=(), shorting=True):
     from types import SimpleNamespace as NS
     import pandas as pd
     from app.broker.live_runner import LiveTradingRunner as R
+    from app.broker.s610_strategy import CONFIGS
     calls = []
 
     def get_asset(s):
@@ -117,9 +118,9 @@ def _targets(assets, plan_out, held=(), shorting=True):
         return assets[s]
 
     strategy = NS(name="s610_s10r_v1", gross_limit=1.0, symbol_limit=0.2, cost_bps=5.0, status={},
-                  latest_prices=lambda syms: {s: 50.0 for s in syms})
+                  config=CONFIGS["s610_s10r_v1"], latest_prices=lambda syms: {s: 50.0 for s in syms})
 
-    def weights(*a):
+    def weights(*a, **k):
         strategy.status = {"state": "holding", "entered": [s for s, w in plan_out.items() if w != "keep"]}
         return dict(plan_out)
 
@@ -149,3 +150,106 @@ def test_runner_opens_nothing_when_the_account_cannot_short():
     from types import SimpleNamespace as NS
     t, st, calls = _targets({"A": NS(shortable=True, borrow_status="easy_to_borrow")}, {"A": -0.2}, shorting=False)
     assert t == {} and calls == [] and st["borrow_blocked"] == {"A": "account_shorting_disabled"}
+
+
+def test_hedge_shares_follow_the_shorts_with_a_band():
+    from app.broker.s610_strategy import hedge_shares
+    assert hedge_shares(.7, 10000, 500, 0) == 14
+    assert hedge_shares(.7, 10500, 500, 14) == 14 and hedge_shares(.7, 20000, 500, 14) == 28      # 5% off: left alone
+    assert hedge_shares(.7, 0, 500, 14) == 0 and hedge_shares(0, 10000, 500, 14) == 0
+    assert hedge_shares(.7, 10000, None, 14) == 14                                                # no price: unchanged
+
+
+class Account:
+    """A paper account that fills every market order at once; drives the real runner, strategy and order planner."""
+
+    def __init__(self, runner_type, monkeypatch, name, signals, px, htb=()):
+        from types import SimpleNamespace as NS
+        import pandas as pd
+        from app.broker.s610_strategy import CONFIGS, S610Strategy
+        monkeypatch.setenv("QUANT_STRATEGY", name)
+        self.px, self.shares, self.cash, self.sent, self.signals, self.pd = px, {}, 100000.0, [], signals, pd
+        self.fills, self.lag = [], False
+        s = S610Strategy.__new__(S610Strategy)
+        s.name, s.config = name, CONFIGS[name]
+        s.gross_limit, s.symbol_limit = 1 + s.config.hedge, max(.2, s.config.hedge)
+        s.live = NS(signals=lambda now: self.signals.get(str(now.date()), []), status={})
+        s.status, s.latest_prices = {}, lambda syms: {x: self.px[x] for x in syms}
+        self.strategy = s
+        r = self.runner = runner_type.__new__(runner_type)
+        r.__dict__.update(strategy_params=runner_type._quant_policy_defaults(), _quant_submissions={}, _quant_status={}, _quant_targets={},
+                          logs=[], action_logs=[], _s610_strategy=s)
+        client = NS(get_asset=lambda x: NS(shortable=True, borrow_status="hard_to_borrow" if x in htb else "easy_to_borrow"),
+                    get_orders=lambda filter: [] if self.lag else [NS(symbol=a, side="sell", filled_at=t) for a, side, t in self.fills if side == "sell"])
+        r.adapter = NS(client=client, is_paper=True, get_clock=self.clock, submit_market_order=self.fill)
+        r._quant_broker_snapshot = lambda: ([], [{"ticker": k, "shares": v, "current_price": self.px[k]} for k, v in self.shares.items() if v],
+                                            {"equity": self.equity(), "buying_power": 4 * self.equity(), "shorting_enabled": True})
+        r._save_liquidation_submissions = lambda: None
+        r._record_execution_receipt = lambda payload: True
+
+    def equity(self):
+        return self.cash + sum(n * self.px[k] for k, n in self.shares.items())
+
+    def clock(self):
+        return dict(success=True, is_open=True, timestamp=self.now.isoformat(), next_close=str(self.now.date()) + "T16:00:00-05:00")
+
+    def fill(self, symbol, qty, side, price=None, client_order_id=None):
+        n = qty if side == "buy" else -qty
+        self.shares[symbol] = self.shares.get(symbol, 0) + n
+        self.cash -= n * self.px[symbol]
+        self.fills.append((symbol, side, self.now.tz_convert("UTC")))
+        self.sent.append((symbol, side, qty))
+        return {"success": True, "status": "filled", "order_id": str(len(self.sent))}
+
+    def run(self, when, cycles=4):
+        self.now, self.sent = self.pd.Timestamp(when, tz="America/New_York"), []
+        for _ in range(cycles):
+            self.runner._run_quant_policy_cycle_unlocked()
+        return self.sent
+
+    def held(self):
+        return {k: v for k, v in self.shares.items() if v}
+
+
+def _account(monkeypatch, name, signals, px, **k):
+    from app.broker.live_runner import LiveTradingRunner
+    return Account(LiveTradingRunner, monkeypatch, name, signals, px, **k)
+
+
+def test_v2_hedges_after_the_shorts_fill_and_unwinds_with_them(monkeypatch):
+    a = _account(monkeypatch, "s610_s10r_v2", {"2026-12-21": [sig("A"), sig("B")], "2026-12-22": [sig("C")]}, {"A": 50., "B": 100., "C": 20., "SPY": 500.})
+    sent = a.run("2026-12-21 09:31")
+    assert sent == [("A", "sell", 400), ("B", "sell", 200), ("SPY", "buy", 56)]          # 70% of $40,000
+    assert a.run("2026-12-21 12:00") == []                                                # nothing to do: no churn
+    a.run("2026-12-22 09:31")
+    assert a.held()["C"] == -1000 and a.held()["SPY"] == 84
+    a.run("2026-12-28 15:52")                                                             # 5th session of A and B
+    assert a.held() == {"C": -1000, "SPY": 28}
+    a.run("2026-12-29 15:52")
+    assert a.held() == {}
+
+
+def test_v1_never_buys_spy_and_closes_a_hedge_left_by_v2(monkeypatch):
+    a = _account(monkeypatch, "s610_s10r_v1", {"2026-12-21": [sig("A")]}, {"A": 50., "SPY": 500.})
+    assert a.run("2026-12-21 09:31") == [("A", "sell", 399)] and a.strategy.gross_limit == 1.0
+    a.shares["SPY"] = 28
+    assert a.run("2026-12-21 10:00") == [("SPY", "sell", 28)] and a.held() == {"A": -399}
+
+
+def test_v2_gives_the_room_of_an_unborrowable_name_to_the_next_signal(monkeypatch):
+    names = [sig(s, dist=-.9 + k / 10) for k, s in enumerate("ABCDEF")]
+    px = {**dict.fromkeys("ABCDEF", 50.), "SPY": 500.}
+    for name, want in (("s610_s10r_v1", set("BCDE")), ("s610_s10r_v2", set("BCDEF"))):
+        a = _account(monkeypatch, name, {"2026-12-21": names}, px, htb="A")
+        a.run("2026-12-21 09:31")
+        assert {s for s, n in a.held().items() if n < 0} == want, name
+        assert a.strategy.status["borrow_blocked"] == {"A": "hard_to_borrow"}
+
+
+def test_a_new_short_survives_a_late_order_list(monkeypatch):
+    a = _account(monkeypatch, "s610_s10r_v1", {"2026-12-21": [sig("A")]}, {"A": 50., "SPY": 500.})
+    a.lag = True                                            # the position is visible, its filled order is not yet
+    assert a.run("2026-12-21 09:31") == [("A", "sell", 399)]
+    a.lag = False
+    a.run("2026-12-22 11:00")
+    assert a.held() == {"A": -399}
