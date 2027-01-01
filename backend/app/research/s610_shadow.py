@@ -195,6 +195,12 @@ class Alpaca:
                 time.sleep(3 * (attempt + 1))
         raise RuntimeError(f"Alpaca unavailable: {url}")
 
+    def asset(self, symbol):
+        """One try, no retry: used for records only."""
+        r = requests.get(f"https://paper-api.alpaca.markets/v2/assets/{symbol}", headers=self.h, timeout=(10, 20))
+        r.raise_for_status()
+        return r.json()
+
     def calendar(self, start, end):
         return pd.DatetimeIndex([d["date"] for d in self.get("https://paper-api.alpaca.markets/v2/calendar", {"start": start, "end": end})])
 
@@ -329,6 +335,18 @@ def score_610_today(st, news, bars, today, spy_gap):
     st.emb = np.vstack([st.emb, e_new])
 
 
+def _risk_update(api, now, sigs, C) -> dict:
+    """Risk variants (s610_risk.py), in their own ledger. A failure here never stops or changes the frozen record."""
+    try:
+        try:
+            from app.research import s610_risk
+        except ImportError:                       # run as a script, next to s610_risk.py
+            import s610_risk
+        return s610_risk.update(HOME, api, Ledger, now, sigs, C)
+    except Exception as exc:
+        return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+
+
 def run(now: datetime | None = None) -> dict:
     now = (now or datetime.now(timezone.utc)).astimezone(NY)
     today = pd.Timestamp(now.date())
@@ -338,6 +356,7 @@ def run(now: datetime | None = None) -> dict:
     led = Ledger(HOME / "ledger.jsonl")
     st = Store610()
     summary = {"rules_hash": RULES_HASH, "new_signals": [], "new_outcomes": []}
+    var = []
     decide_now = today in sessions and (now.hour, now.minute) >= (9, 26)
     need_610 = decide_now and str(today.date()) not in set(st.pred.session)
     news = api.news(sessions[sessions.get_loc(today) - 1], today) if need_610 else pd.DataFrame()
@@ -393,6 +412,7 @@ def run(now: datetime | None = None) -> dict:
         x = np.array([r["short_ret"] for r in outs if r["id"].startswith(rid + "|")])
         summary[f"{rid}_so_far"] = {"n": int(len(x)), "avg": round(float(x.mean()), 4) if len(x) else None,
                                     "win": round(float((x > 0).mean()), 2) if len(x) else None}
+    summary["risk"] = _risk_update(api, now, var, C)
     (HOME / "status.json").write_text(json.dumps({"updated": now.isoformat(timespec="seconds"), **summary}, indent=1, default=str))
     return summary
 
