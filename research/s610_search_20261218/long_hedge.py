@@ -6,7 +6,11 @@ Price part of S10R at its live thresholds: $300M a day, at least 10% ahead of SP
 sentiment condition, so this tests the market risk of the strategy, not its whole edge.
 Stocks: today's US listings above $2B, prices from Yahoo. Companies that disappeared are missing.
 
-v2 passes when all four hold at the live thresholds over the whole period (written down before the first run):
+First run, 2026-12-31: v2 beat v1 on all four tests below, and both lost most of the account. Being better than v1 is not
+enough, so a fifth test was added after that run: 5. a positive total return. The same run showed size to matter most, so
+the sizes of the plan (10%, 15%, by volatility) are compared with the hedge on.
+
+v2 passes when all hold at the live thresholds over the whole period (1 to 4 written down before the first run):
   1. higher Sharpe ratio than v1          2. smaller maximum drawdown than v1
   3. higher total return than v1          4. higher return than v1 in more than half of the years when SPY rose
 Usage: python long_hedge.py OUT_DIR [CACHE_DIR]"""
@@ -25,7 +29,10 @@ from app.research import s610_shadow as sh
 OUT, CACHE = Path(sys.argv[1]), Path(sys.argv[2] if len(sys.argv) > 2 else sys.argv[1])
 LISTS = "https://raw.githubusercontent.com/rreichel3/US-Stock-Symbols/main/{0}/{0}_full_tickers.json"
 START = "2017-06-01"
-BOOKS = {"v1": {"cap": .2}, "v2": {"cap": .2, "hedge": .7}, "v1 stop15": {"cap": .2, "stop": .15}, "v2 10% size": {"cap": .1, "hedge": .7}}
+BOOKS = {"v1": {"cap": .2}, "v2": {"cap": .2, "hedge": .7}, "v1 stop15": {"cap": .2, "stop": .15},
+         "v2 15%": {"cap": .15, "hedge": .7}, "v2 10%": {"cap": .1, "hedge": .7}, "v2 5%": {"cap": .05, "hedge": .7},
+         "v2 vol": {"cap": .2, "hedge": .7, "vol": True}, "v2 10% vol": {"cap": .1, "hedge": .7, "vol": True},
+         "v2 10% stop30": {"cap": .1, "hedge": .7, "stop": .3}}
 
 
 def universe():
@@ -92,14 +99,35 @@ def earnings(symbols, days):
 def run(plans, O, H, C):
     """Daily equity of every book, and its statistics."""
     V["books"], curves, rows = BOOKS, {}, {}
+    vol = C.pct_change(fill_method=None).rolling(V["vol_lookback"]).std().shift(1)
+    plans = [{**p, "sizes": rk.sizes(float(vol.at[pd.Timestamp(p["entry_date"]), p["symbol"]]) or None, None, V)} for p in plans]
     for name, b in BOOKS.items():
-        x = rk.simulate([{**p, "sizes": {name: b["cap"]}} for p in plans], name, O, H, C, v=V)
+        x = rk.simulate(plans, name, O, H, C, v=V)
         e = pd.Series(x["curve"], index=C.index[-len(x["curve"]):])
         r, m = e.pct_change().dropna(), C["SPY"].pct_change()
         curves[name] = e
         rows[name] = {k: x[k] for k in ("total_pct", "max_dd_pct", "worst_day_pct", "trades", "win_pct", "avg_pct", "worst_trade_pct", "stops")}
         rows[name].update(sharpe=round(r.mean() / r.std() * 252 ** .5, 2), beta=round(float(np.polyfit(m.reindex(r.index), r, 1)[0]), 2))
+        if name == "v2":
+            print("largest losses:", sorted(((round(t["ret"], 2), t["symbol"], t["entry_date"]) for t in x["trade_list"]))[:15], flush=True)
     return pd.DataFrame(curves), pd.DataFrame(rows).T
+
+
+def signals_by_period(plans, O, C):
+    """Mean return of every signal on its own (not the account), short alone and against SPY."""
+    rows = []
+    for p in plans:
+        i = C.index.get_loc(pd.Timestamp(p["entry_date"]))
+        o, c = O[p["symbol"]].iloc[i], C[p["symbol"]].iloc[i + 4]
+        rows.append((C.index[i], 1 - c / o - rk.COST, C["SPY"].iloc[i + 4] / O["SPY"].iloc[i] - 1))
+    T = pd.DataFrame(rows, columns=["date", "short", "spy"]).dropna()
+    T["vs_spy"] = T.short + T.spy
+    T["period"] = T.date.dt.year.astype(str)
+    T.loc[T.date >= "2026-06-01", "period"] = "2026 Jun-Dec"
+    T.loc[(T.date >= "2026-01-01") & (T.date < "2026-06-01"), "period"] = "2026 Jan-May"
+    g = T.groupby("period")
+    return pd.DataFrame({"signals": g.size(), "win_pct": g.short.agg(lambda x: (x > 0).mean() * 100), "short_mean": g.short.mean() * 100,
+                         "short_median": g.short.median() * 100, "vs_spy_mean": g.vs_spy.mean() * 100}).round(2)
 
 
 def by_year(E, spy):
@@ -124,11 +152,12 @@ if __name__ == "__main__":
         plans = price_rule((O, H, C, W), run3, dv, START, E)
         curve, stats = run(plans, O, H, C)
         year = by_year(curve, C["SPY"])
-        text += [f"\n## {title}: {len(plans)} signals\n", "```", stats.to_string(), "", year.to_string(), "```"]
+        text += [f"\n## {title}: {len(plans)} signals\n", "```", stats.to_string(), "", year.to_string(), "", signals_by_period(plans, O, C).to_string(), "```"]
         if title.startswith("LIVE"):
             up = year[year.SPY > 0]
             tests = {"higher Sharpe": stats.sharpe["v2"] > stats.sharpe["v1"], "smaller max drawdown": stats.max_dd_pct["v2"] > stats.max_dd_pct["v1"],
                      "higher total return": stats.total_pct["v2"] > stats.total_pct["v1"],
+                     "positive total return": stats.total_pct["v2"] > 0,
                      "better in most years when SPY rose": (up["v2"] > up["v1"]).mean() > .5}
             text += ["", *(f"- {'PASS' if ok else 'FAIL'}: {k}" for k, ok in tests.items()), f"\nRESULT: {'PASS' if all(tests.values()) else 'FAIL'}"]
             curve.round(5).to_csv(OUT / "live_thresholds_equity.csv")
