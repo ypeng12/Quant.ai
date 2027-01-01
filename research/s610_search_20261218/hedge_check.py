@@ -58,14 +58,16 @@ def trades_2026():
     return plans, O, H, C
 
 
-def price_rule(F, run3_min, dv_min):
+def price_rule(F, run3_min, dv_min, start="2013-06-01", blocked=None):
     O, H, C, vol = F
     p = C.shift(1)
     run3 = (p / C.shift(4) - 1).sub(p["SPY"] / C["SPY"].shift(4) - 1, axis=0)
     dist = p / H.shift(1).rolling(60, min_periods=40).max() - 1
     ok = (run3 >= run3_min) & (dist <= -.07) & ((C * vol).shift(1).rolling(20).median() >= dv_min) & (p >= 5)
     ok["SPY"] = False
-    ok = ok[(ok.index >= "2013-06-01") & (ok.index < ok.index[-4])].stack()
+    if blocked is not None:
+        ok &= ~blocked.reindex_like(ok).fillna(False).astype(bool)
+    ok = ok[(ok.index >= start) & (ok.index < ok.index[-4])].stack()
     return [{"symbol": s, "entry_date": str(d.date()), "dist_hi60": dist.at[d, s], "easy_to_borrow": True} for d, s in ok[ok].index]
 
 
