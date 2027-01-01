@@ -85,6 +85,23 @@ def plan(today_signals, sessions: list, today: str, held: dict, entry_dates: dic
     return out, notes
 
 
+def borrow_block(asset) -> str | None:
+    """Why this asset may not be shorted now, or None when it may. Anything unknown counts as not shortable.
+
+    Alpaca reports `borrow_status`; the older `easy_to_borrow` flag is deprecated and disappears from alpaca-py, so it
+    is read only when `borrow_status` is missing. A hard-to-borrow name needs a paid locate, which we never request."""
+    get = (lambda k: asset.get(k)) if isinstance(asset, dict) else (lambda k: getattr(asset, k, None))
+    if get("tradable") is False:
+        return "not_tradable"
+    if get("shortable") is not True:
+        return "not_shortable"
+    status = get("borrow_status")
+    if status is not None:
+        status = str(getattr(status, "value", status)).split(".")[-1].lower()
+        return None if status == "easy_to_borrow" else "hard_to_borrow"
+    return None if get("easy_to_borrow") is True else "hard_to_borrow"
+
+
 class S610Strategy:
     name = "s610_s10r_v1"
     gross_limit = GROSS
